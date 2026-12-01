@@ -162,7 +162,6 @@ body:not(.editando) #modos #b-novo { display: none; }
 /* avisos e dicas: balão abaixo da barra */
 #aviso { position: fixed; z-index: 90; top: calc(var(--barra, 48px) + 10px); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 32px); box-sizing: border-box;
   background: #2b2b2b; color: #fff; font: 13px/1.4 system-ui, sans-serif; padding: 6px 12px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,.25); pointer-events: none; text-align: center; }
-#aviso::before { content: ""; position: absolute; top: -6px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: #2b2b2b; }
 #aviso:empty { display: none; }
 @media print { #modos { display: none !important; } }
 
@@ -495,8 +494,7 @@ html.strata-escuro #b-tema .sol { display: none; }
     background: var(--ui-ativo); border-color: #ff9a3c; color: #ffc48a; }
   html.strata-escuro #modos #b-salvar, html.strata-escuro #ee-aplicar, html.strata-escuro #pm-ok { background: #2a6 !important; border-color: #2a6 !important; color: #fff; }
   html.strata-escuro #aviso { background: #eceae6; color: #1b1b1b; }
-  html.strata-escuro #aviso::before { border-bottom-color: #eceae6; }
-  html.strata-escuro #barra #b-camada { color: #ff9a3c; }
+  html.strata-escuro   html.strata-escuro #barra #b-camada { color: #ff9a3c; }
   html.strata-escuro #barra #b-strata { color: #ff9a3c; }
   html.strata-escuro #barra #barra-tabela, html.strata-escuro #barra .barra-ferr { background: #22252b; border-color: var(--ui-borda); color: var(--ui-texto); }
   html.strata-escuro #barra #barra-tabela .tab-cores .pt-pos { border-color: var(--ui-borda) !important; background: var(--ui-fundo); }
