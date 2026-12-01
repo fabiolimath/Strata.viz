@@ -93,7 +93,9 @@ salva como `novo_documento.html`.
     `texto`: `preto`, `azul`, `laranja`, `vermelho`, `verde`, `roxo`).
 - **Desenho**: sobreposição da camada, como as marcações, com um traço por elemento:
   `<span class="marca" data-tipo="desenho" data-tracos="..."></span>`. O traço é
-  `ferramenta cor espessura: x,y x,y ...`, separados por `;`. Ferramentas:
+  `ferramenta cor espessura [giro]: x,y x,y ...`, separados por `;`. O giro (graus,
+  em torno do centro) só aparece em `ret` e `elipse`, guardados pelos dois cantos; nos
+  outros, os pontos já ficam girados. Ferramentas:
   `livre`, `marca` (marca-texto), `linha`, `seta`, `ret`, `elipse`; cores:
   `preto`, `azul`, `laranja`, `vermelho`, `verde`, `roxo`, `amarelo`. x conta da
   esquerda da página e y do alto do bloco em que a camada começa, em px de uma
@@ -196,10 +198,13 @@ MathJax (como o `fol.js` do site, que traz as macros do
   fórmula (no texto, selecione o trecho) ou desenhe na página (caneta, marca-texto,
   linha, seta, retângulo, elipse). Cada marcação e cada traço entram na hora, na
   camada, como um objeto; fora de camada, uma camada nova é criada no ponto do cursor.
-- **Objetos**: o objeto recém-criado fica selecionado, com um × no canto inferior
+- **Objetos**: a marcação nova fica selecionada, com um × no canto inferior
   direito da moldura. Na marcação, as marcações da camada ficam emolduradas: clicar
   numa delas a seleciona (alças e ×), arrastar marca de novo. No desenho, o botão
-  Selecionar (seta) da barra escolhe traços. Shift ou Ctrl+clique soma à seleção. Com objetos selecionados, a barra muda o tipo
+  Selecionar (seta) da barra escolhe traços; arrastar um traço selecionado o move
+  (as setas do teclado também, Shift para 10 px). Com um traço só selecionado, os
+  quatro cantos redimensionam (Shift mantém a proporção) e a bolinha acima gira
+  (Shift: de 15 em 15°). Shift ou Ctrl+clique soma à seleção. Com objetos selecionados, a barra muda o tipo
   e a cor deles; Del ou Backspace apagam; Ctrl+A seleciona os do mesmo tipo da camada;
   Ctrl+X troca a moldura por uma tracejada animada e o próximo clique escolhe a camada
   para onde eles vão (numa âncora ou no texto). Esc desfaz um passo de cada vez

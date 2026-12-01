@@ -269,6 +269,11 @@ body.escolhendo .apostila .eq span { cursor: text; }
 body.escolhendo .apostila .eq span.marca, body.escolhendo .apostila .eq span.ancora-camada { cursor: pointer; }
 #retangulo { position: fixed; z-index: 80; border-radius: 2px; background: rgba(255,128,0,.28); pointer-events: none; }
 /* alças para redimensionar o termo marcado */
+.alca-ds { position: absolute; z-index: 85; width: 10px; height: 10px; margin: -5px 0 0 -5px; box-sizing: border-box; background: #fff; border: 1.5px solid #ff8000; border-radius: 2px; touch-action: none; }
+.alca-ds.c0, .alca-ds.c2 { cursor: nwse-resize; }
+.alca-ds.c1, .alca-ds.c3 { cursor: nesw-resize; }
+.alca-ds.giro { border-radius: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; background: #ff8000; border-color: #fff; cursor: grab; }
+body.desenhando .alca-ds:active { cursor: grabbing; }
 .alca-marca { position: absolute; z-index: 85; width: 10px; margin-left: -5px; cursor: ew-resize; }
 .alca-marca::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: #ff8000; }
 .alca-marca::after { content: ""; position: absolute; left: 1px; width: 8px; height: 8px; border-radius: 50%; background: #ff8000; border: 1px solid #fff; box-sizing: border-box; }
