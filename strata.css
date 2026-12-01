@@ -159,7 +159,10 @@ body.sujo #modos .sep { display: block; }
 #modos-v button { box-shadow: 0 1px 6px rgba(0,0,0,.12); }
 /* Novo documento só na edição, à esquerda do tema: surge sem mover o tema e o ☰ (o canto) */
 body:not(.editando) #modos #b-novo { display: none; }
-#aviso { color: #2a6; background: #fff; border-radius: 4px; padding: 0 4px; }
+/* avisos e dicas: balão abaixo da barra */
+#aviso { position: fixed; z-index: 90; top: calc(var(--barra, 48px) + 10px); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 32px); box-sizing: border-box;
+  background: #2b2b2b; color: #fff; font: 13px/1.4 system-ui, sans-serif; padding: 6px 12px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,.25); pointer-events: none; text-align: center; }
+#aviso::before { content: ""; position: absolute; top: -6px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: #2b2b2b; }
 #aviso:empty { display: none; }
 @media print { #modos { display: none !important; } }
 
@@ -285,8 +288,6 @@ body.escolhendo .apostila .eq span.marca, body.escolhendo .apostila .eq span.anc
 #barra .barra-ferr .pm-cor { width: 26px; height: 26px; }
 #barra .barra-ferr .pm-cor::before { content: ""; width: 16px; height: 16px; border-radius: 3px; background: var(--c); }
 #barra .barra-ferr #pm-texto { width: 260px; font: 15px "Times New Roman", serif; padding: 4px 6px; border: 1px solid #bbb; border-radius: 4px; }
-#barra .barra-ferr .pm-dica { flex-basis: 100%; text-align: center; color: #777; font-size: 12px; }
-#barra .barra-ferr .pm-dica:empty { display: none; }
 #barra #b-marcar.ligada, #barra #b-desenho.ligada { background: #ffe2c4; border-color: #ff8000; }
 /* × para apagar os objetos selecionados (canto inferior direito da moldura) */
 #b-x-sobre { position: absolute; z-index: 54; width: 20px; height: 20px; padding: 0; border: 1px solid #bbb; border-radius: 50%; background: #fff; color: #b00;
@@ -493,11 +494,11 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #barra .combo-menu button.ativo, html.strata-escuro #barra .combo-menu button.ativo-fmt {
     background: var(--ui-ativo); border-color: #ff9a3c; color: #ffc48a; }
   html.strata-escuro #modos #b-salvar, html.strata-escuro #ee-aplicar, html.strata-escuro #pm-ok { background: #2a6 !important; border-color: #2a6 !important; color: #fff; }
-  html.strata-escuro #aviso { background: var(--ui-fundo); color: #5fd17f; }
+  html.strata-escuro #aviso { background: #eceae6; color: #1b1b1b; }
+  html.strata-escuro #aviso::before { border-bottom-color: #eceae6; }
   html.strata-escuro #barra #b-camada { color: #ff9a3c; }
   html.strata-escuro #barra #b-strata { color: #ff9a3c; }
   html.strata-escuro #barra #barra-tabela, html.strata-escuro #barra .barra-ferr { background: #22252b; border-color: var(--ui-borda); color: var(--ui-texto); }
-  html.strata-escuro #barra .barra-ferr .pm-dica { color: var(--ui-suave); }
   html.strata-escuro #barra #barra-tabela .tab-cores .pt-pos { border-color: var(--ui-borda) !important; background: var(--ui-fundo); }
   html.strata-escuro #barra #barra-tabela .tab-cores .pt-pos.ativo { border-color: #ff9a3c !important; background: var(--ui-ativo); color: #ffc48a; }
   html.strata-escuro #barra-tabela [data-tab="sel-linha"] rect[fill], html.strata-escuro #barra-tabela [data-tab="sel-col"] rect[fill] { fill: #5b8cff; opacity: .75; }
@@ -537,7 +538,7 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #editor-eq textarea, html.strata-escuro .painel-mini input, html.strata-escuro #painel-marca input, html.strata-escuro #painel-desenho input {
     background: #17181d; color: var(--ui-texto); border-color: var(--ui-borda); }
   html.strata-escuro .painel-mini .rot, html.strata-escuro #pb-conta, html.strata-escuro #painel-marca .pm-rot,
-  html.strata-escuro #painel-marca .pm-dica, html.strata-escuro #ee-cores span, html.strata-escuro #painel-desenho .pm-dica { color: var(--ui-suave); }
+  html.strata-escuro #ee-cores span { color: var(--ui-suave); }
   html.strata-escuro #painel-marca .pm-termo, html.strata-escuro #painel-desenho .pm-termo { background: var(--ui-fundo2); border-color: var(--ui-borda); }
 html.strata-escuro #painel-marca [data-tipo="risca"], html.strata-escuro #painel-desenho [data-tipo="risca"] { color: var(--ui-texto); }
   html.strata-escuro body.editando .apostila mjx-container.eq-sel > svg { background: #24406b; }

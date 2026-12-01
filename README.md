@@ -197,12 +197,14 @@ MathJax (como o `fol.js` do site, que traz as macros do
   linha, seta, retângulo, elipse). Cada marcação e cada traço entram na hora, na
   camada, como um objeto; fora de camada, uma camada nova é criada no ponto do cursor.
 - **Objetos**: o objeto recém-criado fica selecionado, com um × no canto inferior
-  direito da moldura; o botão Selecionar (seta) da barra da ferramenta escolhe outros
-  (Shift ou Ctrl+clique soma à seleção). Com objetos selecionados, a barra muda o tipo
+  direito da moldura. Na marcação, as marcações da camada ficam emolduradas: clicar
+  numa delas a seleciona (alças e ×), arrastar marca de novo. No desenho, o botão
+  Selecionar (seta) da barra escolhe traços. Shift ou Ctrl+clique soma à seleção. Com objetos selecionados, a barra muda o tipo
   e a cor deles; Del ou Backspace apagam; Ctrl+A seleciona os do mesmo tipo da camada;
   Ctrl+X troca a moldura por uma tracejada animada e o próximo clique escolhe a camada
   para onde eles vão (numa âncora ou no texto). Esc desfaz um passo de cada vez
-  (recorte, seleção) e por fim desliga a ferramenta. Olho, tema e Salvar não desligam
+  (recorte, seleção) e por fim desliga a ferramenta. Dicas e avisos aparecem num
+  balão logo abaixo da barra. Olho, tema e Salvar não desligam
   a ferramenta; os outros botões da barra, sim.
 - **Sobreposições**: pairar sobre uma marcação ou desenho destaca a camada dela
   (âncora, conteúdo e sobreposições). Com a âncora selecionada, clicar numa
