@@ -159,7 +159,9 @@ body.sujo #modos .sep { display: block; }
 #modos-v button { box-shadow: 0 1px 6px rgba(0,0,0,.12); }
 /* Novo documento só na edição, à esquerda do tema: surge sem mover o tema e o ☰ (o canto) */
 body:not(.editando) #modos #b-novo { display: none; }
-#aviso { color: #2a6; background: #fff; border-radius: 4px; padding: 0 4px; }
+/* avisos e dicas: balão abaixo da barra */
+#aviso { position: fixed; z-index: 90; top: calc(var(--barra, 48px) + 10px); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 32px); box-sizing: border-box;
+  background: #2b2b2b; color: #fff; font: 13px/1.4 system-ui, sans-serif; padding: 6px 12px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,.25); pointer-events: none; text-align: center; }
 #aviso:empty { display: none; }
 @media print { #modos { display: none !important; } }
 
@@ -262,7 +264,6 @@ body.editando .apostila .marca { display: none; }
 body.editando .apostila [data-mk] { text-decoration: underline dotted #d9a400; }
 /* escolhendo os termos de uma marcação */
 body.escolhendo .apostila mjx-container { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='%23ff8000' stroke-width='1.6'/%3E%3C/svg%3E") 8 12, text; }
-body.escolhendo .apostila mjx-container:hover { background: #fff8e6; outline: 1px dashed #ff8000; }
 body.escolhendo .apostila .eq { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='%23ff8000' stroke-width='1.6'/%3E%3C/svg%3E") 8 12, text; }
 body.escolhendo .apostila .eq span { cursor: text; }
 body.escolhendo .apostila .eq span.marca, body.escolhendo .apostila .eq span.ancora-camada { cursor: pointer; }
@@ -275,26 +276,27 @@ body.escolhendo .apostila .eq span.marca, body.escolhendo .apostila .eq span.anc
 .alca-marca.dir::after { bottom: -7px; }
 .alca-marca:hover::before { width: 3px; }
 #retangulo[hidden] { display: none; }
-#painel-marca, #painel-desenho { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70;
-  width: min(680px, calc(100vw - 32px)); box-sizing: border-box;
-  background: #fff; border: 1px solid #bbb; border-radius: 8px; box-shadow: 0 6px 30px rgba(0,0,0,.25);
-  padding: 10px 12px; font: 14px system-ui, sans-serif; color: #333; }
-#painel-marca[hidden], #painel-desenho[hidden] { display: none; }
-#painel-marca .pm-linha[hidden], #painel-desenho .pm-linha[hidden] { display: none; }
-#painel-marca .pm-linha, #painel-desenho .pm-linha { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
-#painel-marca .pm-rot, #painel-desenho .pm-rot { width: 54px; color: #666; }
-#painel-marca .pm-dica, #painel-desenho .pm-dica { color: #777; font-size: 13px; }
-#painel-marca button, #painel-desenho button { font: inherit; border: 1px solid #ccc; background: #fff; border-radius: 5px; padding: 4px 10px; cursor: pointer; }
-#painel-marca button:hover, #painel-desenho button:hover { background: #eef; }
-#painel-marca button.ativo, #painel-desenho button.ativo { background: #ffe2c4; border-color: #ff8000; }
-#painel-marca .pm-cor, #painel-desenho .pm-cor { width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
-#painel-marca .pm-cor::before, #painel-desenho .pm-cor::before { content: ""; width: 16px; height: 16px; border-radius: 3px; background: var(--c); }
-#painel-marca .pm-termo, #painel-desenho .pm-termo { display: inline-flex; align-items: center; gap: 4px; background: #f3f3f6; border: 1px solid #ddd;
-  border-radius: 4px; padding: 2px 4px 2px 8px; font: 13px ui-monospace, Consolas, monospace; }
-#painel-marca .pm-termo button, #painel-desenho .pm-termo button { border: 0; background: none; padding: 0 4px; color: #a00; }
-#painel-marca .ee-botoes, #painel-desenho .ee-botoes { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
-#pm-ok { background: #2a6 !important; color: #fff; border-color: #2a6 !important; }
-#pm-apagar { margin-right: auto; color: #a00; }
+/* barras das ferramentas de marcação e desenho: logo abaixo da barra superior, como a da tabela */
+#barra .barra-ferr { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px;
+  padding: 4px 10px; background: #f3f3f3; border-bottom: 1px solid #ccc; box-shadow: 0 2px 4px rgba(0,0,0,.08); font: 14px system-ui, sans-serif; color: #333; }
+#barra .barra-ferr[hidden], #barra .barra-ferr .bf-grupo[hidden] { display: none; }
+#barra .barra-ferr .bf-grupo { display: inline-flex; align-items: center; gap: 3px; }
+#barra .barra-ferr button { width: 32px; height: 30px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+#barra .barra-ferr button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#barra .barra-ferr button.ativo { background: #ffe2c4; border-color: #ff8000; }
+#barra .barra-ferr .pm-cor { width: 26px; height: 26px; }
+#barra .barra-ferr .pm-cor::before { content: ""; width: 16px; height: 16px; border-radius: 3px; background: var(--c); }
+#barra .barra-ferr #pm-texto { width: 260px; font: 15px "Times New Roman", serif; padding: 4px 6px; border: 1px solid #bbb; border-radius: 4px; }
+#barra #b-marcar.ligada, #barra #b-desenho.ligada { background: #ffe2c4; border-color: #ff8000; }
+/* × para apagar os objetos selecionados (canto inferior direito da moldura) */
+#b-x-sobre { position: absolute; z-index: 54; width: 20px; height: 20px; padding: 0; border: 1px solid #bbb; border-radius: 50%; background: #fff; color: #b00;
+  font: bold 15px/16px system-ui, sans-serif; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+#b-x-sobre:hover { background: #fde8e8; border-color: #b00; }
+#b-x-sobre[hidden], body:not(.editando) #b-x-sobre { display: none; }
+/* Ctrl+X: os objetos recortados ficam com a moldura tracejada correndo, e o cursor escolhe a camada */
+.apostila svg.tinta .moldura.recorte { stroke-dasharray: 4 3; animation: formigas .5s linear infinite; }
+@keyframes formigas { to { stroke-dashoffset: -7; } }
+body.recortando section.pagina, body.recortando section.pagina * { cursor: crosshair !important; }
 /* desenho */
 .apostila svg.tinta .traco.marca-livre { opacity: .42; stroke-linecap: butt; }
 .apostila svg.tinta .traco.marca-livre.anima { animation-name: mk-traco; }
@@ -304,9 +306,9 @@ body.escolhendo .apostila .eq span.marca, body.escolhendo .apostila .eq span.anc
 #pd-ok { background: #2a6 !important; color: #fff; border-color: #2a6 !important; }
 #pd-apagar { margin-right: auto; color: #a00; }
 body.desenhando section.pagina { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
-body.desenhando #barra { pointer-events: none; }
-body.desenhando #barra > * { opacity: .4; }   /* a barra continua opaca; só os botões ficam apagados */
-body.desenhando section.pagina * { pointer-events: none !important; }   /* nada reage ao mouse (destaques, âncoras) */
+/* desenhando, nada da página reage ao mouse (destaques, links), menos as âncoras (escolhem a camada);
+   no Ctrl+X, a página toda serve para escolher a camada */
+body.desenhando:not(.recortando) section.pagina *:not(.ancora-camada):not(.ancora-camada *) { pointer-events: none !important; }
 @media print { #painel-marca, #painel-desenho, #retangulo { display: none !important; } }
 .apostila svg.tinta .apagada { opacity: .15; }
 .apostila svg.tinta .pinta.apagada { opacity: .12; }
@@ -367,7 +369,7 @@ body.editando .apostila .ancora-camada.pairada { outline: 2px solid #ff8000; out
 #barra [data-tipo="liga"] .ci, #barra #b-marcar[data-tipo="liga"] { color: #e020b0; }
 #barra #b-cor .barra-cor { fill: var(--c, #111); }
 /* fórmula selecionada no modo edição */
-body.editando .apostila .ancora-camada.na-selecao { background: #9cc3ff !important; border-color: #2f6fe0 !important; color: #1d4fae !important; }
+body.editando .apostila .ancora-camada.na-selecao, body.editando .apostila .ancora-camada.da-ferr { background: #9cc3ff !important; border-color: #2f6fe0 !important; color: #1d4fae !important; }
 /* botão do olho e âncoras recolhidas (linha vertical na cor da âncora) */
 #barra #b-olho .olho-fechado { display: none; }
 body.ancoras-recolhidas #barra #b-olho .olho-aberto { display: none; }
@@ -384,7 +386,7 @@ body.editando.ancoras-recolhidas .apostila .ancora-camada:hover > svg { display:
   width: 18px; height: 18px; padding: 2px; background: #fff; border: 1px solid var(--linha); border-radius: 4px; z-index: 5; pointer-events: none; }
 body.editando.ancoras-recolhidas .apostila .ancora-camada:hover > svg { color: #ff8000; }
 body.editando.ancoras-recolhidas .apostila .fragment:not(span) > .ancora-camada:hover > svg { bottom: auto; top: 0; left: -16px; }
-body.editando.ancoras-recolhidas .apostila .ancora-camada.na-selecao { background: #2f6fe0 !important; }
+body.editando.ancoras-recolhidas .apostila .ancora-camada.na-selecao, body.editando.ancoras-recolhidas .apostila .ancora-camada.da-ferr { background: #2f6fe0 !important; }
 body.editando.ancoras-recolhidas .apostila .camada-foco > .ancora-camada,
 body.editando.ancoras-recolhidas .apostila .ancora-camada:hover,
 body.editando.ancoras-recolhidas .apostila .ancora-camada.pairada { background: var(--linha); outline: 2px solid var(--linha); outline-offset: 1px; }
@@ -486,15 +488,15 @@ html.strata-escuro #b-tema .sol { display: none; }
     background: var(--ui-fundo); color: var(--ui-texto); border-color: var(--ui-borda); }
   html.strata-escuro #modos button:hover, html.strata-escuro #b-sumario:hover, html.strata-escuro #barra button:hover,
   html.strata-escuro .painel-mini button:hover, html.strata-escuro #painel-marca button:hover, html.strata-escuro #painel-desenho button:hover { background: var(--ui-fundo2); }
-  html.strata-escuro #modos button.ativo, html.strata-escuro #barra .ativo-fmt, html.strata-escuro #barra #b-camada.ligada,
-  html.strata-escuro #painel-marca button.ativo, html.strata-escuro #painel-desenho button.ativo, html.strata-escuro #editor-eq .ee-cor.ativo,
+  html.strata-escuro #modos button.ativo, html.strata-escuro #barra .ativo-fmt, html.strata-escuro #barra #b-camada.ligada, html.strata-escuro #barra #b-marcar.ligada, html.strata-escuro #barra #b-desenho.ligada,
+  html.strata-escuro #painel-marca button.ativo, html.strata-escuro #painel-desenho button.ativo, html.strata-escuro #barra .barra-ferr button.ativo, html.strata-escuro #editor-eq .ee-cor.ativo,
   html.strata-escuro #barra .combo-menu button.ativo, html.strata-escuro #barra .combo-menu button.ativo-fmt {
     background: var(--ui-ativo); border-color: #ff9a3c; color: #ffc48a; }
   html.strata-escuro #modos #b-salvar, html.strata-escuro #ee-aplicar, html.strata-escuro #pm-ok { background: #2a6 !important; border-color: #2a6 !important; color: #fff; }
-  html.strata-escuro #aviso { background: var(--ui-fundo); color: #5fd17f; }
-  html.strata-escuro #barra #b-camada { color: #ff9a3c; }
+  html.strata-escuro #aviso { background: #eceae6; color: #1b1b1b; }
+  html.strata-escuro   html.strata-escuro #barra #b-camada { color: #ff9a3c; }
   html.strata-escuro #barra #b-strata { color: #ff9a3c; }
-  html.strata-escuro #barra #barra-tabela { background: #22252b; border-color: var(--ui-borda); }
+  html.strata-escuro #barra #barra-tabela, html.strata-escuro #barra .barra-ferr { background: #22252b; border-color: var(--ui-borda); color: var(--ui-texto); }
   html.strata-escuro #barra #barra-tabela .tab-cores .pt-pos { border-color: var(--ui-borda) !important; background: var(--ui-fundo); }
   html.strata-escuro #barra #barra-tabela .tab-cores .pt-pos.ativo { border-color: #ff9a3c !important; background: var(--ui-ativo); color: #ffc48a; }
   html.strata-escuro #barra-tabela [data-tab="sel-linha"] rect[fill], html.strata-escuro #barra-tabela [data-tab="sel-col"] rect[fill] { fill: #5b8cff; opacity: .75; }
@@ -534,7 +536,7 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #editor-eq textarea, html.strata-escuro .painel-mini input, html.strata-escuro #painel-marca input, html.strata-escuro #painel-desenho input {
     background: #17181d; color: var(--ui-texto); border-color: var(--ui-borda); }
   html.strata-escuro .painel-mini .rot, html.strata-escuro #pb-conta, html.strata-escuro #painel-marca .pm-rot,
-  html.strata-escuro #painel-marca .pm-dica, html.strata-escuro #ee-cores span, html.strata-escuro #painel-desenho .pm-dica { color: var(--ui-suave); }
+  html.strata-escuro #ee-cores span { color: var(--ui-suave); }
   html.strata-escuro #painel-marca .pm-termo, html.strata-escuro #painel-desenho .pm-termo { background: var(--ui-fundo2); border-color: var(--ui-borda); }
 html.strata-escuro #painel-marca [data-tipo="risca"], html.strata-escuro #painel-desenho [data-tipo="risca"] { color: var(--ui-texto); }
   html.strata-escuro body.editando .apostila mjx-container.eq-sel > svg { background: #24406b; }
@@ -677,7 +679,7 @@ body:not(.editando) #b-rotulo { display: none; }
   html.strata-escuro .apostila .ambiente[data-tipo="teorema"] { --amb-fundo: #22243a; --amb: #7f86ff; }
   html.strata-escuro .apostila .ambiente[data-tipo="exemplo"] { --amb-fundo: #2e2418; }
   html.strata-escuro .apostila .ambiente[data-tipo="observacao"] { --amb-fundo: #26272b; }
-  html.strata-escuro #ee-label, html.strata-escuro #b-rotulo, html.strata-escuro #img-legenda, html.strata-escuro #b-x-legenda { background: var(--ui-fundo2); color: var(--ui-texto); border-color: var(--ui-borda); }
+  html.strata-escuro #ee-label, html.strata-escuro #b-rotulo, html.strata-escuro #img-legenda, html.strata-escuro #b-x-legenda, html.strata-escuro #b-x-sobre { background: var(--ui-fundo2); color: var(--ui-texto); border-color: var(--ui-borda); }
 }
 
 /* vídeo e conteúdo embutido */

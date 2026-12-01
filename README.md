@@ -190,15 +190,25 @@ MathJax (como o `fol.js` do site, que traz as macros do
   chegar a ela pelas setas) a seleciona. Com a âncora selecionada, Del ou o botão
   Camada a juntam à anterior (as sobreposições vão junto). Arraste-a para mudar
   onde a camada começa (as sobreposições a acompanham).
-- **Marcar**: com o cursor numa camada, escolha o tipo e arraste de termo a termo
-  na fórmula (no texto, selecione o trecho). A marcação entra nessa camada; fora de
-  camada, uma camada nova é criada no ponto do cursor.
-- **Desenhar**: com o cursor numa camada, desenhe na página (caneta, marca-texto,
-  linha, seta, retângulo, elipse). Enter conclui, Esc cancela, Ctrl+Z desfaz o
-  último traço. Cada traço entra na camada como um objeto.
+- **Marcar** e **Desenhar**: os botões da barra de cima só ligam e desligam a
+  ferramenta; as opções (tipo, cor, espessura) ficam numa barra logo abaixo. Com o
+  cursor numa camada (ou depois de clicar numa âncora), arraste de termo a termo na
+  fórmula (no texto, selecione o trecho) ou desenhe na página (caneta, marca-texto,
+  linha, seta, retângulo, elipse). Cada marcação e cada traço entram na hora, na
+  camada, como um objeto; fora de camada, uma camada nova é criada no ponto do cursor.
+- **Objetos**: o objeto recém-criado fica selecionado, com um × no canto inferior
+  direito da moldura. Na marcação, as marcações da camada ficam emolduradas: clicar
+  numa delas a seleciona (alças e ×), arrastar marca de novo. No desenho, o botão
+  Selecionar (seta) da barra escolhe traços. Shift ou Ctrl+clique soma à seleção. Com objetos selecionados, a barra muda o tipo
+  e a cor deles; Del ou Backspace apagam; Ctrl+A seleciona os do mesmo tipo da camada;
+  Ctrl+X troca a moldura por uma tracejada animada e o próximo clique escolhe a camada
+  para onde eles vão (numa âncora ou no texto). Esc desfaz um passo de cada vez
+  (recorte, seleção) e por fim desliga a ferramenta. Dicas e avisos aparecem num
+  balão logo abaixo da barra. Olho, tema e Salvar não desligam
+  a ferramenta; os outros botões da barra, sim.
 - **Sobreposições**: pairar sobre uma marcação ou desenho destaca a camada dela
   (âncora, conteúdo e sobreposições). Com a âncora selecionada, clicar numa
-  sobreposição da camada abre a ferramenta para mudá-la ou apagá-la.
+  sobreposição da camada liga a ferramenta com ela selecionada.
 - Colar: texto do Word, PDF ou web entra limpo (só estrutura, negrito,
   itálico, links e fórmulas do Strata); Ctrl+Shift+V cola como texto puro.
 - Alt+↑ / Alt+↓ movem o bloco do cursor (com as notas laterais dele).

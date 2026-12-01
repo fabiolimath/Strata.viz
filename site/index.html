@@ -193,11 +193,12 @@
         <li><b>Texto</b>: clique e digite. A barra de cima tem estilos de parágrafo (título, subtítulo, equação, citação), negrito, itálico, cores, links, listas, alinhamento e recuo.</li>
         <li><b>Fórmulas</b>: <kbd>Alt</kbd>+<kbd>X</kbd> insere uma fórmula na linha; o menu de equações insere uma destacada. Um clique numa fórmula a seleciona; dois cliques abrem o LaTeX, com prévia.</li>
         <li><b>Camada</b>: ponha o cursor onde a camada deve começar e clique no botão de camada (<kbd>Alt</kbd>+<kbd>C</kbd>). Arraste a âncora para mudar onde ela começa (as sobreposições vão junto).</li>
-        <li><b>Marcação e desenho</b>: com o cursor numa camada, escolha o tipo no botão de marcação e arraste de termo a termo na fórmula (no texto, selecione o trecho), ou desenhe com o botão de desenho. A sobreposição entra nessa camada; fora de camada, uma camada nova é criada no ponto do cursor. Pairar sobre uma sobreposição mostra a camada dela; com a âncora selecionada, clique numa sobreposição para mudá-la ou apagá-la.</li>
+        <li><b>Marcação e desenho</b>: os botões de marcação e de desenho ligam e desligam a ferramenta, e as opções aparecem numa barra logo abaixo da barra de cima. Com o cursor numa camada (ou depois de clicar numa âncora), arraste de termo a termo na fórmula (no texto, selecione o trecho) ou desenhe na página. Cada marcação e cada traço entram na hora, na camada, como um objeto; fora de camada, uma camada nova é criada no ponto do cursor.</li>
+        <li><b>Objetos</b>: o objeto novo fica selecionado, com um × no canto da moldura. Na marcação, clique numa marcação para editá-la (arrastar marca de novo); no desenho, o botão Selecionar escolhe os traços. A barra muda tipo e cor dos selecionados, <kbd>Del</kbd> apaga, <kbd>Ctrl</kbd>+<kbd>A</kbd> seleciona os da camada e <kbd>Ctrl</kbd>+<kbd>X</kbd> leva para a camada do próximo clique. Pairar sobre uma sobreposição mostra a camada dela; com a âncora selecionada, clique numa sobreposição para editá-la.</li>
         <li><b>Salvar</b>: o disquete aparece quando há alterações; <kbd>Ctrl</kbd>+<kbd>S</kbd> grava o próprio arquivo.</li>
       </ol>
     </div>
-    <figure><a href="img/marcacao.webp"><img src="img/marcacao.webp" alt="Painel de marcação aberto, com os oito tipos, as seis cores e o termo escolhido na fórmula" loading="lazy"></a><figcaption>O painel de uma marcação: tipo, cor e os termos marcados.</figcaption></figure>
+    <figure><a href="img/marcacao.webp"><img src="img/marcacao.webp" alt="Ferramenta de marcação ligada: a barra com Selecionar, os oito tipos e as cores, abaixo da barra de cima, e uma marcação selecionada na fórmula" loading="lazy"></a><figcaption>A ferramenta de marcação: a barra de opções e uma marcação selecionada, com o × para apagar.</figcaption></figure>
   </div>
   <h3 style="margin-top:28px">Atalhos</h3>
   <table class="atalhos">
@@ -207,6 +208,7 @@
     <tr><td><kbd>Alt</kbd>+<kbd>C</kbd></td><td>Camada no ponto do cursor</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>Mostra ou recolhe as âncoras</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Desfaz / refaz</td></tr>
+    <tr><td><kbd>Del</kbd> · <kbd>Ctrl</kbd>+<kbd>A</kbd> · <kbd>Ctrl</kbd>+<kbd>X</kbd> · <kbd>Esc</kbd></td><td>Com marcação ou desenho ligado: apaga os selecionados · seleciona os da camada · muda de camada · cancela ou desliga</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd> · <kbd>Ctrl</kbd>+<kbd>H</kbd></td><td>Link · localizar e substituir (também no LaTeX das fórmulas)</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Salva o arquivo</td></tr>
   </table>
