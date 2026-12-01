@@ -81,20 +81,23 @@ salva como `novo_documento.html`.
 - **Marcações** sobre termos já escritos:
   - na fórmula, `\mk{nome}{termo}` rotula o termo (não muda a aparência); no
     texto, `<span data-mk="nome">trecho</span>`;
-  - a camada que marca é
-    `<span class="fragment marca" data-marca="nome1 nome2" data-tipo="destaque" data-cor="amarelo"></span>`,
-    no ponto do texto em que a marcação aparece no modo apresentação.
+  - a marcação é uma sobreposição da camada:
+    `<span class="marca" data-marca="nome" data-tipo="destaque" data-cor="amarelo"></span>`
+    (um termo por marcação; a `liga` tem dois, `data-marca="nome1 nome2"`), guardada no
+    início do elemento da camada (`.fragment`). Entra com a camada, depois do conteúdo dela
+    (uma camada só com sobreposições é um `<span class="fragment">` vazio); cada termo só
+    aparece quando ele já está visível.
   - Tipos: `destaque`, `risca`, `circula`, `caixa`, `seta`, `liga` (seta do 1º
     termo ao 2º), `check` e `texto` (`data-texto="..."`, fórmulas entre `$...$`).
   - Cores: `amarelo`, `verde`, `laranja`, `azul`, `rosa`, `vermelho` (no
     `texto`: `preto`, `azul`, `laranja`, `vermelho`, `verde`, `roxo`).
-- **Desenho**: `<span class="fragment marca" data-tipo="desenho" data-tracos="..."></span>`
-  no ponto do texto em que o desenho aparece. Cada traço é
+- **Desenho**: sobreposição da camada, como as marcações, com um traço por elemento:
+  `<span class="marca" data-tipo="desenho" data-tracos="..."></span>`. O traço é
   `ferramenta cor espessura: x,y x,y ...`, separados por `;`. Ferramentas:
   `livre`, `marca` (marca-texto), `linha`, `seta`, `ret`, `elipse`; cores:
   `preto`, `azul`, `laranja`, `vermelho`, `verde`, `roxo`, `amarelo`. x conta da
-  esquerda da página e y do alto do bloco em que está a âncora, em px de uma
-  página de 860 px: o desenho acompanha esse parágrafo quando o texto de cima muda.
+  esquerda da página e y do alto do bloco em que a camada começa, em px de uma
+  página de 860 px: o desenho acompanha esse bloco quando o texto de cima muda.
 - **Notas de rodapé**: chamada `<sup class="ref-nota" data-nota="nr-1">1</sup>` no texto
   e `<div class="notas-rodape"><p class="nota-rodape" id="nr-1" data-n="1">...</p></div>`
   no pé da página (numeradas pela ordem das chamadas; na apresentação, a nota
@@ -183,13 +186,17 @@ MathJax (como o `fol.js` do site, que traz as macros do
 - Um clique numa fórmula seleciona; dois cliques abrem o LaTeX com prévia
   (Enter aplica, Ctrl+Enter quebra a linha). Alt+X insere fórmula na linha.
 - **Camada** (Alt+C): começa no ponto do cursor. Cada camada tem uma âncora
-  laranja; clique e use Camada para juntá-la à anterior, ou arraste-a.
-- **Marcar**: clique no ponto do texto em que a marcação deve aparecer, escolha
-  o tipo e arraste de termo a termo na fórmula (no texto, selecione o trecho).
-- **Desenhar**: clique no ponto do texto em que o desenho deve aparecer e
-  desenhe na página (caneta, marca-texto, linha, seta, retângulo, elipse,
-  borracha que apaga o traço inteiro). Enter conclui, Esc cancela, Ctrl+Z desfaz
-  o último traço. Clique na âncora para mudar o desenho.
+  laranja; clique e use Camada para juntá-la à anterior (as sobreposições vão
+  junto), ou arraste-a (as sobreposições a acompanham).
+- **Marcar**: com o cursor numa camada, escolha o tipo e arraste de termo a termo
+  na fórmula (no texto, selecione o trecho). A marcação entra nessa camada; fora de
+  camada, uma camada nova é criada no ponto do cursor.
+- **Desenhar**: com o cursor numa camada, desenhe na página (caneta, marca-texto,
+  linha, seta, retângulo, elipse). Enter conclui, Esc cancela, Ctrl+Z desfaz o
+  último traço. Cada traço entra na camada como um objeto.
+- **Sobreposições**: pairar sobre uma marcação ou desenho destaca a camada dela
+  (âncora, conteúdo e sobreposições). Com a âncora selecionada, clicar numa
+  sobreposição da camada abre a ferramenta para mudá-la ou apagá-la.
 - Colar: texto do Word, PDF ou web entra limpo (só estrutura, negrito,
   itálico, links e fórmulas do Strata); Ctrl+Shift+V cola como texto puro.
 - Alt+↑ / Alt+↓ movem o bloco do cursor (com as notas laterais dele).

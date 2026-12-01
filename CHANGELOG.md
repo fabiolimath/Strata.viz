@@ -2,6 +2,22 @@
 
 ## Próxima versão
 
+- Camadas unificadas: há um tipo só de camada, que pode ter conteúdo e sobreposições
+  (marcações e desenhos). Marcações e desenhos deixam de ser camadas com âncora própria:
+  entram na camada em que está o cursor (fora de camada, cria uma) e aparecem com ela no
+  modo apresentação, depois do conteúdo. Cada termo marcado só aparece quando ele já está
+  na tela, como antes.
+- Uma marcação por termo (a ligação tem dois) e um desenho por traço.
+- Pairar sobre uma sobreposição destaca a camada dela: âncora, conteúdo e as outras
+  sobreposições. Com a âncora selecionada, as sobreposições da camada ficam em destaque e
+  clicar numa delas abre a ferramenta para editá-la.
+- Juntar a camada à anterior leva as sobreposições junto; arrastar a âncora também. Na
+  primeira camada, que vai para o fundo, as sobreposições ficam numa camada vazia no mesmo
+  ponto.
+- Sem a borracha no desenho.
+- Formato novo, sem compatibilidade com o antigo (`span.fragment.marca`): o Exemplo 3 foi
+  convertido (cada camada de marcação virou uma camada vazia com as marcações).
+
 - Caixa nova (Definição, Teorema, ...): o cursor fica dentro dela, depois do título, para
   começar a escrever. O título é seguido de espaço fixo (não some ao digitar).
 - Cursor solto entre dois blocos da página: o que se digita vai para um parágrafo novo ali.

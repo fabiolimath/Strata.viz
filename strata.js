@@ -133,9 +133,9 @@
   <span class="combo grupo" id="c-midia"><button type="button" id="b-midia" class="b-icone" title="Imagem, vídeo e símbolos" aria-label="Imagem, vídeo e símbolos"></button><button type="button" class="combo-seta" title="Imagem, vídeo e símbolos: escolher" aria-label="Imagem, vídeo e símbolos: escolher">▾</button>
     <span class="combo-menu" hidden=""><button type="button" id="b-imagem" title="Inserir imagem: colar, arrastar, arquivo ou link"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span>Imagem</button><button type="button" id="b-video" title="Inserir vídeo ou conteúdo embutido (YouTube, Vimeo, GeoGebra, código de incorporação)"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></span>Vídeo</button><button type="button" id="b-simbolos" title="Símbolos e caracteres especiais"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="16" font-family="Times New Roman, serif" fill="currentColor" stroke="none">Ω</text></svg></span>Símbolos</button></span></span>
   <button type="button" id="b-tabela" class="b-icone" title="Inserir tabela" aria-label="Inserir tabela"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.5h18M3 15h18M9 4v16M15 4v16"/></svg></button>
-  <span class="combo" id="c-desenho"><button type="button" id="b-desenho" class="b-icone com-emblema" title="Insere camada de desenho: caneta, marca-texto, linha, seta, retângulo e elipse, livres na página. O desenho aparece, no modo apresentação, no ponto do cursor, e acompanha o parágrafo em que está a âncora. O botão abre com a última ferramenta e cor usadas." aria-label="Desenhar"></button><button type="button" class="combo-seta" title="Escolher a ferramenta de desenho" aria-label="Escolher a ferramenta de desenho">▾</button>
+  <span class="combo" id="c-desenho"><button type="button" id="b-desenho" class="b-icone com-emblema" title="Desenho: caneta, marca-texto, linha, seta, retângulo e elipse, livres na página. Cada traço entra na camada em que está o cursor (fora de camada, cria uma) e aparece com ela, depois do conteúdo. O botão abre com a última ferramenta e cor usadas." aria-label="Desenhar"></button><button type="button" class="combo-seta" title="Escolher a ferramenta de desenho" aria-label="Escolher a ferramenta de desenho">▾</button>
     <span class="combo-menu" hidden=""><button type="button" data-ferr="livre"><span class="ci"></span>Caneta</button><button type="button" data-ferr="marca"><span class="ci"></span>Marca-texto</button><button type="button" data-ferr="linha"><span class="ci"></span>Linha</button><button type="button" data-ferr="seta"><span class="ci"></span>Seta</button><button type="button" data-ferr="ret"><span class="ci"></span>Retângulo</button><button type="button" data-ferr="elipse"><span class="ci"></span>Elipse</button></span></span>
-  <span class="combo" id="c-marcar"><button type="button" id="b-marcar" class="b-icone com-emblema" title="Insere camada de marcação. Marca termos já escritos (destaque, risco, círculo, seta...); a marcação aparece, no modo apresentação, no ponto do cursor. O botão abre com o último tipo e cor usados." aria-label="Marcar"></button><button type="button" class="combo-seta" title="Escolher o tipo de marcação" aria-label="Escolher o tipo de marcação">▾</button>
+  <span class="combo" id="c-marcar"><button type="button" id="b-marcar" class="b-icone com-emblema" title="Marcação: marca termos já escritos (destaque, risco, círculo, seta...). Entra na camada em que está o cursor (fora de camada, cria uma) e aparece com ela, depois do conteúdo; cada termo só aparece quando ele já está na tela. O botão abre com o último tipo e cor usados." aria-label="Marcar"></button><button type="button" class="combo-seta" title="Escolher o tipo de marcação" aria-label="Escolher o tipo de marcação">▾</button>
     <span class="combo-menu" hidden=""><button type="button" data-tipo="destaque" title="Destaque (marca-texto)"><span class="ci"></span>Destaque (marca-texto)</button><button type="button" data-tipo="risca" title="Risco"><span class="ci"></span>Risco</button><button type="button" data-tipo="circula" title="Círculo"><span class="ci"></span>Círculo</button><button type="button" data-tipo="caixa" title="Retângulo"><span class="ci"></span>Retângulo</button><button type="button" data-tipo="seta" title="Seta apontando para cada termo"><span class="ci"></span>Seta apontando para cada termo</button><button type="button" data-tipo="liga" title="Seta ligando o 1º termo ao 2º"><span class="ci"></span>Seta ligando o 1º termo ao 2º</button><button type="button" data-tipo="check" title="Visto (✓)"><span class="ci"></span>Visto (✓)</button><button type="button" data-tipo="texto" title="Texto à direita do termo"><span class="ci"></span>Texto</button></span></span>
   <span class="combo grupo" id="c-eq"><button type="button" id="b-eqs" class="b-icone" title="Equações" aria-label="Equações"></button><button type="button" class="combo-seta" title="Equações: escolher" aria-label="Equações: escolher">▾</button>
     <span class="combo-menu" hidden=""><button type="button" id="b-inline" title="Fórmula no meio do texto, na posição do cursor (Alt+X)"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="5" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="17">x</text><text x="14" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="10">2</text></svg></span>Equação em linha (Alt+X)</button><button type="button" id="b-display" title="Equação destacada (centralizada), abaixo do parágrafo atual"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20M2 21.5h20" stroke-width="1.3"/><g transform="translate(2.2 1.6) scale(.8)"><text x="6" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="17">x</text><text x="15" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="10">2</text></g></svg></span>Equação destacada</button></span></span>
@@ -212,7 +212,7 @@
 <div id="retangulo" hidden=""></div>
 <div id="painel-desenho" hidden="">
   <div class="pm-linha"><b>Desenho</b> <span class="pm-dica">Desenhe na página. Tudo o que fizer aqui é uma camada só. Enter conclui, Esc cancela, Ctrl+Z desfaz o último traço.</span></div>
-  <div class="pm-linha"><span class="pm-rot">Ferram.</span><button type="button" data-ferr="livre" title="Caneta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-5 5-7 6.5-7 2 0 .5 6 3 6s3.5-7 8-10"/></svg></button><button type="button" data-ferr="marca" title="Marca-texto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"/><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/></svg></button><button type="button" data-ferr="linha" title="Linha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/></svg></button><button type="button" data-ferr="seta" title="Seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L19 5M11 5h8v8"/></svg></button><button type="button" data-ferr="ret" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1"/></svg></button><button type="button" data-ferr="elipse" title="Elipse"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6.5"/></svg></button><button type="button" data-ferr="borracha" title="Borracha (apaga o traço inteiro)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h12M5.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12 18H9z"/><path d="M9.5 10.5l5 5"/></svg></button></div>
+  <div class="pm-linha"><span class="pm-rot">Ferram.</span><button type="button" data-ferr="livre" title="Caneta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-5 5-7 6.5-7 2 0 .5 6 3 6s3.5-7 8-10"/></svg></button><button type="button" data-ferr="marca" title="Marca-texto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"/><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/></svg></button><button type="button" data-ferr="linha" title="Linha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/></svg></button><button type="button" data-ferr="seta" title="Seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L19 5M11 5h8v8"/></svg></button><button type="button" data-ferr="ret" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1"/></svg></button><button type="button" data-ferr="elipse" title="Elipse"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6.5"/></svg></button></div>
   <div class="pm-linha"><span class="pm-rot">Cor</span><button type="button" class="pm-cor" data-dcor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-dcor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-dcor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-dcor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-dcor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-dcor="roxo" style="--c:#8e24aa" title="roxo"></button><button type="button" class="pm-cor" data-dcor="amarelo" style="--c:#ffe600" title="amarelo"></button><span class="pm-rot" style="width:auto;margin-left:12px">Traço</span><button type="button" data-esp="1.6" title="Fino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="1.4"/></svg></button><button type="button" data-esp="2.6" title="Médio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="2.6"/></svg></button><button type="button" data-esp="4.5" title="Grosso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="4.4"/></svg></button></div>
   <div class="ee-botoes"><button type="button" id="pd-apagar">Apagar desenhos</button><button type="button" id="pd-desfazer" title="Desfazer o último traço (Ctrl+Z)">Desfazer traço</button><button type="button" id="pd-cancelar">Cancelar</button><button type="button" id="pd-ok">Concluir</button></div>
 </div>
@@ -356,7 +356,7 @@
     function cursorNoFimDe(el) {
       const sec = el.closest('section.pagina'); if (!sec) return;
       const r = document.createRange();
-      if (el.matches('.marca, mjx-container')) { const n = el.nextSibling; if (n && n.nodeType === 3 && n.data[0] === '\u200B') r.setStart(n, 1); else r.setStartAfter(el); }
+      if (el.matches('mjx-container')) { const n = el.nextSibling; if (n && n.nodeType === 3 && n.data[0] === '\u200B') r.setStart(n, 1); else r.setStartAfter(el); }
       else {
         // último texto editável dentro da camada (depois de fórmulas e âncoras, o espaço invisível que as segue)
         const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: t => t.parentElement.closest('mjx-container, .marca, .ancora-camada, .tinta-html') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
@@ -462,7 +462,7 @@
     const $ = id => document.getElementById(id);
     const BLOCOS = 'p, div.eq, div.caixa, h1, h2, h3, h4, h5, h6, pre, blockquote, aside.nota, li, .subtitulo';
     // tabela, vídeo e caixa de ambiente (exemplo, definição, ...) ficam numa linha própria (div.linha-objeto):
-    // os pontos antes e depois deles recebem o cursor e as âncoras de camada, marcação e desenho, como na equação destacada
+    // os pontos antes e depois deles recebem o cursor e as âncoras de camada, como na equação destacada
     const LINHA_OBJ = 'div.linha-objeto';
     const OBJ_LINHA = 'table, div.video, div.ambiente';
     const BLOCOS_L = BLOCOS + ', ' + LINHA_OBJ;
@@ -503,26 +503,17 @@
       document.querySelectorAll('section.pagina').forEach(s => s.setAttribute('contenteditable', 'true'));
       document.querySelectorAll('section.pagina > .rodape').forEach(r => r.setAttribute('contenteditable', 'false'));   // número da página: automático
       document.querySelectorAll('.apostila .marca').forEach(prepararIcone);
-      soltasParaDentro(); embrulharObjetos(); numerarPaginas();
+      embrulharObjetos(); numerarPaginas();
       iconesCamada(); garantirPontos();
       montarSumario();
       HIST.atual = null;
-    }
-    // marcação solta entre dois parágrafos ocupa uma linha só para ela: vai para o fim do parágrafo
-    // anterior (fica no mesmo ponto da ordem das camadas)
-    function soltasParaDentro() {
-      document.querySelectorAll('section.pagina > .marca').forEach(m => {
-        let a = m.previousSibling;
-        while (a && (a.nodeType === 3 && !a.data.trim() || a.nodeType === 8)) a = a.previousSibling;
-        if (a && a.nodeType === 1 && a.matches(BLOCOS)) a.append(m);
-      });
     }
     // Fórmulas, âncoras e marcações não são editáveis; sem texto ao lado delas, o navegador
     // não deixa pôr o cursor antes ou depois. No modo edição ganham um espaço invisível (U+200B).
     const ZW = '\u200B';
     function garantirPontos() {
       if (embrulharObjetos()) iconesCamada();
-      document.querySelectorAll('section.pagina').forEach(sec => sec.querySelectorAll('mjx-container, .marca, .ancora-camada, ' + LINHA_OBJ + ' > *, img:not(span.figura > img), span.figura').forEach(e => {
+      document.querySelectorAll('section.pagina').forEach(sec => sec.querySelectorAll('mjx-container, .ancora-camada, ' + LINHA_OBJ + ' > *, img:not(span.figura > img), span.figura').forEach(e => {
         if (!e.parentElement || e.parentElement.closest('mjx-container, .tinta-html')) return;
         if (e.parentElement.matches('table, tbody, thead, tr')) {   // âncora de tabela: texto solto aí vira célula fantasma
           [...e.parentElement.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); }); return;
@@ -534,7 +525,7 @@
     }
     // Cursor e espaços invisíveis: para o teclado e o mouse, cada fórmula (ou âncora) é um
     // "caractere" só; os espaços invisíveis ao lado dela não contam.
-    const NAO_EDIT = 'mjx-container, .marca, .ancora-camada';
+    const NAO_EDIT = 'mjx-container, .ancora-camada';
     const OBJETOS = 'img, span.figura';   // imagens: um "caractere" só, como as fórmulas
     function itensDoBloco(b) {   // lista plana: caracteres de texto e elementos não editáveis
       const it = [];
@@ -543,7 +534,7 @@
           if (f.nodeType === 3) for (let i = 0; i < f.data.length; i++) it.push({ no: f, i, zw: f.data[i] === ZW });
           else if (f.nodeType === 1) {
             if (f.matches(NAO_EDIT + ', ' + OBJETOS) || (f.matches(OBJ_LINHA) && n.matches(LINHA_OBJ))) it.push({ el: f });
-            else if (!f.matches('.tinta-html, svg.tinta, aside.nota, .rodape')) rec(f);
+            else if (!f.matches('.tinta-html, svg.tinta, aside.nota, .rodape, .marca')) rec(f);
           }
         }
       })(b);
@@ -728,7 +719,7 @@
       if (el.matches('mjx-container')) {
         const w = el.parentElement; el.remove();
         if (w && w.matches('span.eq-cor') && !w.textContent.replace(/[\s\u200B]/g, '') && !w.querySelector('mjx-container')) w.remove();
-      } else if (el.matches('.marca')) { el.remove(); MK.limpeza = limparRotulos(); }
+      }
       else if (el.matches('.ancora-camada')) { const f = el.parentElement; removerCamada(f); iconesCamada(); focarCamada(null); }
       else if (el.matches(OBJETOS + ', ' + OBJ_LINHA)) {   // imagem, tabela, vídeo, caixa: some inteiro, como a equação destacada
         const L = el.parentElement; el.remove();
@@ -836,7 +827,7 @@
     function sairEdicao() {
       if (DS.rascunho) fecharDesenho();
       if (document.body.classList.contains('escolhendo')) fecharPainel();
-      document.querySelectorAll('.apostila .marca').forEach(m => { m.removeAttribute('draggable'); m.innerHTML = ''; });
+      document.querySelectorAll('.apostila .marca').forEach(m => { m.removeAttribute('contenteditable'); m.innerHTML = ''; });
       tirarIconesCamada(); tirarPontos();
       document.body.classList.remove('editando');
       document.querySelectorAll('section.pagina').forEach(s => s.removeAttribute('contenteditable'));
@@ -1371,8 +1362,10 @@
     // ---------- marcações sobre termos (destaque, risco, círculo, seta, check) ----------
     // \mk{nome}{termo} rotula um termo numa fórmula, sem mudar a aparência;
     // <span data-mk="nome">texto</span> rotula um trecho do texto.
-    // A camada que marca é um <span class="fragment marca" data-marca="nome1 nome2"
-    // data-tipo="destaque" data-cor="amarelo"></span>, no ponto do texto em que ela aparece.
+    // Marcações e desenhos são sobreposições: <span class="marca" data-marca="nome" data-tipo="destaque"
+    // data-cor="amarelo"></span> (uma por termo; a ligação tem dois) ou <span class="marca" data-tipo="desenho"
+    // data-tracos="..."> (um por traço), guardadas no início da camada (.fragment) a que pertencem: entram
+    // com ela no modo apresentação, depois do conteúdo. Não aparecem no texto, nem no modo edição.
     const MK_CORES = { amarelo: '#ffe600', verde: '#2ee82e', laranja: '#ff9a2e', azul: '#22c3ff', rosa: '#ff3fd5', vermelho: '#e01010' };
     const MK_TRACOS = { amarelo: '#e0b800', verde: '#16a32e', laranja: '#ff7a00', azul: '#0a9bd8', rosa: '#e020b0', vermelho: '#e01010' };   // traços: tons mais escuros
     const MK_CORES_TEXTO_ESCURO = { preto: '#e8e8ea', azul: '#9aa6ff', laranja: '#ff9a3c', vermelho: '#ff6b6b', verde: '#5fd17f', roxo: '#d58cf0' };
@@ -1396,8 +1389,45 @@
     };
     const SVGNS = 'http://www.w3.org/2000/svg';
     const DS = { rascunho: null, existente: null, range: null, bloco: null, ferr: 'livre', cor: 'vermelho', esp: '2.6', vivo: null, desfeitos: [] };   // desenho em edição
+    let CAMADA_SEL = null;   // camada selecionada pela âncora (modo edição)
     const MK = { formas: [], pairadas: new Set(), rascunho: null, existente: null, range: null, esc: [], arrasto: null, drag: null, foco: null, arrastoCamada: null };
-    function svgEl(tag, at, pai) { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pai) pai.append(e); return e; }
+    function svgEl(tag, at, pai) { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pai) pai.append(e); if (MK.coletor) MK.coletor.push(e); return e; }
+    // ---------- sobreposições (marcações e desenhos) e a camada a que pertencem ----------
+    function camadaDe(m) { return m.parentElement ? m.parentElement.closest('.apostila .fragment') : null; }
+    function sobreposicoesDe(f) { return [...f.querySelectorAll('.marca')].filter(m => camadaDe(m) === f); }
+    function sobrePasso(p) { return p ? p.els.flatMap(sobreposicoesDe) : []; }
+    // a camada tem algo que aparece (texto, fórmula, imagem...), além da âncora e das sobreposições
+    function temConteudo(els) {
+      return els.some(f => {
+        const c = f.cloneNode(true); c.querySelectorAll('.marca, .ancora-camada').forEach(x => x.remove());
+        return !!c.textContent.replace(/[\s\u200B]/g, '') || !!c.querySelector('mjx-container, img, table, svg, div.video, iframe, hr');
+      });
+    }
+    // guarda a sobreposição no início da camada (depois da âncora e das outras sobreposições)
+    function inserirSobre(f, m) {
+      let n = f.firstChild;
+      while (n && ((n.nodeType === 1 && n.matches('.ancora-camada, .marca')) || (n.nodeType === 3 && !n.data.replace(/\u200B/g, '')))) n = n.nextSibling;
+      f.insertBefore(m, n);
+    }
+    // camada em que o cursor está (o ponto logo depois da âncora já é da camada); fora de camada, cria uma
+    function camadaDoPonto(r) { return r ? noDe(r.startContainer).closest('.apostila .fragment') : null; }
+    function camadaParaNova(r) {
+      const f = camadaDoPonto(r); if (f) return f;
+      const nova = criarCamada(r); if (nova) iconesCamada();
+      return nova;
+    }
+    // bloco a partir do qual os desenhos de uma camada são medidos
+    function blocoDaCamada(f) { return f.matches(BLOCOS_L) ? f : ((f.parentElement && f.parentElement.closest(BLOCOS_L)) || f.closest('section.pagina')); }
+    // a sobreposição muda de camada: o desenho fica no mesmo lugar da página
+    function moverSobre(m, f) {
+      const R0 = m.dataset.tipo === 'desenho' ? refDesenho(m) : null;
+      inserirSobre(f, m);
+      if (!R0) return;
+      const R1 = refDesenho(m); if (!R1) return;
+      const l = lerTracos(m.dataset.tracos);
+      l.forEach(t => { t.pts = t.pts.map(([x, y]) => [(R0.P.left + x * R0.k - R1.P.left) / R1.k, (R0.P.top + R0.y0 + y * R0.k - R1.P.top - R1.y0) / R1.k]); });
+      m.dataset.tracos = escreverTracos(l);
+    }
     function alvosDe(nome) {
       if (!/^[\w-]+$/.test(nome)) return [];
       return [...document.querySelectorAll('.apostila svg .mk-' + nome + ', .apostila [data-mk="' + nome + '"]')];
@@ -1451,7 +1481,8 @@
       if (m === MK.rascunho || m === DS.rascunho) return true;
       if (m === DS.existente) return false;
       if (m === MK.existente) return false;
-      return modoAtual() !== 'aula' || m.classList.contains('visivel');
+      if (modoAtual() !== 'aula') return true;
+      const f = camadaDe(m); return !f || f.classList.contains('visivel');
     }
     var NUM_OK = false;   // a numeração (mais abaixo) já pode rodar
     function desenharMarcas(novas) {
@@ -1463,13 +1494,25 @@
       // a marcação em edição (ou sob o mouse, no modo edição) fica em destaque; as outras, apagadas
       MK.formas = [];
       if (document.body.classList.contains('editando') && !document.body.classList.contains('escolhendo')) garantirPontos();
-      const pairadas = !MK.rascunho && document.body.classList.contains('editando') ? MK.pairadas : new Set();
-      document.querySelectorAll('.apostila .marca').forEach(c => c.classList.toggle('pairada', pairadas.has(c)));
-      const estado = m => MK.rascunho ? (m === MK.rascunho ? 'foco' : 'apagada') : (pairadas.has(m) ? 'foco' : '');
+      const editando = document.body.classList.contains('editando');
+      const pairadas = !MK.rascunho && editando ? MK.pairadas : new Set();
+      // camada selecionada (âncora): as sobreposições dela ficam em destaque
+      const dela = !MK.rascunho && editando && CAMADA_SEL && CAMADA_SEL.isConnected ? new Set(sobrePasso(passoDe(CAMADA_SEL))) : new Set();
+      const estado = m => MK.rascunho ? (m === MK.rascunho ? 'foco' : 'apagada') : (pairadas.has(m) || dela.has(m) ? 'foco' : '');
       if (typeof tipoDaLista === 'function') numerarListas();
       if (typeof novoIdNota === 'function') sincronizarNotas();
       ajustarFimDeLinha();
-      for (const m of lista) if (marcaAtiva(m)) desenharUma(m, !!(novas && novas.has(m)), estado(m));
+      // camada que acabou de entrar: as sobreposições animam depois do conteúdo (que leva .25s para aparecer)
+      const atrasos = new Map();
+      if (novas) for (const p of AULA.passos) if (p.els.some(e => novas.has(e))) { const t = temConteudo(p.els) ? .3 : 0; p.els.forEach(e => atrasos.set(e, t)); }
+      for (const m of lista) {
+        if (!marcaAtiva(m)) continue;
+        const f = camadaDe(m), anima = !!(novas && f && novas.has(f));
+        if (!anima) { desenharUma(m, false, estado(m)); continue; }
+        MK.coletor = []; desenharUma(m, true, estado(m));
+        const t = atrasos.get(f) || 0, el = MK.coletor; MK.coletor = null;
+        if (t) el.forEach(e => { if (!e.classList.contains('anima')) return; e.style.animationDelay = ((parseFloat(e.style.animationDelay) || 0) + t) + 's'; e.style.animationFillMode = 'both'; });
+      }
       desenharAlcas();
     }
     // âncoras no fim de um parágrafo não ocupam lugar na linha: podem passar da margem direita
@@ -1501,8 +1544,8 @@
       tirarFimDeLinha(document);
       if (!document.body.classList.contains('editando')) return;
       const blocos = new Set();
-      document.querySelectorAll('.apostila .marca, .apostila span.fragment > .ancora-camada').forEach(a => { const b = a.closest(BLOCOS_L); if (b && b.closest('section.pagina')) blocos.add(b); });
-      const anc = t => t.el && t.el.matches('.marca, span.fragment > .ancora-camada');
+      document.querySelectorAll('.apostila span.fragment > .ancora-camada').forEach(a => { const b = a.closest(BLOCOS_L); if (b && b.closest('section.pagina')) blocos.add(b); });
+      const anc = t => t.el && t.el.matches('span.fragment > .ancora-camada');
       const vazio = t => t.zw || (!t.el && /\s/.test(t.no.data[t.i])) || (t.el && t.el.matches('.fragment:not(span) > .ancora-camada'));   // a âncora da camada do bloco fica na margem
       const destacada = t => t && t.el && t.el.matches('mjx-container[display="true"]');
       const objeto = t => t && t.el && t.el.matches(OBJETOS + ', ' + OBJ_LINHA);
@@ -1543,7 +1586,7 @@
       if (!document.body.classList.contains('editando') || Math.abs(f.getBoundingClientRect().right - dir) > 3) return dir;
       for (let n = f.nextSibling; n; n = n.nextSibling) {
         if (n.nodeType === 3) { if (/^[\s\u200B]*$/.test(n.data)) continue; break; }
-        if (n.nodeType === 1 && n.matches('.marca, .ancora-camada')) { dir = Math.max(dir, n.getBoundingClientRect().right); continue; }
+        if (n.nodeType === 1 && n.matches('.ancora-camada')) { dir = Math.max(dir, n.getBoundingClientRect().right); continue; }
         break;
       }
       return dir;
@@ -1588,7 +1631,7 @@
         else if (tipo === 'texto') {
           const t = textoMarca(m.dataset.texto || '', cor); if (!t) continue;
           Object.assign(t.style, { left: (dir + 8) + 'px', top: cy + 'px' });
-          t.className = 'mk-texto' + a; camadaHtml(c.pag).append(t);
+          t.className = 'mk-texto' + a; camadaHtml(c.pag).append(t); if (MK.coletor) MK.coletor.push(t);
           MK.formas[MK.formas.length - 1].w = dir + 14 + t.offsetWidth - c.x;
         }
         else if (tipo === 'check') traco(s, `M${dir + 5},${cy} L${dir + 11},${cy + 7} L${dir + 24},${cy - 10}`);
@@ -1798,10 +1841,8 @@
         t.append(x); box.append(t);
       });
     }
-    function prepararIcone(m) {
-      m.setAttribute('contenteditable', 'false'); m.setAttribute('draggable', 'true');
-      m.title = 'Marcação: clique para alterar; arraste para mudar o momento em que ela aparece';
-      m.innerHTML = MK_ICONES[m.dataset.tipo] || MK_ICONES.destaque;
+    function prepararIcone(m) {   // a sobreposição não aparece no texto: só guarda os dados
+      m.setAttribute('contenteditable', 'false'); m.removeAttribute('draggable'); m.removeAttribute('title'); m.innerHTML = '';
     }
     async function abrirPainel(existente, tipo) {
       if (document.body.classList.contains('escolhendo')) return;
@@ -1851,11 +1892,19 @@
     function concluirMarca() {
       const r = MK.rascunho;
       if (!(r.dataset.marca || '').trim()) return avisar('Escolha ao menos um termo');
-      let m = MK.existente;
-      if (!m) { m = document.createElement('span'); m.className = 'fragment marca'; prepararIcone(m); MK.range.collapse(false); MK.range.insertNode(m); escolherUltimo(r.dataset.tipo, r.dataset.cor || ''); }
-      ['marca', 'tipo', 'cor'].forEach(k => { m.dataset[k] = r.dataset[k]; });
-      if (r.dataset.tipo === 'texto' && r.dataset.texto) m.dataset.texto = r.dataset.texto; else m.removeAttribute('data-texto');
-      m.innerHTML = MK_ICONES[m.dataset.tipo] || MK_ICONES.destaque;
+      // uma sobreposição por termo (a ligação liga dois termos)
+      const nomes = r.dataset.marca.split(/\s+/).filter(Boolean);
+      const grupos = r.dataset.tipo === 'liga' ? [nomes.slice(0, 2)] : nomes.map(n => [n]);
+      let m = MK.existente, f = m ? camadaDe(m) : null, ult = m;
+      if (!m) { MK.range.collapse(false); f = camadaParaNova(MK.range); if (!f) return; escolherUltimo(r.dataset.tipo, r.dataset.cor || ''); }
+      grupos.forEach((g, i) => {
+        let x = i === 0 && m;
+        if (!x) { x = document.createElement('span'); x.className = 'marca'; prepararIcone(x); if (ult) ult.after(x); else inserirSobre(f, x); }
+        ult = x;
+        ['tipo', 'cor'].forEach(k => { x.dataset[k] = r.dataset[k]; });
+        x.dataset.marca = g.join(' ');
+        if (r.dataset.tipo === 'texto' && r.dataset.texto) x.dataset.texto = r.dataset.texto; else x.removeAttribute('data-texto');
+      });
       sujo(true); fecharPainel();
     }
     // botão Marcar: abre com o último tipo usado; a setinha escolhe outro tipo
@@ -1880,27 +1929,46 @@
     combo('c-marcar', b => { escolherUltimo(b.dataset.tipo, b.dataset.tipo === MK.ultimo ? undefined : ''); abrirPainel(null, b.dataset.tipo); });
     document.querySelectorAll('#painel-marca [data-tipo]').forEach(b => { b.innerHTML = MK_ICONES[b.dataset.tipo]; });
     // pairar sobre uma marcação (ou sua âncora) destaca a âncora e as marcações da mesma camada
+    // pairar sobre o desenho de uma sobreposição destaca a camada inteira: a âncora, o conteúdo
+    // e todas as sobreposições dela (marcações e desenhos)
     function pairar(m) {
       if (m === MK.foco) return;
       MK.foco = m;
-      const p = m && passoDe(m);
-      MK.pairadas = new Set(p ? p.els.filter(e => e.classList.contains('marca')) : m ? [m] : []);
+      const f = m && camadaDe(m), p = f && passoDe(f);
+      MK.pairadas = new Set(p ? sobrePasso(p) : m ? [m] : []);
+      document.querySelectorAll('.ancora-camada.pairada').forEach(a => a.classList.remove('pairada'));
+      const a = p && p.els[0].querySelector(':scope > .ancora-camada'); if (a) a.classList.add('pairada');
+      const sel = CAMADA_SEL && CAMADA_SEL.isConnected && passoDe(CAMADA_SEL);
+      if (typeof pintarCamada === 'function') pintarCamada(p ? p.els : sel ? sel.els : []);
       if (!MK.rascunho) desenharMarcas();
+    }
+    // sobreposição cujo desenho está sob o mouse; de preferência, uma da camada selecionada
+    function sobreEm(ev, soDaSelecionada) {
+      const pag = ev.target.closest && ev.target.closest('section.pagina'); if (!pag) return null;
+      const P = pag.getBoundingClientRect(), x = ev.clientX - P.left, y = ev.clientY - P.top;
+      const sob = f => f.pag === pag && x >= f.x && x <= f.x + f.w && y >= f.y && y <= f.y + f.h;
+      const sel = CAMADA_SEL && CAMADA_SEL.isConnected ? new Set(sobrePasso(passoDe(CAMADA_SEL))) : new Set();
+      const achadas = MK.formas.filter(sob).map(f => f.m).filter(m => m.isConnected);
+      const daSel = achadas.filter(m => sel.has(m));
+      if (soDaSelecionada) return daSel[daSel.length - 1] || null;
+      return daSel[daSel.length - 1] || achadas[achadas.length - 1] || null;
     }
     document.addEventListener('mousemove', ev => {
       if (!document.body.classList.contains('editando') || document.body.classList.contains('escolhendo') || MK.drag) return;
       if (document.body.classList.contains('desenhando')) return pairar(null);   // desenhando: nada da página reage ao mouse
-      let m = ev.target.closest && ev.target.closest('.apostila .marca');
-      if (!m) {
-        const pag = ev.target.closest && ev.target.closest('section.pagina');
-        if (pag) {
-          const P = pag.getBoundingClientRect(), x = ev.clientX - P.left, y = ev.clientY - P.top;
-          const f = MK.formas.find(f => f.pag === pag && x >= f.x && x <= f.x + f.w && y >= f.y && y <= f.y + f.h);
-          m = f ? f.m : null;
-        }
-      }
-      pairar(m || null);
+      pairar(sobreEm(ev, false));
     });
+    // com a camada selecionada (pela âncora), clicar numa sobreposição dela abre a ferramenta para editá-la;
+    // no resto (texto, outras camadas), o clique põe o cursor
+    document.addEventListener('mousedown', ev => {
+      if (!document.body.classList.contains('editando') || ev.button !== 0) return;
+      if (document.body.classList.contains('escolhendo') || document.body.classList.contains('desenhando')) return;
+      if (!CAMADA_SEL || (ev.target.closest && ev.target.closest('.ancora-camada'))) return;
+      const m = sobreEm(ev, true); if (!m) return;
+      ev.preventDefault(); ev.stopPropagation();
+      $('editor-eq').hidden = true; pairar(null);
+      if (m.dataset.tipo === 'desenho') abrirDesenho(m); else abrirPainel(m);
+    }, true);
     document.querySelectorAll('#painel-marca button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
     document.querySelectorAll('#painel-marca [data-tipo]').forEach(b => b.onclick = () => {
       const r = MK.rascunho, antes = r.dataset.tipo;
@@ -1916,11 +1984,11 @@
     $('pm-cancelar').onclick = fecharPainel;
     $('pm-apagar').onclick = () => { const m = MK.existente; m.remove(); fecharPainel(); sujo(true); };
 
-    // ---------- desenho: camada de traços livres na página ----------
-    // <span class="fragment marca" data-tipo="desenho" data-tracos="..."> no ponto do texto em que aparece.
-    // Cada traço: "ferramenta cor espessura: x,y x,y ...", separados por ";". x é medido a partir da
-    // esquerda da página e y a partir do alto do bloco em que está a âncora, em px de uma página de 860 px:
-    // se o texto de cima muda, o desenho acompanha o parágrafo.
+    // ---------- desenho: traços livres na página ----------
+    // <span class="marca" data-tipo="desenho" data-tracos="...">, sobreposição da camada (um por traço).
+    // Traço: "ferramenta cor espessura: x,y x,y ...". x é medido a partir da esquerda da página e y a partir
+    // do alto do bloco em que a camada começa, em px de uma página de 860 px: se o texto de cima muda,
+    // o desenho acompanha o bloco.
     const DS_CORES = { preto: '#111111', azul: '#3333cc', laranja: '#ff8000', vermelho: '#d01c1c', verde: '#1b8a3a', roxo: '#8e24aa', amarelo: '#ffe600' };
     const DS_CORES_ESCURO = Object.assign({}, MK_CORES_TEXTO_ESCURO, { amarelo: '#ffe600' });
     const DS_FERR = ['livre', 'marca', 'linha', 'seta', 'ret', 'elipse'];
@@ -2007,7 +2075,11 @@
       DS.existente = existente || null; DS.desfeitos = [];
       DS.rascunho = document.createElement('span'); DS.rascunho.dataset.tipo = 'desenho';
       if (existente) { DS.rascunho.dataset.tracos = existente.dataset.tracos || ''; DS.bloco = existente.closest(BLOCOS_L) || existente.closest('section.pagina'); existente.classList.add('editando-agora'); }
-      else { DS.range = ED.range.cloneRange(); DS.rascunho.dataset.tracos = ''; const n = noDe(DS.range.startContainer); DS.bloco = n.closest(BLOCOS_L) || n.closest('section.pagina'); }
+      else {
+        DS.range = ED.range.cloneRange(); DS.rascunho.dataset.tracos = '';
+        const f = camadaDoPonto(DS.range), n = noDe(DS.range.startContainer);
+        DS.bloco = f ? blocoDaCamada(f) : (n.closest(BLOCOS_L) || n.closest('section.pagina'));
+      }
       document.body.classList.add('desenhando'); pairar(null);
       document.querySelectorAll('section.pagina').forEach(s => s.setAttribute('contenteditable', 'false'));
       getSelection().removeAllRanges();
@@ -2024,19 +2096,27 @@
     function concluirDesenho() {
       const t = DS.rascunho.dataset.tracos;
       if (!t.trim()) { if (DS.existente) { DS.existente.remove(); sujo(true); iconesCamada(); } return fecharDesenho(); }
-      let m = DS.existente;
+      // um objeto por traço; o desenho editado fica com o primeiro, os traços novos vêm depois dele
+      const l = lerTracos(t), m = DS.existente, R0 = refDesenho(DS.rascunho);
+      let f = m ? camadaDe(m) : null, ult = m;
       if (!m) {
-        m = document.createElement('span'); m.className = 'fragment marca'; m.dataset.tipo = 'desenho';
-        prepararIcone(m); const r = DS.range; r.collapse(false);
-        // depois do <br> que fecha o bloco, a âncora cairia numa linha vazia: entra antes dele
+        const r = DS.range; r.collapse(false);
+        // depois do <br> que fecha o bloco, a camada nova cairia numa linha vazia: entra antes dele
         let ant = r.startContainer.nodeType === 1 ? r.startContainer.childNodes[r.startOffset - 1] : (r.startOffset === 0 ? r.startContainer.previousSibling : null);
         while (ant && ant.nodeType === 3 && !ant.data.replace(/\u200B/g, '')) ant = ant.previousSibling;
         if (ant && ant.nodeName === 'BR' && !(ant.nextSibling && ant.nextSibling.textContent.replace(/[\s\u200B]/g, ''))) r.setStartBefore(ant);
-        r.insertNode(m);
+        f = camadaParaNova(r); if (!f) return fecharDesenho();
       }
-      m.dataset.tracos = t;
+      l.forEach((tr, i) => {
+        let x = i === 0 && m;
+        if (!x) { x = document.createElement('span'); x.className = 'marca'; x.dataset.tipo = 'desenho'; prepararIcone(x); if (ult) ult.after(x); else inserirSobre(f, x); }
+        ult = x;
+        // medido a partir de outro bloco: o traço fica onde foi desenhado
+        const R1 = refDesenho(x);
+        if (R0 && R1 && (Math.abs(R1.y0 - R0.y0) > .5 || R1.pag !== R0.pag)) tr.pts = tr.pts.map(([px, py]) => [(R0.P.left + px * R0.k - R1.P.left) / R1.k, (R0.P.top + R0.y0 + py * R0.k - R1.P.top - R1.y0) / R1.k]);
+        x.dataset.tracos = escreverTracos([tr]);
+      });
       iconesCamada(); sujo(true); fecharDesenho();
-      const r = document.createRange(); r.setStartAfter(m); r.collapse(true); const sec = m.closest('section.pagina'); if (sec) { sec.focus({ preventScroll: true }); getSelection().removeAllRanges(); getSelection().addRange(r); lerCursor(); }
     }
     function mostrarDesenho() {
       document.querySelectorAll('#painel-desenho [data-ferr]').forEach(b => b.classList.toggle('ativo', b.dataset.ferr === DS.ferr));
@@ -2044,7 +2124,7 @@
       document.querySelectorAll('#painel-desenho [data-esp]').forEach(b => b.classList.toggle('ativo', b.dataset.esp === DS.esp));
       $('pd-desfazer').disabled = !lerTracos(DS.rascunho && DS.rascunho.dataset.tracos).length;
     }
-    try { const g = JSON.parse(lembrar('strata-desenho') || '{}'); if (DS_FERR.includes(g.ferr) || g.ferr === 'borracha') DS.ferr = g.ferr; if (DS_CORES[g.cor]) DS.cor = g.cor; if (['1.6', '2.6', '4.5'].includes(g.esp)) DS.esp = g.esp; } catch (e) {}
+    try { const g = JSON.parse(lembrar('strata-desenho') || '{}'); if (DS_FERR.includes(g.ferr)) DS.ferr = g.ferr; if (DS_CORES[g.cor]) DS.cor = g.cor; if (['1.6', '2.6', '4.5'].includes(g.esp)) DS.esp = g.esp; } catch (e) {}
     const guardarEscolha = () => { lembrar('strata-desenho', JSON.stringify({ ferr: DS.ferr, cor: DS.cor, esp: DS.esp })); mostrarBotaoDesenho(); };
     // botão Desenhar: a última ferramenta, na última cor, com a pena como emblema
     function ferrBotao() { return DS_FERR.includes(DS.ferr) ? DS.ferr : 'livre'; }
@@ -2060,7 +2140,7 @@
     function escolherFerr(f) {
       DS.ferr = f;
       if (DS.ferr === 'marca' && !['amarelo', 'verde', 'azul', 'laranja'].includes(DS.cor)) DS.cor = 'amarelo';   // marca-texto: cor clara
-      else if (DS.ferr !== 'marca' && DS.ferr !== 'borracha' && DS.cor === 'amarelo') DS.cor = 'vermelho';
+      else if (DS.ferr !== 'marca' && DS.cor === 'amarelo') DS.cor = 'vermelho';
       guardarEscolha(); mostrarDesenho();
     }
     combo('c-desenho', x => { escolherFerr(x.dataset.ferr); abrirDesenho(null); });
@@ -2068,8 +2148,8 @@
     new MutationObserver(() => { mostrarBotaoDesenho(); escolherUltimo(MK.ultimo); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     document.querySelectorAll('#painel-desenho [data-ferr]').forEach(b => b.onclick = () => escolherFerr(b.dataset.ferr));
     mostrarBotaoDesenho();
-    document.querySelectorAll('#painel-desenho [data-dcor]').forEach(b => b.onclick = () => { DS.cor = b.dataset.dcor; if (DS.ferr === 'borracha') DS.ferr = 'livre'; guardarEscolha(); mostrarDesenho(); });
-    document.querySelectorAll('#painel-desenho [data-esp]').forEach(b => b.onclick = () => { DS.esp = b.dataset.esp; if (DS.ferr === 'borracha') DS.ferr = 'livre'; guardarEscolha(); mostrarDesenho(); });
+    document.querySelectorAll('#painel-desenho [data-dcor]').forEach(b => b.onclick = () => { DS.cor = b.dataset.dcor; guardarEscolha(); mostrarDesenho(); });
+    document.querySelectorAll('#painel-desenho [data-esp]').forEach(b => b.onclick = () => { DS.esp = b.dataset.esp; guardarEscolha(); mostrarDesenho(); });
     document.querySelectorAll('#painel-desenho button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
     function desfazerTraco() {
       const l = lerTracos(DS.rascunho.dataset.tracos); if (!l.length) return;
@@ -2084,13 +2164,6 @@
     function pontoDe(ev) {
       const R = refDesenho(DS.rascunho); if (!R) return null;
       return { R, x: (ev.clientX - R.P.left - R.x0) / R.k, y: (ev.clientY - R.P.top - R.y0) / R.k };
-    }
-    function apagarEm(ev) {
-      const R = refDesenho(DS.rascunho); if (!R) return;
-      const X = ev.clientX - R.P.left, Y = ev.clientY - R.P.top, l = lerTracos(DS.rascunho.dataset.tracos);
-      const dist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy; let u = L2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2 : 0; u = Math.max(0, Math.min(1, u)); return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy); };
-      const resto = l.filter(t => { const q = pontosDaForma(t, R), e = formaDoTraco(t, R).e / 2 + 6; if (q.length === 1) return Math.hypot(X - q[0][0], Y - q[0][1]) > e; for (let i = 1; i < q.length; i++) if (dist([X, Y], q[i - 1], q[i]) <= e) return false; return true; });
-      if (resto.length !== l.length) { DS.rascunho.dataset.tracos = escreverTracos(resto); mostrarDesenho(); desenharMarcas(); }
     }
     function desenharVivo() {
       const v = DS.vivo; if (!v) return;
@@ -2107,7 +2180,6 @@
       const R = refDesenho(DS.rascunho);
       if (!R || R.pag !== pag) return avisar('Desenhe na mesma página da âncora');
       try { pag.setPointerCapture(ev.pointerId); } catch (e) {}
-      if (DS.ferr === 'borracha') { DS.vivo = { borracha: true, id: ev.pointerId }; apagarEm(ev); return; }
       const p = pontoDe(ev);
       DS.vivo = { id: ev.pointerId, t: { ferr: DS.ferr, cor: DS.cor, esp: +DS.esp, pts: [[p.x, p.y]] } };
       desenharVivo();
@@ -2115,7 +2187,6 @@
     addEventListener('pointermove', ev => {
       const v = DS.vivo; if (!v || ev.pointerId !== v.id) return;
       ev.preventDefault();
-      if (v.borracha) return apagarEm(ev);
       const p = pontoDe(ev); if (!p) return;
       if (v.t.ferr === 'livre' || v.t.ferr === 'marca') { const u = v.t.pts[v.t.pts.length - 1]; if (Math.hypot(p.x - u[0], p.y - u[1]) < 1) return; v.t.pts.push([p.x, p.y]); }
       else v.t.pts[1] = [p.x, p.y];
@@ -2123,7 +2194,7 @@
     }, true);
     const soltarTraco = ev => {
       const v = DS.vivo; if (!v || ev.pointerId !== v.id) return;
-      DS.vivo = null; if (v.borracha) return;
+      DS.vivo = null;
       const t = v.t;
       if (t.ferr === 'livre' || t.ferr === 'marca') t.pts = simplificar(t.pts, .6);
       else if (t.pts.length < 2 || Math.hypot(t.pts[1][0] - t.pts[0][0], t.pts[1][1] - t.pts[0][1]) < 3) { if (v.el) v.el.remove(); return; }   // clique sem arrastar
@@ -2316,44 +2387,11 @@
       if (ev.key === 'Escape') { ev.preventDefault(); fecharPainel(); }
       else if (ev.key === 'Enter') { ev.preventDefault(); concluirMarca(); }
     });
-    // clicar no ícone de uma marcação abre o painel; arrastar muda o momento em que ela aparece
     // fecha o painel guardando o que foi feito (se não houver termos, só fecha)
     function sairDoPainel() {
       if (!MK.rascunho) return;
       if ((MK.rascunho.dataset.marca || '').trim()) concluirMarca(); else fecharPainel();
     }
-    document.addEventListener('click', ev => {
-      if (!document.body.classList.contains('editando')) return;
-      const m = ev.target.closest && ev.target.closest('.apostila .marca');
-      if (!m) return;
-      ev.preventDefault();
-      const mesma = m === MK.existente;
-      if (document.body.classList.contains('escolhendo')) fecharPainel();
-      $('editor-eq').hidden = true;
-      desselecionarCamada();
-      if (!mesma) { if (m.dataset.tipo === 'desenho') abrirDesenho(m); else abrirPainel(m); }
-    });
-    document.addEventListener('dragstart', ev => {
-      const m = ev.target.closest && ev.target.closest('.apostila .marca');
-      if (!m || !document.body.classList.contains('editando')) return;
-      MK.arrasto = m; ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', ' ');
-    });
-    document.addEventListener('dragover', ev => { if (MK.arrasto && ev.target.closest && ev.target.closest('section.pagina')) ev.preventDefault(); });
-    document.addEventListener('drop', ev => {
-      if (!MK.arrasto) return;
-      ev.preventDefault();
-      let r = null;
-      if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(ev.clientX, ev.clientY);
-      else if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(ev.clientX, ev.clientY); if (p) { r = document.createRange(); r.setStart(p.offsetNode, p.offset); } }
-      const n = r && (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement);
-      if (n && n.closest('section.pagina') && !MK.arrasto.contains(n)) {
-        const f = n.closest('mjx-container');
-        if (f) f.after(MK.arrasto); else r.insertNode(MK.arrasto);
-        sujo(true); desenharMarcas();
-      }
-      MK.arrasto = null;
-    });
-    document.addEventListener('dragend', () => { MK.arrasto = null; });
 
     // ---------- modo edição: âncoras de camada (em qualquer ponto da linha) ----------
     // Uma camada que começa no meio da linha é um <span class="fragment"> que vai do ponto
@@ -2461,7 +2499,14 @@
     function removerCamada(f) {
       const ps = passos(), k = ps.findIndex(p => p.els[0] === f);
       if (k < 0) return;
-      if (k === 0) {   // não há camada anterior: vai para o fundo
+      if (k === 0) {   // não há camada anterior: o conteúdo vai para o fundo
+        // as sobreposições não ficam no fundo: continuam numa camada vazia, no mesmo ponto
+        const sob = sobrePasso(ps[0]);
+        if (sob.length) {
+          const nova = document.createElement('span'), e0 = ps[0].els[0]; nova.className = 'fragment';
+          if (e0.tagName === 'SPAN') e0.before(nova); else { const a0 = e0.querySelector(':scope > .ancora-camada'); if (a0) a0.after(nova); else e0.prepend(nova); }
+          sob.forEach(m => moverSobre(m, nova));
+        }
         ps[0].els.forEach(e => {
           const a = e.querySelector(':scope > .ancora-camada'); if (a) a.remove();
           e.classList.remove('fragment', 'camada-foco', 'visivel'); e.removeAttribute('data-junto');
@@ -2500,7 +2545,6 @@
       r.collapse(true);
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
     }
-    let CAMADA_SEL = null;
     function focarCamada(f) {
       const p = f && passoDe(f);
       CAMADA_SEL = p ? f : null;
@@ -2509,6 +2553,7 @@
       els.forEach(e => e.classList.add('camada-foco'));
       pintarCamada(els);
       $('b-camada').classList.toggle('ligada', !!p);
+      desenharMarcas();   // as sobreposições da camada selecionada ficam em destaque
     }
     // o fundo da fórmula cobre só o que aparece (um \phantom no começo não ganha fundo)
     function faixaVisivel(c) {
@@ -2584,12 +2629,14 @@
       if (!r || !noDe(r.startContainer).closest('section.pagina')) return;
       const n = noDe(r.startContainer), mj = n.closest('mjx-container');
       if (mj) { r = document.createRange(); r.setStartAfter(mj); r.collapse(true); }
-      // mover = tirar a camada daqui (o conteúdo fica na camada em que estava) e começar uma no novo ponto
+      // mover = tirar a camada daqui (o conteúdo fica na camada em que estava) e começar uma no novo ponto;
+      // as sobreposições vão junto com a âncora
+      const sob = sobreposicoesDe(f);
       const a = f.querySelector(':scope > .ancora-camada'); if (a) a.remove();
       f.classList.remove('fragment', 'camada-foco', 'visivel'); f.removeAttribute('data-junto');
       if (f.tagName === 'SPAN' && !f.classList.length && [...f.attributes].every(x => x.name === 'class')) f.replaceWith(...f.childNodes);
       const nova = criarCamada(r);
-      iconesCamada(); if (nova) cursorDepois(nova.querySelector(':scope > .ancora-camada'));
+      iconesCamada(); if (nova) { sob.forEach(m => moverSobre(m, nova)); cursorDepois(nova.querySelector(':scope > .ancora-camada')); }
       sujo(true); desenharMarcas();
     });
     document.addEventListener('dragend', () => { MK.arrastoCamada = null; });
