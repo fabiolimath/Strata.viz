@@ -105,7 +105,7 @@
 </header>
 
 <nav class="indice" aria-label="Nesta página"><div class="larg">
-  <a href="#modos">Os três modos</a><a href="#camadas">Camadas</a><a href="#tipos">Tipos de camada</a><a href="#editor">Editor visual</a><a href="#macros">Macros LaTeX</a><a href="#comecar">Começar</a>
+  <a href="#modos">Os três modos</a><a href="#camadas">Camadas</a><a href="#tipos">Sobreposições</a><a href="#editor">Editor visual</a><a href="#macros">Macros LaTeX</a><a href="#comecar">Começar</a>
 </div></nav>
 
 <main>
@@ -157,26 +157,26 @@
 </section>
 
 <section id="tipos" class="larg">
-  <h2>Tipos de camada</h2>
-  <p class="lead">Há dois tipos de camada. Cada uma tem a sua âncora no modo edição, no ponto do texto em que vai aparecer.</p>
+  <h2>Camadas e sobreposições</h2>
+  <p class="lead">Há um tipo só de camada. Ela tem uma âncora no modo edição, no ponto do texto em que começa, e pode levar conteúdo, sobreposições ou os dois. As sobreposições entram junto com a camada, logo depois do conteúdo dela.</p>
   <div class="duas-camadas">
     <div class="cartao">
       <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
-      <h3>Camada de conteúdo</h3>
-      <p>Faz aparecer texto, fórmulas, notas laterais ou figuras novas. É a camada comum, como cada linha nova escrita no quadro.</p>
+      <h3>Conteúdo</h3>
+      <p>Texto, fórmulas, notas laterais ou figuras novas, como cada linha nova escrita no quadro. Uma camada sem conteúdo serve para fazer aparecer só sobreposições.</p>
     </div>
     <div class="cartao">
       <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/><path d="M8.8 9.3l6 6"/></svg></div>
-      <h3>Camada de marcação</h3>
-      <p>Desenha sobre termos que já estão na página, numa fórmula ou no texto. A marcação aparece no momento escolhido e fica até o fim. Há oito tipos:</p>
+      <h3>Sobreposições: marcações e desenhos</h3>
+      <p>Os desenhos são traços livres na página (caneta, marca-texto, linha, seta, retângulo, elipse). As marcações desenham sobre termos que já estão na página, numa fórmula ou no texto; cada termo marcado só aparece quando ele já está na tela. Há oito tipos de marcação:</p>
     </div>
   </div>
   <div class="tipos">
-    <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"/><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/><path d="M8.8 9.3l6 6"/></svg><b>Destaque</b><span>Marca-texto colorido sobre um ou mais termos. Termos da mesma cor ficam ligados.</span></div>
+    <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"/><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/><path d="M8.8 9.3l6 6"/></svg><b>Destaque</b><span>Marca-texto colorido sobre o termo. Termos da mesma cor ficam ligados.</span></div>
     <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="18" fill="currentColor" stroke="none">x</text><text x="13" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="11" fill="currentColor" stroke="none">2</text><path d="M3 20L20 4" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"/></svg><b>Risco</b><span>Risca termos que se cancelam ou que saem da conta.</span></div>
     <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg><b>Círculo</b><span>Circula um termo para chamar a atenção.</span></div>
     <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/></svg><b>Retângulo</b><span>Emoldura um termo ou um resultado.</span></div>
-    <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4.5M10 6.5L4.5 12l5.5 5.5"/></svg><b>Seta</b><span>Aponta para cada termo escolhido.</span></div>
+    <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4.5M10 6.5L4.5 12l5.5 5.5"/></svg><b>Seta</b><span>Aponta para o termo.</span></div>
     <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="15.5" width="6" height="6"/><rect x="15.5" y="2.5" width="6" height="6"/><path d="M8.5 15.5l5.6-5.6"/><path d="M14.6 9.4l-4.2 1.1 3.1 3.1z" fill="currentColor"/></svg><b>Ligar</b><span>Seta do primeiro termo ao segundo: “este vem daquele”.</span></div>
     <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" stroke-width="2.4"/></svg><b>Visto</b><span>Um ✓ ao lado do termo: conferido.</span></div>
     <div class="tipo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M8 9h8M12 9v7"/></svg><b>Texto</b><span>Uma anotação à direita do termo, que pode ter fórmulas.</span></div>
@@ -192,8 +192,8 @@
       <ol class="passos">
         <li><b>Texto</b>: clique e digite. A barra de cima tem estilos de parágrafo (título, subtítulo, equação, citação), negrito, itálico, cores, links, listas, alinhamento e recuo.</li>
         <li><b>Fórmulas</b>: <kbd>Alt</kbd>+<kbd>X</kbd> insere uma fórmula na linha; o menu de equações insere uma destacada. Um clique numa fórmula a seleciona; dois cliques abrem o LaTeX, com prévia.</li>
-        <li><b>Camada de conteúdo</b>: ponha o cursor onde a camada deve começar e clique no botão de camada (<kbd>Alt</kbd>+<kbd>C</kbd>). Arraste a âncora para mudar onde ela começa.</li>
-        <li><b>Camada de marcação</b>: ponha o cursor no ponto em que a marcação deve aparecer, escolha o tipo no botão de marcação e arraste de termo a termo na fórmula (no texto, selecione o trecho). Clique na âncora para mudar o tipo, a cor ou apagar.</li>
+        <li><b>Camada</b>: ponha o cursor onde a camada deve começar e clique no botão de camada (<kbd>Alt</kbd>+<kbd>C</kbd>). Arraste a âncora para mudar onde ela começa (as sobreposições vão junto).</li>
+        <li><b>Marcação e desenho</b>: com o cursor numa camada, escolha o tipo no botão de marcação e arraste de termo a termo na fórmula (no texto, selecione o trecho), ou desenhe com o botão de desenho. A sobreposição entra nessa camada; fora de camada, uma camada nova é criada no ponto do cursor. Pairar sobre uma sobreposição mostra a camada dela; com a âncora selecionada, clique numa sobreposição para mudá-la ou apagá-la.</li>
         <li><b>Salvar</b>: o disquete aparece quando há alterações; <kbd>Ctrl</kbd>+<kbd>S</kbd> grava o próprio arquivo.</li>
       </ol>
     </div>
@@ -245,7 +245,7 @@
     </ol>
     <div class="cartao">
       <h3>O que fica no arquivo</h3>
-      <p>Só o seu conteúdo: texto, fórmulas em LaTeX e a marcação das camadas. O editor vem do Strata, então uma versão nova do editor vale para todos os documentos, e os arquivos antigos continuam funcionando.</p>
+      <p>Só o seu conteúdo: texto, fórmulas em LaTeX e a marcação das camadas. O editor vem do Strata, então uma versão nova do editor vale para todos os documentos.</p>
       <p style="margin:0">A estrutura do HTML está descrita no <a href="https://github.com/fabiolimath/Strata.viz#readme">README</a>, para quem quiser escrever à mão.</p>
     </div>
   </div>

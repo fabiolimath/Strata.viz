@@ -231,7 +231,6 @@ body.editando .apostila mjx-container.busca-eq-atual > svg { background-image: l
 body.editando section.pagina { outline: none; }
 body.editando .fragment { visibility: visible; opacity: 1; }
 body.editando mjx-container { cursor: pointer; border-radius: 4px; }
-body.editando mjx-container:hover { background: #eef2ff; outline: 1px solid #aab; }
 #editor-eq { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70;
   width: min(760px, calc(100vw - 32px)); box-sizing: border-box;
   background: #fff; border: 1px solid #bbb; border-radius: 8px; box-shadow: 0 6px 30px rgba(0,0,0,.25);
@@ -258,19 +257,8 @@ body.editando mjx-container:hover { background: #eef2ff; outline: 1px solid #aab
 @keyframes mk-pinta { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes mk-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .apostila .marca { display: none; }
-/* no modo edição, cada marcação é um pequeno ícone no ponto do texto em que ela aparece */
-body.editando .apostila .marca { display: inline-flex; align-items: center; justify-content: center;
-  width: 22px; height: 20px; margin: 0 3px; vertical-align: 1px; box-sizing: border-box;
-  border: 1px solid #d9a400; border-radius: 4px; background: #fff3a0; box-shadow: none;
-  font: 13px/1 system-ui, sans-serif; color: #333; text-indent: 0; cursor: grab; user-select: none; }
-body.editando .apostila .marca:hover { outline: 2px solid #ff8000; }
-body.editando .apostila .marca[data-cor="verde"] { background: #c9f7c9; border-color: #2a2; }
-body.editando .apostila .marca[data-cor="laranja"] { background: #ffd9b0; border-color: #e70; }
-body.editando .apostila .marca[data-cor="azul"] { background: #c4eeff; border-color: #09c; }
-body.editando .apostila .marca[data-cor="rosa"] { background: #ffc8f2; border-color: #d0a; }
-body.editando .apostila .marca[data-cor="vermelho"] { background: #ffd6d6; border-color: #d00; }
-body.editando .apostila .marca[data-tipo="desenho"] { background: #f1e4fa; border-color: #8e24aa; color: #6a1b8a; }
-body.editando .apostila .marca.editando-agora { outline: 2px solid #ff8000; }
+/* marcações e desenhos (sobreposições) só guardam dados: o desenho fica em svg.tinta / .tinta-html */
+body.editando .apostila .marca { display: none; }
 body.editando .apostila [data-mk] { text-decoration: underline dotted #d9a400; }
 /* escolhendo os termos de uma marcação */
 body.escolhendo .apostila mjx-container { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='%23ff8000' stroke-width='1.6'/%3E%3C/svg%3E") 8 12, text; }
@@ -320,7 +308,6 @@ body.desenhando #barra { pointer-events: none; }
 body.desenhando #barra > * { opacity: .4; }   /* a barra continua opaca; só os botões ficam apagados */
 body.desenhando section.pagina * { pointer-events: none !important; }   /* nada reage ao mouse (destaques, âncoras) */
 @media print { #painel-marca, #painel-desenho, #retangulo { display: none !important; } }
-body.editando .apostila .marca svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .apostila svg.tinta .apagada { opacity: .15; }
 .apostila svg.tinta .pinta.apagada { opacity: .12; }
 .apostila svg.tinta .moldura { fill: none; stroke: #ff8000; stroke-width: 1.5; stroke-dasharray: 5 3; }
@@ -341,13 +328,15 @@ body.editando .apostila .ancora-camada:hover { background: #ffd9b0; }
 /* camada selecionada: só o conteúdo dela fica destacado (texto e fórmulas), não a linha toda */
 ::highlight(camada-foco) { background-color: #ffdcb4; }
 body.editando .apostila mjx-container.na-camada > svg { background-image: linear-gradient(#ffdcb4, #ffdcb4); background-repeat: no-repeat; }
-#painel-marca [data-tipo="risca"], body.editando .apostila .marca[data-tipo="risca"], #painel-desenho [data-tipo="risca"] { color: #222; }
-#painel-marca [data-tipo="seta"], body.editando .apostila .marca[data-tipo="seta"], #painel-desenho [data-tipo="seta"] { color: #e01010; }
-#painel-marca [data-tipo="check"], body.editando .apostila .marca[data-tipo="check"], #painel-desenho [data-tipo="check"] { color: #16a32e; }
-#painel-marca [data-tipo="caixa"], body.editando .apostila .marca[data-tipo="caixa"], #painel-desenho [data-tipo="caixa"] { color: #ff7a00; }
-#painel-marca [data-tipo="circula"], body.editando .apostila .marca[data-tipo="circula"], #painel-desenho [data-tipo="circula"] { color: #0a9bd8; }
-#painel-marca [data-tipo="liga"], body.editando .apostila .marca[data-tipo="liga"], #painel-desenho [data-tipo="liga"] { color: #e020b0; }
+#painel-marca [data-tipo="risca"], #painel-desenho [data-tipo="risca"] { color: #222; }
+#painel-marca [data-tipo="seta"], #painel-desenho [data-tipo="seta"] { color: #e01010; }
+#painel-marca [data-tipo="check"], #painel-desenho [data-tipo="check"] { color: #16a32e; }
+#painel-marca [data-tipo="caixa"], #painel-desenho [data-tipo="caixa"] { color: #ff7a00; }
+#painel-marca [data-tipo="circula"], #painel-desenho [data-tipo="circula"] { color: #0a9bd8; }
+#painel-marca [data-tipo="liga"], #painel-desenho [data-tipo="liga"] { color: #e020b0; }
 body.editando .apostila .camada-foco > .ancora-camada { background: #ff8000; color: #fff; }
+/* pairando sobre uma sobreposição: a âncora da camada dela */
+body.editando .apostila .ancora-camada.pairada { outline: 2px solid #ff8000; outline-offset: 1px; }
 #painel-marca [data-tipo], #pm-apagar, #painel-desenho [data-tipo] { width: 36px; height: 32px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
 #painel-marca [data-tipo] svg, #pm-apagar svg, #painel-desenho [data-tipo] svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* barra: botões com ícone e menus (combo) */
@@ -378,41 +367,28 @@ body.editando .apostila .camada-foco > .ancora-camada { background: #ff8000; col
 #barra [data-tipo="liga"] .ci, #barra #b-marcar[data-tipo="liga"] { color: #e020b0; }
 #barra #b-cor .barra-cor { fill: var(--c, #111); }
 /* fórmula selecionada no modo edição */
-body.editando .apostila .marca.na-selecao, body.editando .apostila .ancora-camada.na-selecao { background: #9cc3ff !important; border-color: #2f6fe0 !important; color: #1d4fae !important; }
+body.editando .apostila .ancora-camada.na-selecao { background: #9cc3ff !important; border-color: #2f6fe0 !important; color: #1d4fae !important; }
 /* botão do olho e âncoras recolhidas (linha vertical na cor da âncora) */
 #barra #b-olho .olho-fechado { display: none; }
 body.ancoras-recolhidas #barra #b-olho .olho-aberto { display: none; }
 body.ancoras-recolhidas #barra #b-olho .olho-fechado { display: inline; }
 body.editando .apostila .no-fim { position: relative; }
-body.editando.ancoras-recolhidas .apostila .marca,
 body.editando.ancoras-recolhidas .apostila span.fragment > .ancora-camada { width: 3px; height: 1.15em; margin: 0 2px; padding: 0; border: 0; border-radius: 2px;
   background: var(--linha, #d9a400); vertical-align: -.2em; position: relative; box-shadow: none; }
 body.editando.ancoras-recolhidas .apostila .fragment:not(span) > .ancora-camada { width: 3px; height: auto; top: 0; bottom: 0; left: -14px; margin: 0; padding: 0;
   border: 0; border-radius: 2px; background: var(--linha, #ff8000); }
 body.editando.ancoras-recolhidas .apostila .ancora-camada { --linha: #ff8000; }
-body.editando.ancoras-recolhidas .apostila .marca::before,
 body.editando.ancoras-recolhidas .apostila .ancora-camada::before { content: ""; position: absolute; inset: -2px -5px; }   /* área de clique maior */
-body.editando.ancoras-recolhidas .apostila .marca > svg,
 body.editando.ancoras-recolhidas .apostila .ancora-camada > svg { display: none; }
-body.editando.ancoras-recolhidas .apostila .marca:hover > svg,
 body.editando.ancoras-recolhidas .apostila .ancora-camada:hover > svg { display: block; position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%);
   width: 18px; height: 18px; padding: 2px; background: #fff; border: 1px solid var(--linha); border-radius: 4px; z-index: 5; pointer-events: none; }
 body.editando.ancoras-recolhidas .apostila .ancora-camada:hover > svg { color: #ff8000; }
 body.editando.ancoras-recolhidas .apostila .fragment:not(span) > .ancora-camada:hover > svg { bottom: auto; top: 0; left: -16px; }
-body.editando.ancoras-recolhidas .apostila .marca[data-cor="verde"] { --linha: #2a2; }
-body.editando.ancoras-recolhidas .apostila .marca[data-cor="laranja"] { --linha: #e70; }
-body.editando.ancoras-recolhidas .apostila .marca[data-cor="azul"] { --linha: #09c; }
-body.editando.ancoras-recolhidas .apostila .marca[data-cor="rosa"] { --linha: #d0a; }
-body.editando.ancoras-recolhidas .apostila .marca[data-cor="vermelho"] { --linha: #d00; }
-body.editando.ancoras-recolhidas .apostila .marca[data-cor="preto"] { --linha: #333; }
-body.editando.ancoras-recolhidas .apostila .marca[data-cor="roxo"] { --linha: #8e24aa; }
-body.editando.ancoras-recolhidas .apostila .marca.na-selecao,
 body.editando.ancoras-recolhidas .apostila .ancora-camada.na-selecao { background: #2f6fe0 !important; }
 body.editando.ancoras-recolhidas .apostila .camada-foco > .ancora-camada,
 body.editando.ancoras-recolhidas .apostila .ancora-camada:hover,
-body.editando.ancoras-recolhidas .apostila .marca:hover { background: var(--linha); outline: 2px solid var(--linha); outline-offset: 1px; }
+body.editando.ancoras-recolhidas .apostila .ancora-camada.pairada { background: var(--linha); outline: 2px solid var(--linha); outline-offset: 1px; }
 body.editando .apostila mjx-container.eq-sel > svg { background: #b4d7ff; border-radius: 2px; }
-body.editando .apostila .marca.pairada { outline: 2px solid #ff8000; outline-offset: 1px; }
 /* cor de equação: <span class="eq-cor cor-..."> em volta da fórmula */
 .apostila .cor-amarelo { color: #c9a000; }
 .apostila .cor-rosa { color: #e020b0; }
@@ -431,7 +407,7 @@ body.editando .apostila .marca.pairada { outline: 2px solid #ff8000; outline-off
 .apostila .tinta-html .mk-texto.foco { outline: 1.5px dashed #ff8000; outline-offset: 3px; border-radius: 3px; }
 @keyframes mk-surge { from { opacity: 0; } to { opacity: 1; } }
 #painel-marca #pm-linha-texto input, #painel-desenho #pm-linha-texto input { flex: 1; min-width: 200px; font: 15px "Times New Roman", serif; padding: 4px 6px; border: 1px solid #bbb; border-radius: 4px; }
-#painel-marca [data-tipo="texto"], #barra [data-tipo="texto"] .ci, #barra #b-marcar[data-tipo="texto"], body.editando .apostila .marca[data-tipo="texto"], #painel-desenho [data-tipo="texto"] { color: #e01010; }
+#painel-marca [data-tipo="texto"], #barra [data-tipo="texto"] .ci, #barra #b-marcar[data-tipo="texto"], #painel-desenho [data-tipo="texto"] { color: #e01010; }
 
 /* ---------- menu (☰) ---------- */
 .menu-strata { position: relative; display: inline-flex; }
@@ -560,8 +536,7 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro .painel-mini .rot, html.strata-escuro #pb-conta, html.strata-escuro #painel-marca .pm-rot,
   html.strata-escuro #painel-marca .pm-dica, html.strata-escuro #ee-cores span, html.strata-escuro #painel-desenho .pm-dica { color: var(--ui-suave); }
   html.strata-escuro #painel-marca .pm-termo, html.strata-escuro #painel-desenho .pm-termo { background: var(--ui-fundo2); border-color: var(--ui-borda); }
-  html.strata-escuro #painel-marca [data-tipo="risca"], html.strata-escuro body.editando .apostila .marca[data-tipo="risca"], html.strata-escuro #painel-desenho [data-tipo="risca"] { color: var(--ui-texto); }
-  html.strata-escuro body.editando mjx-container:hover { background: #2a2f45; outline-color: #556; }
+html.strata-escuro #painel-marca [data-tipo="risca"], html.strata-escuro #painel-desenho [data-tipo="risca"] { color: var(--ui-texto); }
   html.strata-escuro body.editando .apostila mjx-container.eq-sel > svg { background: #24406b; }
   html.strata-escuro body.editando .apostila .ancora-camada { background: #3a2a1a; }
   html.strata-escuro body.editando .apostila .ancora-camada:hover { background: #5a3a18; }
@@ -570,7 +545,6 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro ::highlight(busca) { background-color: #6b5d00; }
   html.strata-escuro ::highlight(busca-atual) { background-color: #8a4a00; }
   html.strata-escuro body.editando.ancoras-recolhidas .apostila .ancora-camada > svg,
-  html.strata-escuro body.editando.ancoras-recolhidas .apostila .marca > svg { background: var(--ui-fundo); }
 }
 
 /* rascunho automático */
