@@ -15,6 +15,12 @@
   primeira camada, que vai para o fundo, as sobreposições ficam numa camada vazia no mesmo
   ponto.
 - Sem a borracha no desenho.
+- Âncora de camada: clicar seleciona (sem cursor) e pairar destaca o conteúdo e as sobreposições
+  da camada. As setas param na âncora e a selecionam (seta para a direita antes dela, ou para a
+  esquerda depois); a seta seguinte sai dela. Del ou Backspace na âncora selecionada (pelo clique,
+  pelas setas ou por Shift+setas) junta a camada à anterior, com as sobreposições.
+- Fórmulas não ganham mais fundo ao pairar no modo edição.
+- Seta, visto e texto de uma marcação ficam depois da âncora da camada vazia logo após o termo.
 - Formato novo, sem compatibilidade com o antigo (`span.fragment.marca`): o Exemplo 3 foi
   convertido (cada camada de marcação virou uma camada vazia com as marcações).
 

@@ -231,7 +231,6 @@ body.editando .apostila mjx-container.busca-eq-atual > svg { background-image: l
 body.editando section.pagina { outline: none; }
 body.editando .fragment { visibility: visible; opacity: 1; }
 body.editando mjx-container { cursor: pointer; border-radius: 4px; }
-body.editando mjx-container:hover { background: #eef2ff; outline: 1px solid #aab; }
 #editor-eq { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70;
   width: min(760px, calc(100vw - 32px)); box-sizing: border-box;
   background: #fff; border: 1px solid #bbb; border-radius: 8px; box-shadow: 0 6px 30px rgba(0,0,0,.25);
@@ -538,7 +537,6 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #painel-marca .pm-dica, html.strata-escuro #ee-cores span, html.strata-escuro #painel-desenho .pm-dica { color: var(--ui-suave); }
   html.strata-escuro #painel-marca .pm-termo, html.strata-escuro #painel-desenho .pm-termo { background: var(--ui-fundo2); border-color: var(--ui-borda); }
 html.strata-escuro #painel-marca [data-tipo="risca"], html.strata-escuro #painel-desenho [data-tipo="risca"] { color: var(--ui-texto); }
-  html.strata-escuro body.editando mjx-container:hover { background: #2a2f45; outline-color: #556; }
   html.strata-escuro body.editando .apostila mjx-container.eq-sel > svg { background: #24406b; }
   html.strata-escuro body.editando .apostila .ancora-camada { background: #3a2a1a; }
   html.strata-escuro body.editando .apostila .ancora-camada:hover { background: #5a3a18; }

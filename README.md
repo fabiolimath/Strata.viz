@@ -186,8 +186,10 @@ MathJax (como o `fol.js` do site, que traz as macros do
 - Um clique numa fórmula seleciona; dois cliques abrem o LaTeX com prévia
   (Enter aplica, Ctrl+Enter quebra a linha). Alt+X insere fórmula na linha.
 - **Camada** (Alt+C): começa no ponto do cursor. Cada camada tem uma âncora
-  laranja; clique e use Camada para juntá-la à anterior (as sobreposições vão
-  junto), ou arraste-a (as sobreposições a acompanham).
+  laranja. Pairar sobre ela destaca o conteúdo e as sobreposições; clicar (ou
+  chegar a ela pelas setas) a seleciona. Com a âncora selecionada, Del ou o botão
+  Camada a juntam à anterior (as sobreposições vão junto). Arraste-a para mudar
+  onde a camada começa (as sobreposições a acompanham).
 - **Marcar**: com o cursor numa camada, escolha o tipo e arraste de termo a termo
   na fórmula (no texto, selecione o trecho). A marcação entra nessa camada; fora de
   camada, uma camada nova é criada no ponto do cursor.

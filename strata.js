@@ -634,12 +634,14 @@
       if (ev.key === 'ArrowRight') {
         while (k < it.length && it[k].zw) { k++; pulou = true; }
         if (k >= it.length) { if (pulou) porCursor(it, it.length); return; }
+        else if (it[k].el && it[k].el.matches('.ancora-camada')) { ev.preventDefault(); selecionarAncora(it[k].el); return; }
         else if (it[k].el) { k++; pulou = true; while (k < it.length && it[k].zw) k++; }
         else if (pulou) k++;
         else return;
       } else {
         while (k > 0 && it[k - 1].zw) { k--; pulou = true; }
         if (k <= 0) { if (pulou) porCursor(it, 0); return; }   // só invisíveis antes: o navegador vai para a linha anterior
+        else if (it[k - 1].el && it[k - 1].el.matches('.ancora-camada')) { ev.preventDefault(); selecionarAncora(it[k - 1].el); return; }
         else if (it[k - 1].el) { k--; pulou = true; while (k > 0 && it[k - 1].zw) k--; }
         else if (pulou) k--;
         else return;
@@ -844,7 +846,10 @@
       if (!n || !n.closest('section.pagina') || n.closest('#editor-eq')) return;
       ED.range = r.cloneRange();
       ED.bloco = n.closest(BLOCOS_L) || null;
-      if (CAMADA_SEL && camadaNoCursor(ED.range) !== CAMADA_SEL) focarCamada(null);
+      // âncora selecionada (clique, setas ou Shift+setas): a camada dela fica em destaque
+      const aSel = ancoraNaSelecao(r);
+      if (aSel) { if (CAMADA_SEL !== aSel.parentElement) focarCamada(aSel.parentElement); }
+      else if (CAMADA_SEL) focarCamada(null);
     });
     document.addEventListener('input', e => {
       if (!(e.target.closest && e.target.closest('section.pagina'))) return;
@@ -1587,6 +1592,12 @@
       for (let n = f.nextSibling; n; n = n.nextSibling) {
         if (n.nodeType === 3) { if (/^[\s\u200B]*$/.test(n.data)) continue; break; }
         if (n.nodeType === 1 && n.matches('.ancora-camada')) { dir = Math.max(dir, n.getBoundingClientRect().right); continue; }
+        if (n.nodeType === 1 && n.matches('span.fragment')) {   // camada que começa logo depois do termo: passa da âncora dela
+          if (temConteudo([n])) break;
+          const a = n.querySelector(':scope > .ancora-camada'), q = a && a.getBoundingClientRect(), t = e.getBoundingClientRect();
+          if (q && q.top < t.bottom && q.bottom > t.top) dir = Math.max(dir, q.right);   // só na mesma linha
+          continue;
+        }
         break;
       }
       return dir;
@@ -1931,15 +1942,17 @@
     // pairar sobre uma marcação (ou sua âncora) destaca a âncora e as marcações da mesma camada
     // pairar sobre o desenho de uma sobreposição destaca a camada inteira: a âncora, o conteúdo
     // e todas as sobreposições dela (marcações e desenhos)
-    function pairar(m) {
-      if (m === MK.foco) return;
-      MK.foco = m;
-      const f = m && camadaDe(m), p = f && passoDe(f);
+    // pairar sobre a âncora (fa): destaca também o conteúdo da camada
+    function pairar(m, fa) {
+      const chave = fa || m;
+      if (chave === MK.foco) return;
+      MK.foco = chave;
+      const f = fa || (m && camadaDe(m)), p = f && passoDe(f);
       MK.pairadas = new Set(p ? sobrePasso(p) : m ? [m] : []);
       document.querySelectorAll('.ancora-camada.pairada').forEach(a => a.classList.remove('pairada'));
       const a = p && p.els[0].querySelector(':scope > .ancora-camada'); if (a) a.classList.add('pairada');
       const sel = CAMADA_SEL && CAMADA_SEL.isConnected && passoDe(CAMADA_SEL);
-      if (typeof pintarCamada === 'function') pintarCamada(p ? p.els : sel ? sel.els : []);
+      if (typeof pintarCamada === 'function') pintarCamada(fa && p ? p.els : sel ? sel.els : []);
       if (!MK.rascunho) desenharMarcas();
     }
     // sobreposição cujo desenho está sob o mouse; de preferência, uma da camada selecionada
@@ -1956,6 +1969,8 @@
     document.addEventListener('mousemove', ev => {
       if (!document.body.classList.contains('editando') || document.body.classList.contains('escolhendo') || MK.drag) return;
       if (document.body.classList.contains('desenhando')) return pairar(null);   // desenhando: nada da página reage ao mouse
+      const a = ev.target.closest && ev.target.closest('.apostila .ancora-camada');
+      if (a && a.parentElement.classList.contains('fragment')) return pairar(null, a.parentElement);
       pairar(sobreEm(ev, false));
     });
     // com a camada selecionada (pela âncora), clicar numa sobreposição dela abre a ferramenta para editá-la;
@@ -2587,6 +2602,40 @@
       }
       if (tem && ranges.length) CSS.highlights.set('camada-foco', new Highlight(...ranges));
     }
+    // selecionar a âncora: a seleção cobre só ela (as setas saem dela para antes ou depois)
+    function selecionarAncora(a) {
+      const r = document.createRange(); r.setStartBefore(a); r.setEndAfter(a);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      ED.range = r.cloneRange(); focarCamada(a.parentElement);
+    }
+    function contem(r, el) { const q = document.createRange(); q.selectNode(el); return r.compareBoundaryPoints(Range.START_TO_START, q) <= 0 && r.compareBoundaryPoints(Range.END_TO_END, q) >= 0; }
+    // a seleção é só uma âncora (e espaços invisíveis)?
+    function ancoraNaSelecao(r) {
+      if (!r || r.collapsed) return null;
+      const c = r.cloneContents();
+      if (c.textContent.replace(/[\s\u200B]/g, '') || c.querySelector('mjx-container, img, table')) return null;
+      const as = [...document.querySelectorAll('.apostila .ancora-camada')].filter(a => contem(r, a));
+      return as.length === 1 ? as[0] : null;
+    }
+    // apagar (ou escrever sobre) uma seleção com âncoras: cada camada que começa ali se junta à anterior,
+    // com as sobreposições (como o botão Camada); só âncoras na seleção: nada mais é apagado
+    document.addEventListener('beforeinput', ev => {
+      if (!document.body.classList.contains('editando')) return;
+      const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return;
+      const r = s.getRangeAt(0); if (!noDe(r.startContainer).closest('section.pagina')) return;
+      const as = [...document.querySelectorAll('.apostila .ancora-camada')].filter(a => contem(r, a));
+      if (!as.length) return;
+      const so = !!ancoraNaSelecao(r) || (!r.cloneContents().textContent.replace(/[\s\u200B]/g, '') && !r.cloneContents().querySelector('mjx-container, img, table'));
+      as.forEach(a => { const f = a.parentElement; if (f && f.classList.contains('fragment') && cabeca(f)) removerCamada(f); });
+      if (so && /^delete/.test(ev.inputType)) {
+        ev.preventDefault();
+        const c = document.createRange(); c.setStart(r.startContainer, r.startOffset); c.collapse(true);
+        iconesCamada(); focarCamada(null);
+        try { s.removeAllRanges(); s.addRange(c); } catch (e) {}
+        lerCursor(); sujo(true); desenharMarcas(); return;
+      }
+      setTimeout(() => { iconesCamada(); focarCamada(null); desenharMarcas(); }, 0);
+    }, true);
     function desselecionarCamada() {
       if (!CAMADA_SEL) return;
       getSelection().removeAllRanges(); ED.range = null; focarCamada(null);
@@ -2612,7 +2661,7 @@
       if (document.body.classList.contains('escolhendo')) fecharPainel();
       $('editor-eq').hidden = true;
       if (CAMADA_SEL === a.parentElement) desselecionarCamada();
-      else { cursorDepois(a); focarCamada(a.parentElement); }
+      else selecionarAncora(a);
     });
     document.addEventListener('dragstart', ev => {
       const a = ev.target.closest && ev.target.closest('.ancora-camada');
