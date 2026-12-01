@@ -2,6 +2,11 @@
 
 ## Próxima versão
 
+- Desenhos: com Selecionar, arrastar move os traços selecionados (setas do teclado: 1 px,
+  Shift: 10 px); com um traço só, os cantos redimensionam (Shift mantém a proporção) e a
+  bolinha acima da moldura gira (Shift: de 15 em 15°). A moldura gira com o traço.
+  Retângulo e elipse guardam o giro (`ret vermelho 2.6 30: ...`); nos outros, os pontos giram.
+- Ctrl+Z com a ferramenta ligada mantém os objetos selecionados.
 - Ferramentas de marcação e desenho numa barra logo abaixo da barra de cima (como a da
   tabela), no lugar dos painéis. Os botões de cima só ligam e desligam a ferramenta; olho,
   tema e Salvar não a desligam, os outros botões sim.

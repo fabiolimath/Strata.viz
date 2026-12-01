@@ -1512,7 +1512,7 @@
         const t = atrasos.get(f) || 0, el = MK.coletor; MK.coletor = null;
         if (t) el.forEach(e => { if (!e.classList.contains('anima')) return; e.style.animationDelay = ((parseFloat(e.style.animationDelay) || 0) + t) + 's'; e.style.animationFillMode = 'both'; });
       }
-      desenharAlcas(); posXSobre();
+      desenharAlcas(); desenharAlcasDesenho(); posXSobre();
     }
     // âncoras no fim de um parágrafo não ocupam lugar na linha: podem passar da margem direita
     // em vez de empurrar o fim da linha para baixo
@@ -1964,12 +1964,12 @@
     function lerTracos(t) {
       return (t || '').split(';').map(x => x.trim()).filter(Boolean).map(x => {
         const k = x.indexOf(':'); if (k < 0) return null;
-        const [ferr, cor, esp] = x.slice(0, k).trim().split(/\s+/);
+        const [ferr, cor, esp, giro] = x.slice(0, k).trim().split(/\s+/);
         const pts = x.slice(k + 1).trim().split(/\s+/).map(p => p.split(',').map(Number)).filter(p => p.length === 2 && p.every(isFinite));
-        return DS_FERR.includes(ferr) && pts.length ? { ferr, cor: cor || 'vermelho', esp: +esp || 2.6, pts } : null;
+        return DS_FERR.includes(ferr) && pts.length ? { ferr, cor: cor || 'vermelho', esp: +esp || 2.6, giro: +giro || 0, pts } : null;
       }).filter(Boolean);
     }
-    const escreverTracos = l => l.map(t => `${t.ferr} ${t.cor} ${t.esp}: ` + t.pts.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' ')).join('; ');
+    const escreverTracos = l => l.map(t => `${t.ferr} ${t.cor} ${t.esp}${t.giro ? ' ' + Math.round(t.giro * 10) / 10 : ''}: ` + t.pts.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' ')).join('; ');
     function simplificar(pts, eps) {   // Ramer-Douglas-Peucker
       if (pts.length < 3) return pts;
       const [a, b] = [pts[0], pts[pts.length - 1]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
@@ -2003,18 +2003,31 @@
         } else if (t.ferr === 'ret') { const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]); d = `M${f(x)},${f(y)} h${f(w)} v${f(h)} h${f(-w)} Z`; }
         else { const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, rx = Math.abs(b[0] - a[0]) / 2 || .5, ry = Math.abs(b[1] - a[1]) / 2 || .5; d = `M${f(cx - rx)},${f(cy)} A${f(rx)},${f(ry)} 0 1 0 ${f(cx + rx)},${f(cy)} A${f(rx)},${f(ry)} 0 1 0 ${f(cx - rx)},${f(cy)}`; }
       }
-      return { d, e: t.ferr === 'marca' ? Math.max(12, e * 4) : e, q };
+      const cx = (Math.min(...q.map(p => p[0])) + Math.max(...q.map(p => p[0]))) / 2, cy = (Math.min(...q.map(p => p[1])) + Math.max(...q.map(p => p[1]))) / 2;
+      return { d, e: t.ferr === 'marca' ? Math.max(12, e * 4) : e, q, giro: t.giro || 0, cx, cy };
     }
-    function pontosDaForma(t, R) {   // pontos para medir a distância (borracha) e a caixa
-      const { q } = formaDoTraco(t, R);
+    // girar um ponto (a) em torno de c
+    const girar = (p, c, a) => { const r = a * Math.PI / 180, co = Math.cos(r), si = Math.sin(r), dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * co - dy * si, c[1] + dx * si + dy * co]; };
+    // caixa do traço sem o giro, em unidades guardadas: [x0, y0, x1, y1]
+    function caixaDoTraco(t) {
+      const xs = t.pts.map(p => p[0]), ys = t.pts.map(p => p[1]);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    }
+    function pontosDaForma(t, R) {   // pontos do contorno (já girados), para a caixa e o pairar
+      const { q, giro, cx, cy } = formaDoTraco(t, R);
+      let l = q;
       if (t.ferr === 'ret' || t.ferr === 'elipse') {
-        const [a, b] = [q[0], q[q.length - 1]], l = [];
-        if (t.ferr === 'ret') return [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]];
-        const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, rx = Math.abs(b[0] - a[0]) / 2, ry = Math.abs(b[1] - a[1]) / 2;
-        for (let i = 0; i <= 36; i++) l.push([cx + rx * Math.cos(i / 36 * 2 * Math.PI), cy + ry * Math.sin(i / 36 * 2 * Math.PI)]);
-        return l;
+        const [a, b] = [q[0], q[q.length - 1]];
+        if (t.ferr === 'ret') l = [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]];
+        else { l = []; const rx = Math.abs(b[0] - a[0]) / 2, ry = Math.abs(b[1] - a[1]) / 2; for (let i = 0; i <= 36; i++) l.push([cx + rx * Math.cos(i / 36 * 2 * Math.PI), cy + ry * Math.sin(i / 36 * 2 * Math.PI)]); }
       }
-      return q;
+      return giro ? l.map(p => girar(p, [cx, cy], giro)) : l;
+    }
+    // cantos da moldura (em px da página): caixa sem giro, com folga, girada em torno do centro
+    function molduraDoTraco(t, R) {
+      const { e, giro } = formaDoTraco(t, R), [a, b, c, d] = caixaDoTraco(t), f = e / 2 + 6;
+      const x0 = R.x0 + a * R.k - f, y0 = R.y0 + b * R.k - f, x1 = R.x0 + c * R.k + f, y1 = R.y0 + d * R.k + f, ce = [(x0 + x1) / 2, (y0 + y1) / 2];
+      return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(p => giro ? girar(p, ce, giro) : p);
     }
     function desenharDesenho(m, anima, estado) {
       const R = refDesenho(m); if (!R) return;
@@ -2023,8 +2036,9 @@
       let atraso = 0;
       tracos.forEach(t => {
         let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-        const { d, e } = formaDoTraco(t, R);
+        const { d, e, giro, cx, cy } = formaDoTraco(t, R);
         const el = svgEl('path', { d, class: 'traco' + (t.ferr === 'marca' ? ' marca-livre' : '') + (anima ? ' anima' : '') + (estado === 'apagada' ? ' apagada' : ''), stroke: paleta[t.cor] || paleta.vermelho, pathLength: 1 }, s);
+        if (giro) el.setAttribute('transform', `rotate(${giro} ${cx.toFixed(1)} ${cy.toFixed(1)})`);
         el.style.strokeWidth = e;
         const pts = pontosDaForma(t, R);
         let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
@@ -2032,7 +2046,11 @@
         pts.forEach(([x, y]) => { x0 = Math.min(x0, x - e); y0 = Math.min(y0, y - e); x1 = Math.max(x1, x + e); y1 = Math.max(y1, y + e); });
         // cada traço tem a sua área (pairar) e a sua moldura (destaque), como as marcações
         MK.formas.push({ m, pag: R.pag, x: x0 - 4, y: y0 - 4, w: x1 - x0 + 8, h: y1 - y0 + 8 });
-        if ((estado === 'foco' || estado === 'recorte') && m !== DS.rascunho) svgEl('rect', { x: x0 - 6, y: y0 - 6, width: x1 - x0 + 12, height: y1 - y0 + 12, rx: 4, class: 'moldura' + (estado === 'recorte' ? ' recorte' : '') }, s);
+        if ((estado === 'foco' || estado === 'recorte') && m !== DS.rascunho) {
+          // moldura na caixa do traço, girada com ele (retângulo e elipse guardam o giro)
+          const c = molduraDoTraco(t, R);
+          svgEl('polygon', { points: c.map(p => p.map(v => v.toFixed(1)).join(',')).join(' '), class: 'moldura' + (estado === 'recorte' ? ' recorte' : '') }, s);
+        }
       });
     }
 
@@ -2176,7 +2194,7 @@
       document.body.classList.remove('recortando');
       $('b-marcar').classList.remove('ligada'); $('b-desenho').classList.remove('ligada');
       if (document.body.classList.contains('editando')) document.querySelectorAll('section.pagina').forEach(s => s.setAttribute('contenteditable', 'true'));
-      document.querySelectorAll('.alca-marca').forEach(a => a.remove());
+      document.querySelectorAll('.alca-marca, .alca-ds').forEach(a => a.remove());
       if (silencioso) return;
       iconesCamada(); desenharMarcas();
       if (t === 'marca') MK.limpeza = limparRotulos();
@@ -2218,9 +2236,84 @@
       const fs = MK.formas.filter(f => sel.includes(f.m));
       if (!fs.length) { b.hidden = true; return; }
       const f = fs.reduce((a, f) => { const P = f.pag.getBoundingClientRect(), x = P.left + f.x + f.w, y = P.top + f.y + f.h; return { x: Math.max(a.x, x), y: Math.max(a.y, y) }; }, { x: -Infinity, y: -Infinity });
-      b.hidden = false; b.style.left = (f.x + scrollX - 4) + 'px'; b.style.top = (f.y + scrollY - 4) + 'px';
+      const fora = umDesenho() ? 16 : 0;   // com as alças do desenho, o × fica um pouco mais para fora
+      b.hidden = false; b.style.left = (f.x + scrollX - 4 + fora) + 'px'; b.style.top = (f.y + scrollY - 4 + fora) + 'px';
     }
     addEventListener('scroll', () => { if (FERR.sel.length) posXSobre(); }, { passive: true });
+    // ---------- desenho selecionado: mover, girar e redimensionar ----------
+    const GESTO = { g: null };
+    function umDesenho() { return FERR.tipo === 'desenho' && !FERR.recorte && FERR.sel.length === 1 && FERR.sel[0].isConnected ? FERR.sel[0] : null; }
+    function desenharAlcasDesenho() {
+      document.querySelectorAll('.alca-ds').forEach(a => a.remove());
+      const m = umDesenho(); if (!m) return;
+      const R = refDesenho(m), t = lerTracos(m.dataset.tracos)[0]; if (!R || !t) return;
+      const c = molduraDoTraco(t, R), P = R.pag.getBoundingClientRect();
+      const por = (cls, p, titulo, i) => {
+        const a = document.createElement('div'); a.className = 'alca-ds ' + cls; a.title = titulo; if (i !== undefined) a.dataset.i = i;
+        a.style.left = P.left + p[0] + scrollX + 'px'; a.style.top = P.top + p[1] + scrollY + 'px'; document.body.append(a);
+      };
+      c.forEach((p, i) => por('canto c' + i, p, 'Arraste para redimensionar (Shift mantém a proporção)', i));
+      // giro: um pouco acima do meio da borda de cima (girada com o traço)
+      const mt = [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2], ce = [(c[0][0] + c[2][0]) / 2, (c[0][1] + c[2][1]) / 2];
+      const L = Math.hypot(mt[0] - ce[0], mt[1] - ce[1]) || 1;
+      por('giro', [mt[0] + (mt[0] - ce[0]) / L * 22, mt[1] + (mt[1] - ce[1]) / L * 22], 'Arraste para girar (Shift: de 15 em 15°)');
+    }
+    function pontoGuardado(ev, R) { const P = R.pag.getBoundingClientRect(); return [(ev.clientX - P.left - R.x0) / R.k, (ev.clientY - P.top - R.y0) / R.k]; }
+    function iniciarMover(ev, alvo) {
+      novoGesto(ev);   // cada arrasto é um passo do desfazer
+      GESTO.g = { tipo: 'mover', alvo, id: ev.pointerId, x: ev.clientX, y: ev.clientY, mudou: false, soma: false,
+        itens: FERR.sel.map(m => ({ m, R: refDesenho(m), l: lerTracos(m.dataset.tracos) })).filter(it => it.R) };
+    }
+    addEventListener('pointerdown', ev => {
+      const a = ev.target.closest && ev.target.closest('.alca-ds'); if (!a) return;
+      const m = umDesenho(); if (!m) return;
+      ev.preventDefault(); ev.stopImmediatePropagation(); novoGesto(ev);
+      const R = refDesenho(m), t = lerTracos(m.dataset.tracos)[0]; if (!R || !t) return;
+      GESTO.g = { tipo: a.classList.contains('giro') ? 'giro' : 'canto', i: +a.dataset.i, m, R, t, p0: pontoGuardado(ev, R), id: ev.pointerId, mudou: false };
+    }, true);
+    addEventListener('pointermove', ev => {
+      const g = GESTO.g; if (!g || ev.pointerId !== g.id) return;
+      ev.preventDefault();
+      if (g.tipo === 'mover') {
+        const dx = ev.clientX - g.x, dy = ev.clientY - g.y;
+        if (!g.mudou && Math.abs(dx) + Math.abs(dy) < 3) return;
+        g.mudou = true;
+        g.itens.forEach(it => { it.m.dataset.tracos = escreverTracos(it.l.map(t => ({ ...t, pts: t.pts.map(p => [p[0] + dx / it.R.k, p[1] + dy / it.R.k]) }))); });
+      } else {
+        g.mudou = true;
+        const p = pontoGuardado(ev, g.R), t = g.t, [a, b, c, d] = caixaDoTraco(t), ce = [(a + c) / 2, (b + d) / 2], th = t.giro || 0, cx = t.ferr === 'ret' || t.ferr === 'elipse';
+        let n;
+        if (g.tipo === 'giro') {
+          let ang = (Math.atan2(p[1] - ce[1], p[0] - ce[0]) - Math.atan2(g.p0[1] - ce[1], g.p0[0] - ce[0])) * 180 / Math.PI;
+          if (ev.shiftKey) ang = Math.round((th + ang) / 15) * 15 - th;
+          n = cx ? { ...t, giro: ((th + ang) % 360 + 360) % 360 } : { ...t, pts: t.pts.map(q => girar(q, ce, ang)) };
+        } else {
+          // o canto oposto fica parado na tela; a diagonal nova segue o ponteiro (nos eixos do traço girado)
+          const cs = [[a, b], [c, b], [c, d], [a, d]], o = cs[(g.i + 2) % 4], dv = [cs[g.i][0] - o[0], cs[g.i][1] - o[1]];
+          const W = girar(o, ce, th);
+          let v = girar([p[0] - W[0], p[1] - W[1]], [0, 0], -th);
+          if (ev.shiftKey && dv[0] && dv[1]) { const k = Math.max(Math.abs(v[0] / dv[0]), Math.abs(v[1] / dv[1])); v = [Math.sign(v[0] || 1) * Math.abs(dv[0]) * k, Math.sign(v[1] || 1) * Math.abs(dv[1]) * k]; }
+          if (cx) {
+            const vg = girar(v, [0, 0], th), nc = [W[0] + vg[0] / 2, W[1] + vg[1] / 2];
+            n = { ...t, pts: [[nc[0] - v[0] / 2, nc[1] - v[1] / 2], [nc[0] + v[0] / 2, nc[1] + v[1] / 2]] };
+          } else {
+            const sx = dv[0] ? v[0] / dv[0] : 1, sy = dv[1] ? v[1] / dv[1] : 1;
+            n = { ...t, pts: t.pts.map(q => [o[0] + (q[0] - o[0]) * sx, o[1] + (q[1] - o[1]) * sy]) };
+          }
+        }
+        g.m.dataset.tracos = escreverTracos([n]);
+      }
+      desenharMarcas();
+    }, true);
+    const fimGesto = ev => {
+      const g = GESTO.g; if (!g || ev.pointerId !== g.id) return;
+      GESTO.g = null;
+      if (g.mudou) sujo(true);
+      else if (g.tipo === 'mover') FERR.sel = [g.alvo];   // clique sem arrastar: só ele fica selecionado
+      mostrarFerr(); desenharMarcas();
+    };
+    addEventListener('pointerup', fimGesto, true);
+    addEventListener('pointercancel', fimGesto, true);
     function apagarSelecionados() {
       if (!FERR.sel.length) return;
       FERR.sel.forEach(m => m.remove()); FERR.sel = [];
@@ -2268,7 +2361,8 @@
       parar();
       const m = objetoEm(ev);
       if (m && (ev.shiftKey || ev.ctrlKey || ev.metaKey)) FERR.sel = FERR.sel.includes(m) ? FERR.sel.filter(x => x !== m) : [...FERR.sel, m];
-      else FERR.sel = m ? [m] : [];
+      else if (m) { if (!FERR.sel.includes(m)) FERR.sel = [m]; iniciarMover(ev, m); }   // arrastar move os selecionados
+      else FERR.sel = [];
       if (m) FERR.camada = camadaDe(m);
       mostrarFerr(); desenharMarcas();
     }, true);
@@ -2305,6 +2399,11 @@
         parar();
         if (!FERR.sel.length) return avisar('Selecione antes o que vai mudar de camada');
         FERR.recorte = [...FERR.sel]; document.body.classList.add('recortando'); mostrarFerr(); desenharMarcas();
+      } else if (FERR.tipo === 'desenho' && FERR.sel.length && !mod && ev.key.startsWith('Arrow')) {
+        parar(); novoGesto(ev);   // setas movem os traços selecionados (Shift: 10 px)
+        const d = ev.shiftKey ? 10 : 1, dx = ev.key === 'ArrowLeft' ? -d : ev.key === 'ArrowRight' ? d : 0, dy = ev.key === 'ArrowUp' ? -d : ev.key === 'ArrowDown' ? d : 0;
+        FERR.sel.forEach(m => { const R = refDesenho(m); if (R) m.dataset.tracos = escreverTracos(lerTracos(m.dataset.tracos).map(t => ({ ...t, pts: t.pts.map(p => [p[0] + dx / R.k, p[1] + dy / R.k]) }))); });
+        sujo(true); desenharMarcas();
       } else if (mod && (k === 'z' || k === 'y' || k === 's')) return;   // desfazer, refazer e salvar: os de sempre
       else if (!mod && !ev.altKey && ev.key.length === 1) parar();   // a página não é editável com a ferramenta ligada
     }, true);
@@ -2844,6 +2943,8 @@
       // ferramenta ligada: fecha sem mexer na página e volta a abrir depois, na mesma camada
       const camadas = () => [...document.querySelectorAll('.apostila .fragment')];
       const ferr = FERR.tipo, antes = camadas(), cam = ferr && FERR.camada && FERR.camada.isConnected ? antes.indexOf(FERR.camada) : -1;
+      // os objetos selecionados continuam selecionados (pela posição), se o desfazer não mudou quantos são
+      const marcas = () => [...document.querySelectorAll('.apostila .marca')], mAntes = marcas(), selI = FERR.sel.map(m => mAntes.indexOf(m)).filter(i => i >= 0), selecionar = FERR.selecionar;
       if (ferr) fecharFerr(true);
       $('editor-eq').hidden = true;
       document.querySelector('main.apostila').replaceChildren(...e.nos.map(n => n.cloneNode(true)));
@@ -2854,7 +2955,10 @@
       porSel(sel);
       sujo(true);
       HIST.restaurando = false; HIST.ultimo = null;
-      if (ferr) abrirFerr(ferr, { camada: cam >= 0 && camadas().length === antes.length ? camadas()[cam] : null, reabrir: true });
+      if (ferr) abrirFerr(ferr, { camada: cam >= 0 && camadas().length === antes.length ? camadas()[cam] : null, reabrir: true }).then(() => {
+        const ms = marcas(); if (ms.length !== mAntes.length || FERR.tipo !== ferr) return;
+        FERR.sel = selI.map(i => ms[i]); FERR.selecionar = selecionar && ferr === 'desenho'; mostrarFerr(); desenharMarcas();
+      });
     }
     function desfazer() {
       if (HIST.t) histGuardar();
