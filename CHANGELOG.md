@@ -9,6 +9,9 @@
   inferior direito da moldura. Selecionar (seta na barra), Shift/Ctrl+clique, Del ou
   Backspace, Ctrl+A (os do mesmo tipo da camada) e Ctrl+X (o próximo clique escolhe a
   camada; o objeto recortado ganha moldura tracejada animada). Esc desfaz um passo por vez.
+- Com a ferramenta ligada, a âncora da camada em que ela insere fica destacada; as fórmulas
+  não ganham mais fundo ao pairar na marcação.
+- Âncora selecionada não acende os botões de formato (alinhamento etc.).
 - Sem lista de termos, sem "apagar todas" e sem "desfazer traço" (Ctrl+Z desfaz, com a
   ferramenta ligada).
 - Camadas unificadas: há um tipo só de camada, que pode ter conteúdo e sobreposições

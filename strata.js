@@ -1475,6 +1475,10 @@
     }
     var NUM_OK = false;   // a numeração (mais abaixo) já pode rodar
     function desenharMarcas(novas) {
+      // a âncora da camada em que a ferramenta está inserindo fica destacada
+      const af = FERR.tipo && FERR.camada && FERR.camada.isConnected && passoDe(FERR.camada), aaf = af && af.els[0].querySelector(':scope > .ancora-camada');
+      document.querySelectorAll('.ancora-camada.da-ferr').forEach(a => { if (a !== aaf) a.classList.remove('da-ferr'); });
+      if (aaf) aaf.classList.add('da-ferr');
       if (NUM_OK) numerar();
       document.querySelectorAll('.apostila svg.tinta, .apostila .tinta-html').forEach(s => s.replaceChildren());
       const lista = [...document.querySelectorAll('.apostila .marca')];
@@ -2752,7 +2756,7 @@
     // então a apostila guarda o próprio histórico: uma cópia das páginas a cada alteração.
     // Digitação seguida vira um passo só; o que uma mesma ação muda (mesmo clique/tecla) também.
     const HIST = { pilha: [], refazer: [], atual: null, t: 0, texto: false, gesto: 0, ultimo: null, selAntes: null, restaurando: false };
-    const TRANSITORIAS = ['eq-sel', 'na-selecao', 'camada-foco', 'na-camada', 'pairada', 'editando-agora', 'ligada'];
+    const TRANSITORIAS = ['eq-sel', 'na-selecao', 'da-ferr', 'camada-foco', 'na-camada', 'pairada', 'editando-agora', 'ligada'];
     function histTexto() { HIST.texto = true; }
     function caminhoDe(no, off) {
       const raiz = document.querySelector('main.apostila'), c = [];
@@ -3586,8 +3590,9 @@
     // botões mostram o que vale no ponto do cursor
     function mostrarFormatos() {
       if (!document.body.classList.contains('editando')) return;
-      const r = ED.range, b = r && r.startContainer.isConnected ? noDe(r.startContainer).closest(BLOCOS) : null;
-      const tcel = r && r.startContainer.isConnected ? noDe(r.startContainer).closest('td, th') : null;
+      // âncora selecionada não é texto: os botões de formato ficam apagados
+      const r = ED.range && ED.range.startContainer.isConnected && !ancoraNaSelecao(ED.range) ? ED.range : null;
+      const b = r ? noDe(r.startContainer).closest(BLOCOS) : null, tcel = r ? noDe(r.startContainer).closest('td, th') : null;
       let q = (k) => { try { return document.queryCommandState(k); } catch (e) { return false; } };
       $('b-negrito').classList.toggle('ativo-fmt', !!r && q('bold'));
       $('b-italico').classList.toggle('ativo-fmt', !!r && q('italic'));

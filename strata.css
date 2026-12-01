@@ -262,7 +262,6 @@ body.editando .apostila .marca { display: none; }
 body.editando .apostila [data-mk] { text-decoration: underline dotted #d9a400; }
 /* escolhendo os termos de uma marcação */
 body.escolhendo .apostila mjx-container { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='%23ff8000' stroke-width='1.6'/%3E%3C/svg%3E") 8 12, text; }
-body.escolhendo .apostila mjx-container:hover { background: #fff8e6; outline: 1px dashed #ff8000; }
 body.escolhendo .apostila .eq { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='white' stroke-width='3.5'/%3E%3Cpath d='M4 2h3l1 1 1-1h3M8 3v18M4 22h3l1-1 1 1h3' fill='none' stroke='%23ff8000' stroke-width='1.6'/%3E%3C/svg%3E") 8 12, text; }
 body.escolhendo .apostila .eq span { cursor: text; }
 body.escolhendo .apostila .eq span.marca, body.escolhendo .apostila .eq span.ancora-camada { cursor: pointer; }
@@ -370,7 +369,7 @@ body.editando .apostila .ancora-camada.pairada { outline: 2px solid #ff8000; out
 #barra [data-tipo="liga"] .ci, #barra #b-marcar[data-tipo="liga"] { color: #e020b0; }
 #barra #b-cor .barra-cor { fill: var(--c, #111); }
 /* fórmula selecionada no modo edição */
-body.editando .apostila .ancora-camada.na-selecao { background: #9cc3ff !important; border-color: #2f6fe0 !important; color: #1d4fae !important; }
+body.editando .apostila .ancora-camada.na-selecao, body.editando .apostila .ancora-camada.da-ferr { background: #9cc3ff !important; border-color: #2f6fe0 !important; color: #1d4fae !important; }
 /* botão do olho e âncoras recolhidas (linha vertical na cor da âncora) */
 #barra #b-olho .olho-fechado { display: none; }
 body.ancoras-recolhidas #barra #b-olho .olho-aberto { display: none; }
@@ -387,7 +386,7 @@ body.editando.ancoras-recolhidas .apostila .ancora-camada:hover > svg { display:
   width: 18px; height: 18px; padding: 2px; background: #fff; border: 1px solid var(--linha); border-radius: 4px; z-index: 5; pointer-events: none; }
 body.editando.ancoras-recolhidas .apostila .ancora-camada:hover > svg { color: #ff8000; }
 body.editando.ancoras-recolhidas .apostila .fragment:not(span) > .ancora-camada:hover > svg { bottom: auto; top: 0; left: -16px; }
-body.editando.ancoras-recolhidas .apostila .ancora-camada.na-selecao { background: #2f6fe0 !important; }
+body.editando.ancoras-recolhidas .apostila .ancora-camada.na-selecao, body.editando.ancoras-recolhidas .apostila .ancora-camada.da-ferr { background: #2f6fe0 !important; }
 body.editando.ancoras-recolhidas .apostila .camada-foco > .ancora-camada,
 body.editando.ancoras-recolhidas .apostila .ancora-camada:hover,
 body.editando.ancoras-recolhidas .apostila .ancora-camada.pairada { background: var(--linha); outline: 2px solid var(--linha); outline-offset: 1px; }
