@@ -2,6 +2,14 @@
 
 ## Próxima versão
 
+- Plano de fundo (menu ☰ → Plano de fundo…, no modo edição): imagem fixa atrás do papel,
+  gravada no arquivo (`<style id="strata-fundo">`), fora do PDF; Remover plano de fundo.
+- PDF: opção **Quebra de página automática no PDF** no menu (desligada por padrão). Desligada,
+  cada página da tela vira uma página do PDF da altura dela (no mínimo A4), com as margens;
+  antes, uma página comprida era cortada no fim da folha e continuava sem margens. Ligada,
+  folhas A4 com as margens repetidas em cada uma. Vale também para o Ctrl+P.
+- PDF: sem a folha em branco no fim (a última página não força quebra, as páginas ficam 2 px
+  mais baixas que a folha e só o documento entra na impressão).
 - Desenhos: com Selecionar, arrastar move os traços selecionados (setas do teclado: 1 px,
   Shift: 10 px); com um traço só, os cantos redimensionam (Shift mantém a proporção) e a
   bolinha acima da moldura gira (Shift: de 15 em 15°). A moldura gira com o traço.
