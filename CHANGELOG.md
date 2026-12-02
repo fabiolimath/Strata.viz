@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- Equação destacada numerada: no modo edição, não cria mais uma linha vazia antes e outra depois
+  (os pontos de inserção ficam na mesma linha da equação, como na equação sem número).
 - Plano de fundo (menu ☰ → Plano de fundo…, no modo edição): imagem fixa atrás do papel,
   gravada no arquivo (`<style id="strata-fundo">`), fora do PDF; Remover plano de fundo.
 - PDF: opção **Quebra de página automática no PDF** no menu (desligada por padrão). Desligada,

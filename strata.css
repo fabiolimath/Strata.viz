@@ -646,6 +646,9 @@ body.editando .apostila table.com-sel ::selection { background: transparent; }
 #painel-simbolos .ps-grupo[hidden] { display: none; }
 /* numeração automática */
 .apostila span.eq-num { display: block; position: relative; padding-right: 3.2em; }
+/* no modo edição a equação numerada é um "caractere" da linha, como a fórmula: os pontos de inserção
+   antes e depois dela ficam na mesma linha, sem criar linhas vazias */
+body.editando .apostila span.eq-num { display: inline-block; width: 100%; vertical-align: top; box-sizing: border-box; text-indent: 0; }
 .apostila span.eq-num::after { content: "(" attr(data-num) ")"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
 .apostila h1.capitulo { text-align: left; }
 .apostila h1.capitulo::before { content: "Capítulo " attr(data-num); display: block; font-size: .55em; margin-bottom: .2em; opacity: .85; }

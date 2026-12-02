@@ -1575,7 +1575,7 @@
         if (wl) b.style.marginLeft = (ml - wl - 2) + 'px';
         if (wr) b.style.marginRight = (mr - wr - 2) + 'px';
         // a equação destacada continua com a largura de antes, no mesmo lugar
-        eqs.filter(e => e.matches('mjx-container')).forEach(e => { e.classList.add('no-fim'); e.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)'; });
+        eqs.filter(e => e.matches('mjx-container')).map(e => e.closest('span.eq-num') || e).forEach(e => { e.classList.add('no-fim'); e.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)'; });
       }
     }
     // no modo edição, as âncoras logo depois do termo empurram a seta e o visto para a direita
