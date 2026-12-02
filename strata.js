@@ -695,6 +695,26 @@
       if (!depois.length && dest(antes[antes.length - 1])) return { b, lado: 'depois' };
       return null;
     }
+    // camada vazia (só a âncora) logo depois de uma equação destacada, com o cursor depois da equação (antes ou
+    // depois da âncora): a linha da equação não tem texto; o que se escreve nessa camada vai para um parágrafo abaixo
+    function camadaAposDestacada(r) {
+      const n = noDe(r.startContainer), b = n && n.closest('section.pagina div.eq'); if (!b || !r.collapsed) return null;
+      const f = [...b.children].filter(e => !e.matches('.marca')).pop();
+      if (!f || !f.matches('span.fragment') || f.textContent.replace(/[\s\u200B]/g, '') || f.querySelector('mjx-container, img, .marca')) return null;
+      const it = itensDoBloco(b), vazio = t => t.zw || (!t.el && /\s/.test(t.no.data[t.i]));
+      const k = it.findIndex(t => f.contains(t.el || t.no)), antes = it.slice(0, k < 0 ? it.length : k).filter(t => !vazio(t));
+      const eq = antes[antes.length - 1]; if (!eq || !eq.el || !eq.el.matches('mjx-container[display="true"], span.eq-num')) return null;
+      const q = document.createRange(); q.setStartAfter(eq.el); if (q.comparePoint(r.startContainer, r.startOffset) < 0) return null;
+      return { b, f };
+    }
+    function camadaParaParagrafo(c, txt) {
+      const p = document.createElement('p'); p.className = 'fragment'; if (c.f.dataset.junto) p.dataset.junto = c.f.dataset.junto;
+      c.f.remove(); c.b.after(p);
+      if (txt) p.textContent = txt; else p.innerHTML = '<br>';
+      iconesCamada();
+      garantirPontos(); porCursor(itensDoBloco(p), itensDoBloco(p).length);
+      sujo(true); desenharMarcas(); return p;
+    }
     // texto digitado (ou Enter) nos pontos da linha da tabela (ou da caixa): vai para um parágrafo novo, antes ou depois dela
     document.addEventListener('beforeinput', ev => {
       if (!document.body.classList.contains('editando') || !/^(insertText|insertParagraph|insertLineBreak|insertFromPaste|insertReplacementText)$/.test(ev.inputType)) return;
@@ -710,7 +730,14 @@
         sujo(true); desenharMarcas(); return;
       }
       // texto digitado ao lado da equação destacada: parágrafo normal antes ou depois da linha dela
-      const ld = /^(insertText|insertFromPaste|insertReplacementText)$/.test(ev.inputType) && ladoDaDestacada(r);
+      const digitou = /^(insertText|insertFromPaste|insertReplacementText)$/.test(ev.inputType);
+      const ca = digitou && camadaAposDestacada(r);
+      if (ca) {
+        ev.preventDefault();
+        const txt = ev.inputType === 'insertFromPaste' && ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : (ev.data || '');
+        if (txt) camadaParaParagrafo(ca, txt); return;
+      }
+      const ld = digitou && ladoDaDestacada(r);
       if (ld) {
         ev.preventDefault();
         const txt = ev.inputType === 'insertFromPaste' && ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : (ev.data || '');
@@ -1139,6 +1166,8 @@
       const b = n && n.closest('section.pagina div.eq, section.pagina h1, section.pagina h2, section.pagina h3, section.pagina .subtitulo');
       if (!b) return;
       // Enter no ponto antes da equação destacada: parágrafo vazio em cima, o cursor fica antes dela
+      const ca = camadaAposDestacada(r);
+      if (ca) { ev.preventDefault(); camadaParaParagrafo(ca, ''); return; }   // Enter antes ou depois da âncora: a camada vira o parágrafo de baixo
       const ld = ladoDaDestacada(r);
       if (ld && ld.lado === 'antes') { ev.preventDefault(); const p = document.createElement('p'); p.innerHTML = '<br>'; b.before(p); sujo(true); desenharMarcas(); return; }
       const pos = document.createRange(); pos.setStart(r.startContainer, r.startOffset); pos.setEnd(b, b.childNodes.length);
