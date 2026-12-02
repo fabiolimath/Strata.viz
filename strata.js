@@ -100,7 +100,7 @@
   <button type="button" id="b-novo" title="Novo documento: abre, numa nova aba, uma página em branco com o mesmo editor" aria-label="Novo documento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8l5 5v6"></path><path d="M13 3v5h5"></path><path d="M5 3v18h8"></path><path d="M18 16v6M15 19h6"></path></svg></button>
   <button type="button" id="b-tema" title="Tema claro (clique para o escuro; só nesta tela, o arquivo não muda)" aria-label="Tema claro ou escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></button>
   <span class="menu-strata"><button type="button" id="b-menu" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"></path></svg></button>
-    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Salvar para usar offline</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
+    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-edicao" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-edicao" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Salvar para usar offline</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
   <span id="modos-v">
   <button type="button" id="m-leitura" data-modo="leitura" title="Modo leitura" aria-label="Modo leitura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.5 4.3 12 6c3.5-1.7 6.5-1.7 9-.5V19c-2.5-1.2-5.5-1.2-9 .5-3.5-1.7-6.5-1.7-9-.5z"></path><path d="M12 6v13.5"></path></svg></button>
   <button type="button" id="m-aula" data-modo="aula" title="Modo apresentação (camadas). Clique de novo para voltar ao modo anterior" aria-label="Modo apresentação"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M12 16v3M8 21l4-2 4 2"></path><path d="M10 7.8v4.4l3.8-2.2z"></path></svg></button>
@@ -4550,6 +4550,85 @@
       setTimeout(() => { window.print(); }, 60);
     }
     $('mi-pdf').onclick = exportarPDF;
+    // Quebra de página automática no PDF (menu ☰; preferência desta tela, o arquivo não muda).
+    // Desligada (padrão): antes de imprimir, mede cada página na largura do PDF e cria para ela uma
+    // página nomeada (@page) da altura dela, no mínimo A4: cada página da tela vira uma página do PDF,
+    // inteira e com as margens. Ligada: folhas A4, e o que passa do fim continua na folha seguinte.
+    // Vale também para o Ctrl+P (eventos beforeprint/afterprint).
+    const PDF = { quebra: false };
+    try { PDF.quebra = localStorage.getItem('strata-pdf-quebra') === '1'; } catch (e) {}
+    const marcarPdfQuebra = () => $('mi-pdf-quebra').setAttribute('aria-checked', String(PDF.quebra));
+    marcarPdfQuebra();
+    $('mi-pdf-quebra').onclick = () => {
+      PDF.quebra = !PDF.quebra; marcarPdfQuebra();
+      try { localStorage.setItem('strata-pdf-quebra', PDF.quebra ? '1' : '0'); } catch (e) {}
+      avisar(PDF.quebra ? 'Quebra de página automática no PDF: ligada' : 'Quebra de página automática no PDF: desligada');
+    };
+    function prepararPDF() {
+      desfazerPDF();
+      const raiz = document.documentElement;
+      if (PDF.quebra) { raiz.classList.add('strata-pdf-quebra'); return; }
+      const secs = [...document.querySelectorAll('.apostila section.pagina')];
+      raiz.classList.add('strata-medir-pdf');
+      const alts = secs.map(s => Math.ceil(s.getBoundingClientRect().height));
+      raiz.classList.remove('strata-medir-pdf');
+      let css = '@media print {\n';
+      secs.forEach((s, i) => {
+        const h = Math.max(1216, alts[i] + 4);
+        s.setAttribute('data-strata-pdf', i + 1);
+        css += '@page strata-p' + (i + 1) + ' { size: 860px ' + h + 'px; margin: 0; }\n' +
+          '.apostila section.pagina[data-strata-pdf="' + (i + 1) + '"] { page: strata-p' + (i + 1) + '; height: ' + (h - 2) + 'px; min-height: 0; overflow: clip; }\n';
+      });
+      const st = document.createElement('style'); st.id = 'strata-pdf-paginas'; st.setAttribute('data-strata-temp', '');
+      st.textContent = css + '}\n'; document.head.append(st);
+    }
+    function desfazerPDF() {
+      document.documentElement.classList.remove('strata-pdf-quebra', 'strata-medir-pdf');
+      const st = $('strata-pdf-paginas'); if (st) st.remove();
+      document.querySelectorAll('[data-strata-pdf]').forEach(e => e.removeAttribute('data-strata-pdf'));
+    }
+    addEventListener('beforeprint', prepararPDF);
+    addEventListener('afterprint', desfazerPDF);
+    // ---------- plano de fundo (menu ☰) ----------
+    // Uma imagem que cobre a tela e fica parada atrás do papel; vai no arquivo salvo, num
+    // <style id="strata-fundo"> do <head> que define --strata-fundo (o strata.css a usa só na tela).
+    const blocoFundo = () => $('strata-fundo');
+    const marcarFundo = () => { $('mi-fundo-remover').hidden = !blocoFundo(); };
+    function definirFundo(url) {
+      let b = blocoFundo();
+      if (!url) { if (b) { if (b.previousSibling && b.previousSibling.nodeType === 3 && !b.previousSibling.textContent.trim()) b.previousSibling.remove(); b.remove(); } }
+      else {
+        if (!b) {
+          b = document.createElement('style'); b.id = 'strata-fundo';
+          const ref = document.querySelector('head link[rel="stylesheet"][href*="strata.css"], head style#strata-css');
+          if (ref) ref.after(b); else document.head.append(b);
+          b.before(document.createTextNode('\n'));
+        }
+        b.textContent = ':root { --strata-fundo: url("' + url + '"); }';
+      }
+      marcarFundo();
+    }
+    // Fotos grandes ficam pesadas dentro do HTML: acima de ~700 KB a imagem é reduzida (até 2560 px
+    // de largura) e gravada em JPEG; as menores entram como estão.
+    const lerArquivo = f => new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = erro; r.readAsDataURL(f); });
+    async function imagemDeFundo(f) {
+      const url = await lerArquivo(f);
+      if (f.size <= 700 * 1024) return url;
+      const img = new Image(); img.src = url; await img.decode();
+      const k = Math.min(1, 2560 / img.naturalWidth), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.85);
+    }
+    $('mi-fundo').onclick = () => { $('mi-fundo-arquivo').value = ''; $('mi-fundo-arquivo').click(); };
+    $('mi-fundo-arquivo').onchange = async () => {
+      const f = $('mi-fundo-arquivo').files[0]; if (!f) return;
+      if (!/^image\//.test(f.type)) { avisar('Escolha um arquivo de imagem'); return; }
+      try { definirFundo(await imagemDeFundo(f)); sujo(true); avisar('Plano de fundo definido (não entra no PDF)'); }
+      catch (e) { console.warn('[strata] plano de fundo:', e); avisar('Não deu para ler a imagem'); }
+    };
+    $('mi-fundo-remover').onclick = () => { definirFundo(''); sujo(true); avisar('Plano de fundo removido'); };
+    marcarFundo();
     // ---------- rascunho automático ----------
     // Com alterações não salvas, uma cópia do documento vai para o navegador (localStorage) a cada 20 s
     // e ao fechar a aba. Ao abrir de novo o mesmo arquivo, o Strata oferece recuperar. Salvar apaga a cópia.
@@ -4585,6 +4664,7 @@
         let b = blocoMacros(); if (!b) { b = document.createElement('script'); b.type = 'text/x-tex-macros'; document.head.append(b); }
         if (b.textContent !== mac.textContent) { b.textContent = mac.textContent; try { await MathJax.tex2svgPromise(mac.textContent, { display: false }); } catch (e) {} }
       }
+      { const f = d.getElementById('strata-fundo'), m2 = f && /url\("([^"]+)"\)/.exec(f.textContent); definirFundo(m2 ? m2[1] : ''); }
       const main = document.querySelector('main.apostila');
       try { MathJax.typesetClear([main]); } catch (e) {}
       main.replaceChildren(...[...m.childNodes].map(n => document.importNode(n, true)));

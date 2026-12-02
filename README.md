@@ -28,7 +28,7 @@ de quem lê, o arquivo não muda) e o **menu** ☰, no canto. No modo edição, 
 botão **Novo documento** aparece à esquerda do tema. O menu tem, em todos os modos, **Salvar para usar offline**
 e o link para o site; na edição, também **Adicionar macros LaTeX** e a opção
 **Enter cria camada** (cada Enter no texto começa uma camada nova; preferência
-de quem edita, guardada no navegador).
+de quem edita, guardada no navegador) e **Plano de fundo…** (veja abaixo).
 
 Exemplo: [`exemplos/exemplo3.html`](exemplos/exemplo3.html) (um exemplo
 resolvido de EDOs de 2ª ordem: camadas, marcações sobre termos já escritos,
@@ -220,6 +220,16 @@ MathJax (como o `fol.js` do site, que traz as macros do
 - Rascunho automático: com alterações não salvas, uma cópia fica no navegador;
   ao abrir de novo o arquivo, o Strata oferece recuperar.
 - Menu ☰ → Exportar PDF: abre a impressão com as páginas no tamanho das da tela.
+  Cada página da tela vira uma página do PDF, com as margens; uma página mais
+  comprida que A4 vira uma página mais alta. Com **Quebra de página automática
+  no PDF** ligada (menu ☰; preferência guardada no navegador), o PDF fica em
+  folhas A4 e o que passa do fim continua na folha seguinte, com as margens.
+  O Ctrl+P do navegador segue a mesma opção.
+- Menu ☰ → Plano de fundo… (edição): uma imagem que cobre a tela, parada atrás
+  do papel enquanto ele rola; não entra no PDF. Vai no arquivo, num
+  `<style id="strata-fundo">` do `<head>` que define `--strata-fundo`
+  (imagens acima de ~700 KB são reduzidas para 2560 px de largura, em JPEG).
+  **Remover plano de fundo** aparece no menu quando há um.
 - Olho (Ctrl+Q): recolhe as âncoras. Ctrl+Z / Ctrl+Y desfazem e refazem.
 - Barra de texto: estilos (Parágrafo, Título 1, Subtítulo, Título 2–4,
   Equação, Pré-formatado, Citação), negrito, itálico, cor, link (Ctrl+K),

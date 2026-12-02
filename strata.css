@@ -12,6 +12,12 @@
 }
 /* tema escuro: classe strata-escuro no <html>, posta pelo strata.js (escolha de quem lê ou o sistema) */
 html, body { background: var(--mesa); margin: 0; }
+/* plano de fundo do documento (menu ☰ → Plano de fundo…): um <style id="strata-fundo"> no <head> define
+   --strata-fundo; a imagem cobre a tela, fica parada atrás do papel enquanto ele rola e não vai para o PDF */
+@media screen {
+  html { background: var(--mesa) var(--strata-fundo, none) center / cover no-repeat fixed; }
+  body { background: transparent; }
+}
 .apostila { padding: 24px 16px 80px; }
 .apostila section.pagina {
   position: relative; box-sizing: border-box;
@@ -424,6 +430,9 @@ body:has(#menu-strata:not([hidden])) #b-sumario { z-index: 59; }   /* o menu abe
 #menu-strata { position: absolute; top: calc(100% + 6px); left: 0; z-index: 90; min-width: 190px; display: flex; flex-direction: column;
   background: #fff; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); padding: 4px; }
 #menu-strata[hidden] { display: none; }
+#menu-strata [hidden] { display: none !important; }
+/* medida das páginas para o PDF (só por um instante, antes de imprimir): a página como no PDF */
+html.strata-medir-pdf .apostila section.pagina { width: 860px !important; max-width: none !important; min-height: 0 !important; padding: 56px 64px 72px !important; box-sizing: border-box; }
 #menu-strata a { display: block; padding: 7px 10px; border-radius: 5px; color: #333; text-decoration: none; white-space: nowrap; }
 #menu-strata a:hover { background: #ffe2c4; color: #000; }
 .menu-strata #menu-strata button { display: block; height: auto; min-width: 0; width: 100%; text-align: left; font: inherit; padding: 7px 10px; border: 0; border-radius: 5px; background: none; color: #333; cursor: pointer; white-space: nowrap; }
@@ -707,10 +716,18 @@ body.editando .apostila .video iframe { pointer-events: none; }
   html.strata-escuro #painel-simbolos .ps-rot, html.strata-escuro #painel-video .pmc-dica, html.strata-escuro #painel-simbolos .pmc-dica { color: var(--ui-suave); }
   html.strata-escuro #pl-destino, html.strata-escuro #ps-secao { background: var(--ui-fundo2); color: var(--ui-texto); border-color: var(--ui-borda); }
 }
-/* PDF: cada página da tela vira uma página do PDF, na mesma proporção (A4) */
+/* PDF: cada página da tela vira uma página do PDF, na largura da tela (860px). Sem a quebra automática
+   (padrão), o strata.js mede as páginas antes de imprimir e dá a cada uma uma página do PDF da altura dela
+   (no mínimo A4); com a quebra (html.strata-pdf-quebra), o que passa do fim de uma página A4 continua
+   na seguinte, com as margens repetidas (box-decoration-break). As páginas ficam 2px mais baixas que a
+   folha: com zoom ou escala de tela fracionária, a altura exata às vezes passava e criava uma folha em branco. */
 @media print {
   @page { size: 860px 1216px; margin: 0; }
-  .apostila section.pagina { min-height: 1216px; max-width: none; width: 860px; }
+  html, body { height: auto !important; min-height: 0 !important; }
+  body > :not(main.apostila) { display: none !important; }
+  .apostila section.pagina { min-height: 1214px; max-width: none; width: 860px; padding: 56px 64px 72px; --pe: 72px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .apostila section.pagina:last-of-type { break-after: auto; }
   #img-sel, #painel-video, #painel-simbolos, #painel-imagem, #painel-tabela, #painel-rotulo, #b-rotulo, #aviso-rascunho { display: none !important; }
 }
 #barra #barra-tabela .tab-cores { gap: 4px; }
