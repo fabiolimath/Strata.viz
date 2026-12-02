@@ -2,8 +2,11 @@
 
 ## Próxima versão
 
-- Equação destacada numerada: no modo edição, não cria mais uma linha vazia antes e outra depois
-  (os pontos de inserção ficam na mesma linha da equação, como na equação sem número).
+- Equação destacada numerada: no modo edição, fórmula e número são um objeto só. Sem linha vazia
+  antes e depois; os pontos de inserção ficam fora dela (o de depois, à direita do número), e o
+  cursor não entra entre a fórmula e o número. Depois de numerar, o cursor vai para depois do número.
+- Digitar nos pontos antes ou depois de uma equação destacada (numerada ou não) cria um parágrafo
+  normal acima ou abaixo dela; Enter no ponto antes dela cria um parágrafo vazio acima.
 - Plano de fundo (menu ☰ → Plano de fundo…, no modo edição): imagem fixa atrás do papel,
   gravada no arquivo (`<style id="strata-fundo">`), fora do PDF; Remover plano de fundo.
 - PDF: opção **Quebra de página automática no PDF** no menu (desligada por padrão). Desligada,

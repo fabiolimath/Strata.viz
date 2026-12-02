@@ -503,8 +503,12 @@
     const ZW = '\u200B';
     function garantirPontos() {
       if (embrulharObjetos()) iconesCamada();
-      document.querySelectorAll('section.pagina').forEach(sec => sec.querySelectorAll('mjx-container, .ancora-camada, ' + LINHA_OBJ + ' > *, img:not(span.figura > img), span.figura').forEach(e => {
+      document.querySelectorAll('section.pagina').forEach(sec => sec.querySelectorAll('mjx-container, .ancora-camada, span.eq-num, ' + LINHA_OBJ + ' > *, img:not(span.figura > img), span.figura').forEach(e => {
         if (!e.parentElement || e.parentElement.closest('mjx-container, .tinta-html')) return;
+        if (e.parentElement.closest('span.eq-num')) {   // dentro da equação numerada não há pontos: eles ficam fora dela
+          for (const v of [e.previousSibling, e.nextSibling]) if (v && v.nodeType === 3 && !v.data.replace(/\u200B/g, '')) v.remove();
+          return;
+        }
         if (e.parentElement.matches('table, tbody, thead, tr')) {   // âncora de tabela: texto solto aí vira célula fantasma
           [...e.parentElement.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); }); return;
         }
@@ -515,7 +519,7 @@
     }
     // Cursor e espaços invisíveis: para o teclado e o mouse, cada fórmula (ou âncora) é um
     // "caractere" só; os espaços invisíveis ao lado dela não contam.
-    const NAO_EDIT = 'mjx-container, .ancora-camada';
+    const NAO_EDIT = 'mjx-container, .ancora-camada, span.eq-num';   // equação numerada: fórmula + número, um objeto só
     const OBJETOS = 'img, span.figura';   // imagens: um "caractere" só, como as fórmulas
     function itensDoBloco(b) {   // lista plana: caracteres de texto e elementos não editáveis
       const it = [];
@@ -679,6 +683,18 @@
         b.scrollIntoView({ block: 'nearest' });
       }, 0);
     }, true);   // na captura: guarda o cursor antes que os outros tratamentos das setas o mudem
+    // cursor num ponto da linha de uma equação destacada (numerada ou não), sem nada entre ele e a borda da linha:
+    // 'antes' (só a equação depois dele) ou 'depois' (só a equação antes dele); senão null
+    function ladoDaDestacada(r) {
+      const n = noDe(r.startContainer), b = n && n.closest('section.pagina div.eq'); if (!b || !r.collapsed) return null;
+      const it = itensDoBloco(b), k = posicaoNoBloco(it, r.startContainer, r.startOffset);
+      const vazio = t => t.zw || (!t.el && /\s/.test(t.no.data[t.i])) || (t.el && t.el.matches('.fragment:not(span) > .ancora-camada'));
+      const dest = t => t && t.el && t.el.matches('mjx-container[display="true"], span.eq-num');
+      const antes = it.slice(0, k).filter(t => !vazio(t)), depois = it.slice(k).filter(t => !vazio(t));
+      if (!antes.length && dest(depois[0])) return { b, lado: 'antes' };
+      if (!depois.length && dest(antes[antes.length - 1])) return { b, lado: 'depois' };
+      return null;
+    }
     // texto digitado (ou Enter) nos pontos da linha da tabela (ou da caixa): vai para um parágrafo novo, antes ou depois dela
     document.addEventListener('beforeinput', ev => {
       if (!document.body.classList.contains('editando') || !/^(insertText|insertParagraph|insertLineBreak|insertFromPaste|insertReplacementText)$/.test(ev.inputType)) return;
@@ -691,6 +707,17 @@
         let ref = n.childNodes[r.startOffset] || null; if (!ref) ref = n.querySelector(':scope > .notas-rodape, :scope > .rodape');
         n.insertBefore(p, ref);
         const q = document.createRange(); q.selectNodeContents(p); q.collapse(!txt); sel.removeAllRanges(); sel.addRange(q);
+        sujo(true); desenharMarcas(); return;
+      }
+      // texto digitado ao lado da equação destacada: parágrafo normal antes ou depois da linha dela
+      const ld = /^(insertText|insertFromPaste|insertReplacementText)$/.test(ev.inputType) && ladoDaDestacada(r);
+      if (ld) {
+        ev.preventDefault();
+        const txt = ev.inputType === 'insertFromPaste' && ev.dataTransfer ? ev.dataTransfer.getData('text/plain') : (ev.data || '');
+        if (!txt) return;
+        const p = document.createElement('p'); p.textContent = txt;
+        if (ld.lado === 'antes') ld.b.before(p); else ld.b.after(p);
+        const q = document.createRange(); q.selectNodeContents(p); q.collapse(false); sel.removeAllRanges(); sel.addRange(q);
         sujo(true); desenharMarcas(); return;
       }
       const L = n.closest(LINHA_OBJ + ', td, th, caption, div.ambiente, div.video'); if (!L || !L.matches(LINHA_OBJ)) return;
@@ -708,7 +735,8 @@
     // Del / Backspace: fórmula ou âncora vizinha (pulando os espaços invisíveis) é apagada de uma vez.
     // Fórmula: some. Âncora de marcação: apaga a marcação. Âncora de camada: junta a camada à anterior.
     function apagarItem(el) {
-      if (el.matches('mjx-container')) {
+      if (el.matches('span.eq-num')) el.remove();
+      else if (el.matches('mjx-container')) {
         const w = el.parentElement; el.remove();
         if (w && w.matches('span.eq-cor') && !w.textContent.replace(/[\s\u200B]/g, '') && !w.querySelector('mjx-container')) w.remove();
       }
@@ -1039,7 +1067,7 @@
     };
     // depois de aplicar a fórmula, o cursor volta ao texto, logo depois dela
     function cursorAposFormula(c) {
-      const el = c.parentElement && c.parentElement.matches('span.eq-cor') ? c.parentElement : c;
+      const el = c.closest('span.eq-num') || (c.parentElement && c.parentElement.matches('span.eq-cor') ? c.parentElement : c);   // numerada: depois do número
       const sec = el.closest('section.pagina'); if (!sec) return;
       sec.focus({ preventScroll: true });
       const r = document.createRange(), n = el.nextSibling;
@@ -1110,6 +1138,9 @@
       const r = sel.getRangeAt(0), n = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement;
       const b = n && n.closest('section.pagina div.eq, section.pagina h1, section.pagina h2, section.pagina h3, section.pagina .subtitulo');
       if (!b) return;
+      // Enter no ponto antes da equação destacada: parágrafo vazio em cima, o cursor fica antes dela
+      const ld = ladoDaDestacada(r);
+      if (ld && ld.lado === 'antes') { ev.preventDefault(); const p = document.createElement('p'); p.innerHTML = '<br>'; b.before(p); sujo(true); desenharMarcas(); return; }
       const pos = document.createRange(); pos.setStart(r.startContainer, r.startOffset); pos.setEnd(b, b.childNodes.length);
       const resto = pos.cloneContents(); resto.querySelectorAll('.fim-exemplo, .marca, .ancora-camada').forEach(x => x.remove());
       if (resto.textContent.replace(/[\s\u200B]/g, '') || resto.querySelector('mjx-container')) return;
@@ -1546,7 +1577,7 @@
       document.querySelectorAll('.apostila span.fragment > .ancora-camada').forEach(a => { const b = a.closest(BLOCOS_L); if (b && b.closest('section.pagina')) blocos.add(b); });
       const anc = t => t.el && t.el.matches('span.fragment > .ancora-camada');
       const vazio = t => t.zw || (!t.el && /\s/.test(t.no.data[t.i])) || (t.el && t.el.matches('.fragment:not(span) > .ancora-camada'));   // a âncora da camada do bloco fica na margem
-      const destacada = t => t && t.el && t.el.matches('mjx-container[display="true"]');
+      const destacada = t => t && t.el && t.el.matches('mjx-container[display="true"], span.eq-num');
       const objeto = t => t && t.el && t.el.matches(OBJETOS + ', ' + OBJ_LINHA);
       const larg = g => g.reduce((t, a) => { const cs = getComputedStyle(a); return t + a.getBoundingClientRect().width + (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0); }, 0);
       const mudar = [], objs = [];
@@ -1575,7 +1606,7 @@
         if (wl) b.style.marginLeft = (ml - wl - 2) + 'px';
         if (wr) b.style.marginRight = (mr - wr - 2) + 'px';
         // a equação destacada continua com a largura de antes, no mesmo lugar
-        eqs.filter(e => e.matches('mjx-container')).map(e => e.closest('span.eq-num') || e).forEach(e => { e.classList.add('no-fim'); e.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)'; });
+        eqs.filter(e => e.matches('mjx-container, span.eq-num')).forEach(e => { e.classList.add('no-fim'); e.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)'; });
       }
     }
     // no modo edição, as âncoras logo depois do termo empurram a seta e o visto para a direita
@@ -4080,6 +4111,7 @@
         else if (t === 'subsecao') { sub++; n = pre + sec + '.' + sub; }
         else { cont[t] = (cont[t] || 0) + 1; n = pre + cont[t]; }
         if (e.dataset.num !== n) e.dataset.num = n;
+        if (t === 'equacao') naoEditavel(e);   // fórmula + número: um objeto só (o cursor para antes ou depois dele)
         if (t === 'figura') {
           naoEditavel(e); const l = e.querySelector(':scope > .legenda');
           if (l) { if (l.dataset.num !== n) l.dataset.num = n; legendaEditavel(l); if (l.getAttribute('contenteditable') !== 'true') l.setAttribute('contenteditable', 'true'); }
