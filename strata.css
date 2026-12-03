@@ -87,8 +87,9 @@ html, body { background: var(--mesa); margin: 0; }
 /* equação destacada no meio de um texto (parágrafo, título, item): sem margem extra, como no modo edição;
    o espaço é o das linhas do próprio bloco */
 .apostila :is(p, h1, h2, h3, h4, h5, h6, li, .subtitulo, .eq) mjx-container[display="true"] { margin: 0 !important; }
-/* a margem de .3em fica só para a equação sozinha na linha de equação */
-.apostila .eq > mjx-container[display="true"]:only-child, .apostila .eq > :is(span.eq-cor, span.eq-num):only-child mjx-container[display="true"] { margin: .3em 0 !important; }
+/* o respiro de .3em da equação destacada fica na linha de equação que a contém (não na fórmula), para não
+   depender do que está ao lado dela (âncoras, marcações, texto): igual na edição e na leitura */
+.apostila div.eq:has(> mjx-container[display="true"], > span.eq-cor > mjx-container[display="true"], > span.eq-num, > span.eq-linha) { padding: .3em 0; }
 body.editando .apostila span.eq-linha { display: block; text-indent: 0; }
 /* camada em linha que começa numa equação destacada: no modo edição, a camada é a linha da equação, com a âncora na margem */
 body.editando .apostila span.linha-eq::before { content: "\A"; white-space: pre; }   /* quebra a linha antes da camada; o resto do bloco segue depois dela, como na leitura */

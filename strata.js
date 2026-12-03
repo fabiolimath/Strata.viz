@@ -2970,10 +2970,23 @@
         const c = document.createRange(); c.setStart(r.startContainer, r.startOffset); c.collapse(true);
         iconesCamada(); focarCamada(null);
         try { s.removeAllRanges(); s.addRange(c); } catch (e) {}
-        lerCursor(); sujo(true); desenharMarcas(); return;
+        pontoNaLinhaDaEq(); lerCursor(); sujo(true); desenharMarcas(); return;
       }
       setTimeout(() => { iconesCamada(); focarCamada(null); desenharMarcas(); }, 0);
     }, true);
+    // depois de tirar uma âncora que ficava antes de uma equação destacada em linha própria: o cursor fica no
+    // começo da linha da equação (onde estava), e não no fim da linha de cima
+    function pontoNaLinhaDaEq() {
+      garantirPontos();
+      const s = getSelection(); if (!s.rangeCount || !s.isCollapsed) return;
+      const r = s.getRangeAt(0), n = noDe(r.startContainer), b = n && n.closest(BLOCOS); if (!b) return;
+      for (const w of b.querySelectorAll('span.eq-linha, span.linha-eq')) {
+        const q = document.createRange(); q.setStart(r.startContainer, r.startOffset); if (q.comparePoint(w, 0) < 0) continue; q.setEndBefore(w);
+        const c = q.cloneContents(); if (c.textContent.replace(/\u200B/g, '') || c.querySelector('mjx-container, img, .ancora-camada, .marca, br')) continue;
+        const it = itensDoBloco(w); let k = 0; while (k < it.length && (it[k].zw || (it[k].el && it[k].el.matches('.ancora-camada')))) k++;
+        porCursor(it, k); return;
+      }
+    }
     function desselecionarCamada() {
       if (!CAMADA_SEL) return;
       getSelection().removeAllRanges(); ED.range = null; focarCamada(null);
@@ -2982,7 +2995,7 @@
       const r = ED.range; if (!r) return avisar('Clique no texto, no ponto em que a camada deve começar');
       const f = CAMADA_SEL || camadaNoCursor(r);
       let a = null;
-      if (f && cabeca(f)) { removerCamada(f); iconesCamada(); focarCamada(null); }
+      if (f && cabeca(f)) { removerCamada(f); iconesCamada(); focarCamada(null); pontoNaLinhaDaEq(); }
       else {
         if (f) separarCamada(f);
         const nova = f || criarCamada(r); if (!nova) return;

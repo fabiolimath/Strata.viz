@@ -8,8 +8,11 @@
   linha da equação (na margem), não no fim da linha de cima; o texto depois segue como na leitura.
 - Âncoras no fim de uma linha que passam da margem não movem mais as equações destacadas que estão
   em outras linhas do mesmo bloco.
-- Equação destacada: o espaço antes e depois dela é o mesmo na edição e na leitura (margem de .3em
-  só para a equação sozinha numa linha de equação; nas outras, nenhuma).
+- Equação destacada: o espaço antes e depois dela é o mesmo na edição e na leitura. A fórmula não
+  tem margem; o respiro de .3em fica na linha de equação que a tem como filha direta, e não muda
+  quando se põe ou tira uma camada, uma marcação ou texto ao lado.
+- Tirar a camada que começava numa equação destacada em linha própria: o cursor continua no começo
+  da linha da equação (antes ia para o fim da linha de cima).
 - Equação destacada com texto antes dela no mesmo bloco (parágrafo, título, item, linha de
   equação): no modo edição fica numa linha própria, como na leitura (o texto antes e depois
   não divide a linha com ela), e o cursor para antes e depois dela nessa linha. Ao salvar e
