@@ -1671,6 +1671,8 @@
         if (wl) b.style.marginLeft = (ml - wl - 2) + 'px';
         if (wr) b.style.marginRight = (mr - wr - 2) + 'px';
         // a equação destacada continua com a largura de antes, no mesmo lugar
+        // equações em linha própria (eq-linha) no mesmo bloco: margens que desfazem a do bloco, para não andarem
+        b.querySelectorAll('span.eq-linha').forEach(w => { w.classList.add('no-fim'); if (wl) w.style.marginLeft = (wl + 2) + 'px'; if (wr) w.style.marginRight = (wr + 2) + 'px'; });
         eqs.filter(e => e.matches('mjx-container, span.eq-num')).forEach(e => { e.classList.add('no-fim'); e.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)'; });
       }
     }
