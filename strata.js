@@ -507,11 +507,19 @@
       document.querySelectorAll('section.pagina mjx-container[display="true"]').forEach(m => {
         if (m.closest('.tinta-html, td, th, caption')) return;
         const o = m.closest('span.eq-num') || (m.parentElement.matches('span.eq-cor') ? m.parentElement : m);
-        if (o.parentElement.matches('span.eq-linha')) return;
-        const bl = o.closest(BLOCOS); if (!bl || bl.matches('div.eq')) return;
+        const bl = o.closest(BLOCOS); if (!bl) return;
+        const ja = o.parentElement.matches('span.eq-linha');
+        if (nadaAntes(bl, o)) { if (ja) o.parentElement.replaceWith(...o.parentElement.childNodes); return; }   // no começo do bloco: a linha já começa nela
+        if (ja) return;
         const w = document.createElement('span'); w.className = 'eq-linha'; o.replaceWith(w); w.append(o);
       });
       document.querySelectorAll('section.pagina span.eq-linha').forEach(w => { if (!w.querySelector('mjx-container[display="true"]')) w.replaceWith(...w.childNodes); });
+    }
+    // nada visível antes da equação no bloco (só espaços, âncoras e marcações)?
+    function nadaAntes(bl, o) {
+      const q = document.createRange(); q.setStart(bl, 0); q.setEndBefore(o.parentElement.matches('span.eq-linha') ? o.parentElement : o);
+      const c = q.cloneContents(); c.querySelectorAll('.ancora-camada, .marca').forEach(x => x.remove());
+      return !c.textContent.replace(/[\s\u200B]/g, '') && !c.querySelector('mjx-container, img, table, br');
     }
     function tirarLinhasDeEquacao(raiz) { raiz.querySelectorAll('span.eq-linha').forEach(w => w.replaceWith(...w.childNodes)); }
     function garantirPontos() {
@@ -1640,7 +1648,8 @@
           continue;
         }
         let wl = 0, wr = 0; const eqs = [];
-        for (let k = 0; k < it.length; k++) if (destacada(it[k])) { eqs.push(it[k].el); wl = Math.max(wl, larg(juntar(k - 1, -1))); wr = Math.max(wr, larg(juntar(k + 1, 1))); }
+        for (let k = 0; k < it.length; k++) if (destacada(it[k]) && !it[k].el.closest('span.eq-linha')) {   // na linha própria (eq-linha), as âncoras seguem para a linha de baixo
+          eqs.push(it[k].el); wl = Math.max(wl, larg(juntar(k - 1, -1))); wr = Math.max(wr, larg(juntar(k + 1, 1))); }
         wr = Math.max(wr, larg(juntar(it.length - 1, -1)));
         if (wl || wr) mudar.push({ b, wl, wr, eqs, cs: getComputedStyle(b) });
       }
