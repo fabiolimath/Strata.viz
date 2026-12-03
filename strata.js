@@ -2732,6 +2732,19 @@
       // do trecho. Ela sai, e a linha nova entra junto com essa camada (é onde o cursor estava).
       const vazio = e => !e.textContent.replace(/[\s\u200B]/g, '') && !e.querySelector('mjx-container, img, .marca, table');
       const sB0 = [...B.querySelectorAll('span.fragment:not(.marca)')].find(semAncora), sA0 = [...A.querySelectorAll('span.fragment:not(.marca)')].pop();
+      // Enter no começo de uma camada em linha (antes ou depois da âncora): a camada inteira desce e a linha
+      // de baixo passa a ser essa camada (sem cópia vazia em cima nem camada extra embaixo)
+      const sB1 = [...B.querySelectorAll('span.fragment:not(.marca)')][0];
+      const antesDe = (bl, el) => { const q = document.createRange(); q.setStart(bl, 0); q.setEndBefore(el); const c = q.cloneContents(); c.querySelectorAll('.ancora-camada').forEach(x => x.remove()); return !c.textContent.replace(/[\s\u200B]/g, '') && !c.querySelector('mjx-container, img, .marca, table'); };
+      let mover = null, j0 = null;
+      if (sA0 && vazio(sA0) && !semAncora(sA0) && sB0 && semAncora(sB0) && antesDe(B, sB0)) { j0 = sA0.dataset.junto; sA0.remove(); mover = sB0; }
+      else if (sB1 && !semAncora(sB1) && antesDe(B, sB1)) { j0 = sB1.dataset.junto; mover = sB1; }
+      if (mover) {
+        mover.querySelectorAll(':scope > .ancora-camada').forEach(x => x.remove());
+        mover.replaceWith(...mover.childNodes);
+        B.classList.add('fragment'); if (j0) B.dataset.junto = j0; else B.removeAttribute('data-junto');
+        iconesCamada(); return;
+      }
       if (sB0 && sA0 && vazio(sB0)) {
         sB0.replaceWith(...sB0.childNodes);
         B.classList.add('fragment'); const j = sA0.dataset.junto || novoJunto(); sA0.dataset.junto = j; B.dataset.junto = j;

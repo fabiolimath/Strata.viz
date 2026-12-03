@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- Enter no começo de uma camada em linha (antes ou depois da âncora): a camada desce inteira e a
+  linha nova passa a ser essa camada, sem uma cópia vazia em cima nem uma camada a mais embaixo.
 - Equação destacada no meio de um texto (parágrafo, título, item, como no enunciado da caixa
   de exemplo): sem margem extra antes e depois na leitura e na apresentação, igual ao modo edição.
 - Equação destacada numerada: no modo edição, fórmula e número são um objeto só. Sem linha vazia
