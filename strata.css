@@ -86,7 +86,9 @@ html, body { background: var(--mesa); margin: 0; }
    depois dela, e as âncoras ao lado ficam na mesma linha (passando da margem) */
 /* equação destacada no meio de um texto (parágrafo, título, item): sem margem extra, como no modo edição;
    o espaço é o das linhas do próprio bloco */
-.apostila :is(p, h1, h2, h3, h4, h5, h6, li, .subtitulo) mjx-container[display="true"] { margin: 0 !important; }
+.apostila :is(p, h1, h2, h3, h4, h5, h6, li, .subtitulo, .eq) mjx-container[display="true"] { margin: 0 !important; }
+/* a margem de .3em fica só para a equação sozinha na linha de equação */
+.apostila .eq > mjx-container[display="true"]:only-child, .apostila .eq > :is(span.eq-cor, span.eq-num):only-child mjx-container[display="true"] { margin: .3em 0 !important; }
 body.editando .apostila span.eq-linha { display: block; text-indent: 0; }
 body.editando .apostila mjx-container[display="true"] { display: inline-block !important; width: 100%; vertical-align: top; margin: 0 !important; }
 .apostila svg.grafico { width: 100%; height: auto; display: block; margin: .3em 0 .6em; }

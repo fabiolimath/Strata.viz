@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- Equação destacada: o espaço antes e depois dela é o mesmo na edição e na leitura (margem de .3em
+  só para a equação sozinha numa linha de equação; nas outras, nenhuma).
 - Equação destacada com texto antes dela no mesmo bloco (parágrafo, título, item, linha de
   equação): no modo edição fica numa linha própria, como na leitura (o texto antes e depois
   não divide a linha com ela), e o cursor para antes e depois dela nessa linha. Ao salvar e

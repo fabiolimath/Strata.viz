@@ -511,6 +511,7 @@
         const ja = o.parentElement.matches('span.eq-linha');
         if (nadaAntes(bl, o)) { if (ja) o.parentElement.replaceWith(...o.parentElement.childNodes); return; }   // no começo do bloco: a linha já começa nela
         if (ja) return;
+        for (const v of [o.previousSibling, o.nextSibling]) if (v && v.nodeType === 3 && !v.data.replace(/\u200B/g, '')) v.remove();   // os pontos vão para dentro da linha
         const w = document.createElement('span'); w.className = 'eq-linha'; o.replaceWith(w); w.append(o);
       });
       document.querySelectorAll('section.pagina span.eq-linha').forEach(w => { if (!w.querySelector('mjx-container[display="true"]')) w.replaceWith(...w.childNodes); });
