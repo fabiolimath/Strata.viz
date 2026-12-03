@@ -510,7 +510,9 @@
         const bl = o.closest(BLOCOS); if (!bl) return;
         const ja = o.parentElement.matches('span.eq-linha');
         const S = o.parentElement.closest('span.fragment');
-        if (S && bl.contains(S) && S.querySelector(':scope > .ancora-camada') && nadaAntes(S, o) && !nadaAntes(bl, S)) {
+        // (camada criada no fim da linha de cima, por fora da linha da equação: a âncora fica lá, onde estava o cursor)
+        const porFora = ja && S && S.contains(o.parentElement);
+        if (S && !porFora && bl.contains(S) && S.querySelector(':scope > .ancora-camada') && nadaAntes(S, o) && !nadaAntes(bl, S)) {
           camadas.add(S); if (ja) o.parentElement.replaceWith(...o.parentElement.childNodes); return;
         }
         if (nadaAntes(bl, o)) { if (ja) o.parentElement.replaceWith(...o.parentElement.childNodes); return; }   // no começo do bloco: a linha já começa nela
@@ -1658,7 +1660,7 @@
           continue;
         }
         let wl = 0, wr = 0; const eqs = [];
-        for (let k = 0; k < it.length; k++) if (destacada(it[k]) && !it[k].el.closest('span.eq-linha')) {   // na linha própria (eq-linha), as âncoras seguem para a linha de baixo
+        for (let k = 0; k < it.length; k++) if (destacada(it[k]) && !it[k].el.closest('span.eq-linha, span.linha-eq')) {   // na linha própria (eq-linha), as âncoras seguem para a linha de baixo
           eqs.push(it[k].el); wl = Math.max(wl, larg(juntar(k - 1, -1))); wr = Math.max(wr, larg(juntar(k + 1, 1))); }
         wr = Math.max(wr, larg(juntar(it.length - 1, -1)));
         if (wl || wr) mudar.push({ b, wl, wr, eqs, cs: getComputedStyle(b) });
@@ -1673,6 +1675,10 @@
         // a equação destacada continua com a largura de antes, no mesmo lugar
         // equações em linha própria (eq-linha) no mesmo bloco: margens que desfazem a do bloco, para não andarem
         b.querySelectorAll('span.eq-linha').forEach(w => { w.classList.add('no-fim'); if (wl) w.style.marginLeft = (wl + 2) + 'px'; if (wr) w.style.marginRight = (wr + 2) + 'px'; });
+        b.querySelectorAll('span.linha-eq mjx-container[display="true"]').forEach(m => {   // camada que é a linha da equação: idem, na fórmula
+          m.classList.add('no-fim'); if (wl) m.style.setProperty('margin-left', (wl + 2) + 'px', 'important');
+          m.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)';
+        });
         eqs.filter(e => e.matches('mjx-container, span.eq-num')).forEach(e => { e.classList.add('no-fim'); e.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)'; });
       }
     }
@@ -2963,6 +2969,7 @@
       const r = s.getRangeAt(0); if (!noDe(r.startContainer).closest('section.pagina')) return;
       const as = [...document.querySelectorAll('.apostila .ancora-camada')].filter(a => contem(r, a));
       if (!as.length) return;
+      const naLinha = as.some(a => a.parentElement && a.parentElement.classList.contains('linha-eq'));
       const so = !!ancoraNaSelecao(r) || (!r.cloneContents().textContent.replace(/[\s\u200B]/g, '') && !r.cloneContents().querySelector('mjx-container, img, table'));
       as.forEach(a => { const f = a.parentElement; if (f && f.classList.contains('fragment') && cabeca(f)) removerCamada(f); });
       if (so && /^delete/.test(ev.inputType)) {
@@ -2970,7 +2977,7 @@
         const c = document.createRange(); c.setStart(r.startContainer, r.startOffset); c.collapse(true);
         iconesCamada(); focarCamada(null);
         try { s.removeAllRanges(); s.addRange(c); } catch (e) {}
-        pontoNaLinhaDaEq(); lerCursor(); sujo(true); desenharMarcas(); return;
+        if (naLinha) pontoNaLinhaDaEq(); lerCursor(); sujo(true); desenharMarcas(); return;
       }
       setTimeout(() => { iconesCamada(); focarCamada(null); desenharMarcas(); }, 0);
     }, true);
@@ -2995,11 +3002,23 @@
       const r = ED.range; if (!r) return avisar('Clique no texto, no ponto em que a camada deve começar');
       const f = CAMADA_SEL || camadaNoCursor(r);
       let a = null;
-      if (f && cabeca(f)) { removerCamada(f); iconesCamada(); focarCamada(null); pontoNaLinhaDaEq(); }
+      if (f && cabeca(f)) { const naLinha = f.classList.contains('linha-eq'); removerCamada(f); iconesCamada(); focarCamada(null); if (naLinha) pontoNaLinhaDaEq(); }
       else {
         if (f) separarCamada(f);
+        // Cursor no começo da linha da equação destacada (dentro do invólucro, antes da equação): a camada
+        // começa antes do invólucro, para não parti-lo em dois, e depois o invólucro sai, para a âncora ir
+        // para a linha da equação. Com o cursor no fim da linha de cima (fora do invólucro), ele fica e a âncora também.
+        let wEq = noDe(r.startContainer).closest('span.eq-linha');
+        if (wEq) {
+          const q = document.createRange(); q.setStart(wEq, 0); q.setEnd(r.startContainer, r.startOffset);
+          const fr = q.cloneContents();
+          if (!fr.textContent.replace(/\u200B/g, '').trim() && !fr.querySelector('mjx-container, img, table')) { r.setStartBefore(wEq); r.collapse(true); }
+          else wEq = null;
+        }
         const nova = f || criarCamada(r); if (!nova) return;
-        iconesCamada(); a = nova.querySelector(':scope > .ancora-camada');
+        iconesCamada();   // a âncora antes de tirar o invólucro, para a camada ser reconhecida como a linha da equação
+        if (wEq && wEq.isConnected && nova !== wEq && nova.contains(wEq)) { wEq.replaceWith(...wEq.childNodes); garantirPontos(); iconesCamada(); }
+        a = nova.querySelector(':scope > .ancora-camada');
         if (a) cursorDepois(a);
       }
       sujo(true); desenharMarcas();

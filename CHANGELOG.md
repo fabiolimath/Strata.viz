@@ -11,6 +11,10 @@
 - Equação destacada: o espaço antes e depois dela é o mesmo na edição e na leitura. A fórmula não
   tem margem; o respiro de .3em fica na linha de equação que a tem como filha direta, e não muda
   quando se põe ou tira uma camada, uma marcação ou texto ao lado.
+- Camada nova perto de uma equação destacada em linha própria: com o cursor no fim da linha de cima,
+  a âncora fica no fim dessa linha (antes ia para a linha da equação) e as linhas não se deslocam
+  para a esquerda; com o cursor no começo da linha da equação, a âncora fica na linha da equação.
+  Antes a camada nova partia o invólucro da linha da equação em dois.
 - Tirar a camada que começava numa equação destacada em linha própria: o cursor continua no começo
   da linha da equação (antes ia para o fim da linha de cima).
 - Equação destacada com texto antes dela no mesmo bloco (parágrafo, título, item, linha de
