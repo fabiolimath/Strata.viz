@@ -2,6 +2,9 @@
 
 ## Próxima versão
 
+- Equação destacada no meio de um parágrafo (ou título, item): no modo edição fica numa linha
+  própria, com o cursor parando antes e depois dela nessa linha (setas e clique); ao salvar
+  e fora da edição, nada muda no HTML.
 - Enter no começo de uma camada em linha (antes ou depois da âncora, ou com a âncora selecionada):
   a camada desce inteira e a linha nova passa a ser essa camada, sem uma cópia vazia em cima nem
   uma camada a mais embaixo. Enter no meio dela: a linha de baixo continua na mesma camada.

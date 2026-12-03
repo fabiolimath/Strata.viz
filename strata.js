@@ -501,7 +501,21 @@
     // Fórmulas, âncoras e marcações não são editáveis; sem texto ao lado delas, o navegador
     // não deixa pôr o cursor antes ou depois. No modo edição ganham um espaço invisível (U+200B).
     const ZW = '\u200B';
+    // equação destacada no meio de um texto (parágrafo, título, item): no modo edição fica numa linha própria
+    // (span.eq-linha, só na edição), com os pontos antes e depois dela nessa linha, como no parágrafo de equação
+    function linhasDeEquacao() {
+      document.querySelectorAll('section.pagina mjx-container[display="true"]').forEach(m => {
+        if (m.closest('.tinta-html, td, th, caption')) return;
+        const o = m.closest('span.eq-num') || (m.parentElement.matches('span.eq-cor') ? m.parentElement : m);
+        if (o.parentElement.matches('span.eq-linha')) return;
+        const bl = o.closest(BLOCOS); if (!bl || bl.matches('div.eq')) return;
+        const w = document.createElement('span'); w.className = 'eq-linha'; o.replaceWith(w); w.append(o);
+      });
+      document.querySelectorAll('section.pagina span.eq-linha').forEach(w => { if (!w.querySelector('mjx-container[display="true"]')) w.replaceWith(...w.childNodes); });
+    }
+    function tirarLinhasDeEquacao(raiz) { raiz.querySelectorAll('span.eq-linha').forEach(w => w.replaceWith(...w.childNodes)); }
     function garantirPontos() {
+      linhasDeEquacao();
       if (embrulharObjetos()) iconesCamada();
       document.querySelectorAll('section.pagina').forEach(sec => sec.querySelectorAll('mjx-container, .ancora-camada, span.eq-num, ' + LINHA_OBJ + ' > *, img:not(span.figura > img), span.figura').forEach(e => {
         if (!e.parentElement || e.parentElement.closest('mjx-container, .tinta-html')) return;
@@ -537,6 +551,7 @@
       for (let k = it.length - 1; k >= 0 && !it[k].el && (it[k].zw || /\s/.test(it[k].no.data[it[k].i])); k--) it[k].zw = true;
       return it;
     }
+    const linhaPropria = el => el.matches('mjx-container[display="true"], span.eq-num');
     function inicioDoItem(t) { const r = document.createRange(); if (t.el) r.setStartBefore(t.el); else r.setStart(t.no, t.i); return r; }
     function posicaoNoBloco(it, no, off) {   // índice do primeiro item que fica depois do cursor
       for (let k = 0; k < it.length; k++) { const r = inicioDoItem(it[k]); if (r.comparePoint(no, off) <= 0) return k; }
@@ -629,14 +644,15 @@
         while (k < it.length && it[k].zw) { k++; pulou = true; }
         if (k >= it.length) { if (pulou) porCursor(it, it.length); return; }
         else if (it[k].el && it[k].el.matches('.ancora-camada')) { ev.preventDefault(); selecionarAncora(it[k].el); return; }
-        else if (it[k].el) { k++; pulou = true; while (k < it.length && it[k].zw) k++; }
+        else if (pulou && linhaPropria(it[k].el) && it.slice(0, k).some(t => !t.zw)) { /* vindo do texto de cima: para antes da equação destacada */ }
+        else if (it[k].el) { k++; pulou = true; if (!linhaPropria(it[k - 1].el)) while (k < it.length && it[k].zw) k++; else if (k < it.length && it[k].zw) k++; }   // equação destacada: para logo depois dela, na linha dela
         else if (pulou) k++;
         else return;
       } else {
         while (k > 0 && it[k - 1].zw) { k--; pulou = true; }
         if (k <= 0) { if (pulou) porCursor(it, 0); return; }   // só invisíveis antes: o navegador vai para a linha anterior
         else if (it[k - 1].el && it[k - 1].el.matches('.ancora-camada')) { ev.preventDefault(); selecionarAncora(it[k - 1].el); return; }
-        else if (it[k - 1].el) { k--; pulou = true; while (k > 0 && it[k - 1].zw) k--; }
+        else if (it[k - 1].el) { k--; pulou = true; if (!linhaPropria(it[k].el)) while (k > 0 && it[k - 1].zw) k--; }
         else if (pulou) k--;
         else return;
       }
@@ -874,7 +890,7 @@
     function sairEdicao() {
       fecharFerr();
       document.querySelectorAll('.apostila .marca').forEach(m => { m.removeAttribute('contenteditable'); m.innerHTML = ''; });
-      tirarIconesCamada(); tirarPontos();
+      tirarIconesCamada(); tirarPontos(); tirarLinhasDeEquacao(document);
       document.body.classList.remove('editando');
       document.querySelectorAll('section.pagina').forEach(s => s.removeAttribute('contenteditable'));
       $('editor-eq').hidden = true;
@@ -1275,6 +1291,7 @@
       doc.querySelectorAll('[contenteditable]').forEach(e => e.removeAttribute('contenteditable'));
       doc.querySelectorAll('.visivel').forEach(e => e.classList.remove('visivel'));
       doc.querySelectorAll('svg.tinta, .tinta-html, .ancora-camada, .alca-marca').forEach(e => e.remove());
+      tirarLinhasDeEquacao(doc);
       doc.querySelectorAll('#ee-cores .ativo').forEach(e => e.classList.remove('ativo')); doc.querySelector('#ee-previa').removeAttribute('style');
       doc.querySelectorAll('#pm-texto').forEach(e => e.removeAttribute('value'));
       doc.querySelectorAll('.camada-foco, .na-camada').forEach(e => e.classList.remove('camada-foco', 'na-camada'));

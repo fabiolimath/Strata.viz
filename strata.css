@@ -87,6 +87,7 @@ html, body { background: var(--mesa); margin: 0; }
 /* equação destacada no meio de um texto (parágrafo, título, item): sem margem extra, como no modo edição;
    o espaço é o das linhas do próprio bloco */
 .apostila :is(p, h1, h2, h3, h4, h5, h6, li, .subtitulo) mjx-container[display="true"] { margin: 0 !important; }
+body.editando .apostila span.eq-linha { display: block; text-indent: 0; }
 body.editando .apostila mjx-container[display="true"] { display: inline-block !important; width: 100%; vertical-align: top; margin: 0 !important; }
 .apostila svg.grafico { width: 100%; height: auto; display: block; margin: .3em 0 .6em; }
 .apostila .grafico .eixo { stroke: #888; stroke-width: 1.5; }
