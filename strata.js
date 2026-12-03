@@ -193,10 +193,9 @@
   <div>Fórmula em LaTeX <span style="color: rgb(136, 136, 136);">(Enter aplica, Ctrl+Enter quebra a linha, Esc cancela)</span></div>
   <textarea id="ee-tex" rows="3" spellcheck="false"></textarea>
   <div id="ee-previa"></div>
-  <div id="ee-num-l" hidden=""><label title="Numera a equação automaticamente, (1), (2), ..., na ordem do documento"><input type="checkbox" id="ee-num"> numerar</label> <label id="ee-label-l" title="Nome da equação, para citá-la num link (Ctrl+K). Pode trocar por um nome seu.">label <input type="text" id="ee-label" spellcheck="false"></label></div>
-  <label><input type="checkbox" id="ee-display"> destacada (linha própria, centralizada)</label>
+  <div class="ee-opcoes"><label><input type="checkbox" id="ee-display"> destacada (linha própria, centralizada)</label><div id="ee-num-l" hidden=""><label title="Numera a equação automaticamente, (1), (2), ..., na ordem do documento"><input type="checkbox" id="ee-num"> numerar</label> <label id="ee-label-l" title="Nome da equação, para citá-la num link (Ctrl+K). Pode trocar por um nome seu.">label <input type="text" id="ee-label" spellcheck="false"></label></div></div>
   <div id="ee-cores"><span>Cor:</span><button type="button" class="ee-cor" data-cor="cor-preto" style="--c: #111111" title="Preto (padrão)" aria-label="Preto (padrão)"></button><button type="button" class="ee-cor" data-cor="cor-azul" style="--c: #3333cc" title="Azul" aria-label="Azul"></button><button type="button" class="ee-cor" data-cor="rotulo" style="--c: #ff8000" title="Laranja" aria-label="Laranja"></button><button type="button" class="ee-cor" data-cor="cor-vermelho" style="--c: #d01c1c" title="Vermelho" aria-label="Vermelho"></button><button type="button" class="ee-cor" data-cor="cor-verde" style="--c: #1b8a3a" title="Verde" aria-label="Verde"></button><button type="button" class="ee-cor" data-cor="cor-roxo" style="--c: #8e24aa" title="Roxo" aria-label="Roxo"></button><button type="button" class="ee-cor" data-cor="cor-amarelo" style="--c: #c9a000" title="Amarelo" aria-label="Amarelo"></button><button type="button" class="ee-cor" data-cor="cor-rosa" style="--c: #e020b0" title="Rosa" aria-label="Rosa"></button></div>
-  <div class="ee-botoes"><button type="button" id="ee-remover">Remover</button><button type="button" id="ee-cancelar">Cancelar</button><button type="button" id="ee-aplicar">Aplicar</button></div>
+  <div class="ee-botoes"><button type="button" id="ee-macros" title="Macros LaTeX do documento (as mesmas do menu ☰)">Macros LaTeX…</button><span class="ee-vao"></span><button type="button" id="ee-remover">Remover</button><button type="button" id="ee-cancelar">Cancelar</button><button type="button" id="ee-aplicar">Aplicar</button></div>
 </div>
 <div id="painel-marca" class="barra-ferr" hidden="" role="toolbar" aria-label="Marcação"><span class="bf-grupo"><button type="button" data-tipo="destaque" title="Destaque (marca-texto)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"></path><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"></path><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"></path><path d="M8.8 9.3l6 6"></path></svg></button><button type="button" data-tipo="risca" title="Risco"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="18" fill="currentColor" stroke="none">x</text><text x="13" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="11" fill="currentColor" stroke="none">2</text><path d="M6 21L17 3" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"></path></svg></button><button type="button" data-tipo="circula" title="Círculo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle></svg></button><button type="button" data-tipo="caixa" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"></rect></svg></button><button type="button" data-tipo="seta" title="Seta apontando para cada termo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4.5M10 6.5L4.5 12l5.5 5.5"></path></svg></button><button type="button" data-tipo="liga" title="Seta ligando o 1º termo ao 2º"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="15.5" width="6" height="6"></rect><rect x="15.5" y="2.5" width="6" height="6"></rect><path d="M8.5 15.5l5.6-5.6"></path><path d="M14.6 9.4l-4.2 1.1 3.1 3.1z" fill="currentColor"></path></svg></button><button type="button" data-tipo="check" title="Visto (✓)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" stroke-width="2.4"></path></svg></button><button type="button" data-tipo="texto" title="Texto à direita do termo (fórmulas entre $...$)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M8 9h8M12 9v7"></path></svg></button></span><span class="sep"></span><span class="bf-grupo" id="pm-cores-marca"><button type="button" class="pm-cor" data-cor="amarelo" style="--c:#ffe600" title="amarelo"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#2ee82e" title="verde"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff9a2e" title="laranja"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#22c3ff" title="azul"></button><button type="button" class="pm-cor" data-cor="rosa" style="--c:#ff3fd5" title="rosa"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#e01010" title="vermelho"></button></span><span class="bf-grupo" id="pm-cores-texto" hidden=""><button type="button" class="pm-cor" data-cor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-cor="roxo" style="--c:#8e24aa" title="roxo"></button></span><span class="bf-grupo" id="pm-linha-texto" hidden=""><input type="text" id="pm-texto" spellcheck="false" placeholder="texto; fórmulas entre $...$, por exemplo: logo $y'=ay$"></span></div>
 <div id="retangulo" hidden=""></div>
@@ -504,17 +503,24 @@
     // equação destacada no meio de um texto (parágrafo, título, item): no modo edição fica numa linha própria
     // (span.eq-linha, só na edição), com os pontos antes e depois dela nessa linha, como no parágrafo de equação
     function linhasDeEquacao() {
+      const camadas = new Set();   // camadas em linha que começam na equação: a camada inteira vira a linha dela
       document.querySelectorAll('section.pagina mjx-container[display="true"]').forEach(m => {
         if (m.closest('.tinta-html, td, th, caption')) return;
         const o = m.closest('span.eq-num') || (m.parentElement.matches('span.eq-cor') ? m.parentElement : m);
         const bl = o.closest(BLOCOS); if (!bl) return;
         const ja = o.parentElement.matches('span.eq-linha');
+        const S = o.parentElement.closest('span.fragment');
+        if (S && bl.contains(S) && S.querySelector(':scope > .ancora-camada') && nadaAntes(S, o) && !nadaAntes(bl, S)) {
+          camadas.add(S); if (ja) o.parentElement.replaceWith(...o.parentElement.childNodes); return;
+        }
         if (nadaAntes(bl, o)) { if (ja) o.parentElement.replaceWith(...o.parentElement.childNodes); return; }   // no começo do bloco: a linha já começa nela
         if (ja) return;
         for (const v of [o.previousSibling, o.nextSibling]) if (v && v.nodeType === 3 && !v.data.replace(/\u200B/g, '')) v.remove();   // os pontos vão para dentro da linha
         const w = document.createElement('span'); w.className = 'eq-linha'; o.replaceWith(w); w.append(o);
       });
       document.querySelectorAll('section.pagina span.eq-linha').forEach(w => { if (!w.querySelector('mjx-container[display="true"]')) w.replaceWith(...w.childNodes); });
+      document.querySelectorAll('section.pagina span.linha-eq').forEach(S => { if (!camadas.has(S)) S.classList.remove('linha-eq'); });
+      camadas.forEach(S => { if (!S.classList.contains('linha-eq')) S.classList.add('linha-eq'); });
     }
     // nada visível antes da equação no bloco (só espaços, âncoras e marcações)?
     function nadaAntes(bl, o) {
@@ -522,7 +528,10 @@
       const c = q.cloneContents(); c.querySelectorAll('.ancora-camada, .marca').forEach(x => x.remove());
       return !c.textContent.replace(/[\s\u200B]/g, '') && !c.querySelector('mjx-container, img, table, br');
     }
-    function tirarLinhasDeEquacao(raiz) { raiz.querySelectorAll('span.eq-linha').forEach(w => w.replaceWith(...w.childNodes)); }
+    function tirarLinhasDeEquacao(raiz) {
+      raiz.querySelectorAll('span.eq-linha').forEach(w => w.replaceWith(...w.childNodes));
+      raiz.querySelectorAll('span.linha-eq').forEach(S => { S.classList.remove('linha-eq'); if (!S.classList.length) S.removeAttribute('class'); });
+    }
     function garantirPontos() {
       linhasDeEquacao();
       if (embrulharObjetos()) iconesCamada();
@@ -1631,7 +1640,7 @@
       const blocos = new Set();
       document.querySelectorAll('.apostila span.fragment > .ancora-camada').forEach(a => { const b = a.closest(BLOCOS_L); if (b && b.closest('section.pagina')) blocos.add(b); });
       const anc = t => t.el && t.el.matches('span.fragment > .ancora-camada');
-      const vazio = t => t.zw || (!t.el && /\s/.test(t.no.data[t.i])) || (t.el && t.el.matches('.fragment:not(span) > .ancora-camada'));   // a âncora da camada do bloco fica na margem
+      const vazio = t => t.zw || (!t.el && /\s/.test(t.no.data[t.i])) || (t.el && t.el.matches('.fragment:not(span) > .ancora-camada, span.linha-eq > .ancora-camada'));   // a âncora da camada do bloco (ou da camada que é a linha da equação) fica na margem
       const destacada = t => t && t.el && t.el.matches('mjx-container[display="true"], span.eq-num');
       const objeto = t => t && t.el && t.el.matches(OBJETOS + ', ' + OBJ_LINHA);
       const larg = g => g.reduce((t, a) => { const cs = getComputedStyle(a); return t + a.getBoundingClientRect().width + (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0); }, 0);
@@ -4867,9 +4876,12 @@
         } catch (e) {}
       }
       sujo(true); montarSumario(); desenharMarcas();
+      if (!$('editor-eq').hidden) { previa(); $('ee-tex').focus(); }   // aberto pelo editor de fórmula: a prévia já usa as macros novas
       avisar('Macros aplicadas');
     }
     $('mi-macros').onclick = abrirMacros;
+    $('ee-macros').addEventListener('mousedown', e => e.preventDefault());
+    $('ee-macros').onclick = abrirMacros;
     // preferência de quem edita: cada Enter no texto começa uma camada nova
     const marcarEnterCamada = () => $('mi-enter-camada').setAttribute('aria-checked', String(ED.enterCamada));
     try { ED.enterCamada = localStorage.getItem('strata-enter-camada') === '1'; } catch (e) { ED.enterCamada = false; }

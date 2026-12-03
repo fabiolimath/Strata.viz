@@ -2,6 +2,10 @@
 
 ## Próxima versão
 
+- Editor de fórmula: "numerar" aparece à direita de "destacada" (que não sai do lugar); botão
+  Macros LaTeX… (o mesmo do menu ☰), e a prévia já usa as macros novas.
+- Camada em linha que começa numa equação destacada: no modo edição a âncora fica no começo da
+  linha da equação (na margem), não no fim da linha de cima; o texto depois segue como na leitura.
 - Equação destacada: o espaço antes e depois dela é o mesmo na edição e na leitura (margem de .3em
   só para a equação sozinha numa linha de equação; nas outras, nenhuma).
 - Equação destacada com texto antes dela no mesmo bloco (parágrafo, título, item, linha de
