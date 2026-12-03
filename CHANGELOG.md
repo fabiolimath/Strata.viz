@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- Equação destacada no meio de um texto (parágrafo, título, item, como no enunciado da caixa
+  de exemplo): sem margem extra antes e depois na leitura e na apresentação, igual ao modo edição.
 - Equação destacada numerada: no modo edição, fórmula e número são um objeto só. Sem linha vazia
   antes e depois; os pontos de inserção ficam fora dela (o de depois, à direita do número), e o
   cursor não entra entre a fórmula e o número. Depois de numerar, o cursor vai para depois do número.
