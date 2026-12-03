@@ -2758,6 +2758,56 @@
       if (sB && sA) par(sA, sB);
       iconesCamada();
     });
+    // Enter no começo de uma camada em linha (antes ou depois da âncora, ou com a âncora selecionada): o bloco se
+    // divide ali e a linha de baixo passa a ser essa camada inteira (sem cópia vazia em cima nem camada extra)
+    document.addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter' || ev.shiftKey || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (!document.body.classList.contains('editando') || document.body.classList.contains('escolhendo')) return;
+      const sel = getSelection(); if (!sel.rangeCount) return;
+      let r = sel.getRangeAt(0);
+      const an = ancoraNaSelecao(r);
+      if (an) { r = document.createRange(); r.setStartBefore(an); r.collapse(true); } else if (!r.collapsed) return;
+      const n = noDe(r.startContainer), b = n && n.closest(BLOCOS_L);
+      if (!b || !b.closest('section.pagina') || b.closest('td, th, caption, .rodape, .notas-rodape')) return;
+      const nada = q => { const c = q.cloneContents(); c.querySelectorAll('.ancora-camada').forEach(x => x.remove()); return !c.textContent.replace(/[\s\u200B]/g, '') && !c.querySelector('mjx-container, img, .marca, table, br'); };
+      for (const S of [...b.children].filter(e => e.matches('span.fragment:not(.marca)'))) {
+        const a = S.querySelector(':scope > .ancora-camada'); if (!a) continue;
+        const tudo = document.createRange(); tudo.selectNodeContents(S); if (nada(tudo)) continue;   // camada vazia: outros tratamentos
+        const q = document.createRange();
+        if (S.contains(r.startContainer)) { q.setStart(S, 0); q.setEnd(r.startContainer, r.startOffset); }
+        else { q.setStart(r.startContainer, r.startOffset); if (q.comparePoint(S, 0) < 0) continue; q.setEndBefore(S); }
+        if (!nada(q)) {
+          // no meio da camada em linha: a parte de baixo continua nessa mesma camada (a linha nova entra junto com ela)
+          if (!S.contains(r.startContainer)) continue;
+          const resto = document.createRange(); resto.setStart(r.startContainer, r.startOffset); resto.setEnd(S, S.childNodes.length);
+          const fim = document.createRange(); fim.setStart(r.startContainer, r.startOffset); fim.setEnd(b, b.childNodes.length);
+          if (nada(fim)) return;   // no fim do bloco: tratamento de sempre
+          ev.preventDefault(); ev.stopImmediatePropagation();
+          const nb = document.createElement(b.tagName);
+          [...b.classList].filter(c => c !== 'no-fim' && c !== 'fragment').forEach(c => nb.classList.add(c));
+          nb.classList.add('fragment'); if (!S.dataset.junto) S.dataset.junto = novoJunto(); nb.dataset.junto = S.dataset.junto;
+          const depois = []; for (let x = S.nextSibling; x; x = x.nextSibling) depois.push(x);
+          nb.append(resto.extractContents(), ...depois); b.after(nb);
+          iconesCamada(); garantirPontos(); ajustarFimDeLinha();
+          const it = itensDoBloco(nb); it.forEach(t => { if (t.el && t.el.matches('.fragment:not(span) > .ancora-camada')) t.zw = true; });
+          let k = 0; while (k < it.length && it[k].zw) k++;
+          nb.closest('section.pagina').focus({ preventScroll: true }); porCursor(it, k);
+          sujo(true); desenharMarcas(); return;
+        }
+        const ini = document.createRange(); ini.setStart(b, 0); ini.setEndBefore(S); if (nada(ini)) return;   // camada no começo do bloco: Enter normal
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        const nb = document.createElement(b.tagName);
+        [...b.classList].filter(c => c !== 'no-fim' && c !== 'fragment').forEach(c => nb.classList.add(c));
+        nb.classList.add('fragment'); if (S.dataset.junto) nb.dataset.junto = S.dataset.junto;
+        const depois = []; for (let x = S.nextSibling; x; x = x.nextSibling) depois.push(x);
+        a.remove(); nb.append(...S.childNodes, ...depois); S.remove(); b.after(nb);
+        iconesCamada(); garantirPontos(); ajustarFimDeLinha();
+        const it = itensDoBloco(nb); it.forEach(t => { if (t.el && t.el.matches('.fragment:not(span) > .ancora-camada')) t.zw = true; });
+        let k = 0; while (k < it.length && it[k].zw) k++;
+        nb.closest('section.pagina').focus({ preventScroll: true }); porCursor(it, k);
+        sujo(true); desenharMarcas(); return;
+      }
+    }, true);
     function novoJunto() { const u = new Set([...document.querySelectorAll('[data-junto]')].map(e => e.dataset.junto)); let k = 1; while (u.has('j' + k)) k++; return 'j' + k; }
     function juntar(els, j) { els.forEach(e => { if (j) e.dataset.junto = j; else e.removeAttribute('data-junto'); }); }
     // tirar a âncora: a camada passa a fazer parte da camada anterior
