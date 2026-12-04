@@ -193,10 +193,9 @@
   <div>Fórmula em LaTeX <span style="color: rgb(136, 136, 136);">(Enter aplica, Ctrl+Enter quebra a linha, Esc cancela)</span></div>
   <textarea id="ee-tex" rows="3" spellcheck="false"></textarea>
   <div id="ee-previa"></div>
-  <div id="ee-num-l" hidden=""><label title="Numera a equação automaticamente, (1), (2), ..., na ordem do documento"><input type="checkbox" id="ee-num"> numerar</label> <label id="ee-label-l" title="Nome da equação, para citá-la num link (Ctrl+K). Pode trocar por um nome seu.">label <input type="text" id="ee-label" spellcheck="false"></label></div>
-  <label><input type="checkbox" id="ee-display"> destacada (linha própria, centralizada)</label>
+  <div class="ee-opcoes"><label><input type="checkbox" id="ee-display"> destacada (linha própria, centralizada)</label><div id="ee-num-l" hidden=""><label title="Numera a equação automaticamente, (1), (2), ..., na ordem do documento"><input type="checkbox" id="ee-num"> numerar</label> <label id="ee-label-l" title="Nome da equação, para citá-la num link (Ctrl+K). Pode trocar por um nome seu.">label <input type="text" id="ee-label" spellcheck="false"></label></div></div>
   <div id="ee-cores"><span>Cor:</span><button type="button" class="ee-cor" data-cor="cor-preto" style="--c: #111111" title="Preto (padrão)" aria-label="Preto (padrão)"></button><button type="button" class="ee-cor" data-cor="cor-azul" style="--c: #3333cc" title="Azul" aria-label="Azul"></button><button type="button" class="ee-cor" data-cor="rotulo" style="--c: #ff8000" title="Laranja" aria-label="Laranja"></button><button type="button" class="ee-cor" data-cor="cor-vermelho" style="--c: #d01c1c" title="Vermelho" aria-label="Vermelho"></button><button type="button" class="ee-cor" data-cor="cor-verde" style="--c: #1b8a3a" title="Verde" aria-label="Verde"></button><button type="button" class="ee-cor" data-cor="cor-roxo" style="--c: #8e24aa" title="Roxo" aria-label="Roxo"></button><button type="button" class="ee-cor" data-cor="cor-amarelo" style="--c: #c9a000" title="Amarelo" aria-label="Amarelo"></button><button type="button" class="ee-cor" data-cor="cor-rosa" style="--c: #e020b0" title="Rosa" aria-label="Rosa"></button></div>
-  <div class="ee-botoes"><button type="button" id="ee-remover">Remover</button><button type="button" id="ee-cancelar">Cancelar</button><button type="button" id="ee-aplicar">Aplicar</button></div>
+  <div class="ee-botoes"><button type="button" id="ee-macros" title="Macros LaTeX do documento (as mesmas do menu ☰)">Macros LaTeX…</button><span class="ee-vao"></span><button type="button" id="ee-remover">Remover</button><button type="button" id="ee-cancelar">Cancelar</button><button type="button" id="ee-aplicar">Aplicar</button></div>
 </div>
 <div id="painel-marca" class="barra-ferr" hidden="" role="toolbar" aria-label="Marcação"><span class="bf-grupo"><button type="button" data-tipo="destaque" title="Destaque (marca-texto)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"></path><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"></path><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"></path><path d="M8.8 9.3l6 6"></path></svg></button><button type="button" data-tipo="risca" title="Risco"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="18" fill="currentColor" stroke="none">x</text><text x="13" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="11" fill="currentColor" stroke="none">2</text><path d="M6 21L17 3" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"></path></svg></button><button type="button" data-tipo="circula" title="Círculo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle></svg></button><button type="button" data-tipo="caixa" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"></rect></svg></button><button type="button" data-tipo="seta" title="Seta apontando para cada termo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4.5M10 6.5L4.5 12l5.5 5.5"></path></svg></button><button type="button" data-tipo="liga" title="Seta ligando o 1º termo ao 2º"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="15.5" width="6" height="6"></rect><rect x="15.5" y="2.5" width="6" height="6"></rect><path d="M8.5 15.5l5.6-5.6"></path><path d="M14.6 9.4l-4.2 1.1 3.1 3.1z" fill="currentColor"></path></svg></button><button type="button" data-tipo="check" title="Visto (✓)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" stroke-width="2.4"></path></svg></button><button type="button" data-tipo="texto" title="Texto à direita do termo (fórmulas entre $...$)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M8 9h8M12 9v7"></path></svg></button></span><span class="sep"></span><span class="bf-grupo" id="pm-cores-marca"><button type="button" class="pm-cor" data-cor="amarelo" style="--c:#ffe600" title="amarelo"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#2ee82e" title="verde"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff9a2e" title="laranja"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#22c3ff" title="azul"></button><button type="button" class="pm-cor" data-cor="rosa" style="--c:#ff3fd5" title="rosa"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#e01010" title="vermelho"></button></span><span class="bf-grupo" id="pm-cores-texto" hidden=""><button type="button" class="pm-cor" data-cor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-cor="roxo" style="--c:#8e24aa" title="roxo"></button></span><span class="bf-grupo" id="pm-linha-texto" hidden=""><input type="text" id="pm-texto" spellcheck="false" placeholder="texto; fórmulas entre $...$, por exemplo: logo $y'=ay$"></span></div>
 <div id="retangulo" hidden=""></div>
@@ -501,7 +500,42 @@
     // Fórmulas, âncoras e marcações não são editáveis; sem texto ao lado delas, o navegador
     // não deixa pôr o cursor antes ou depois. No modo edição ganham um espaço invisível (U+200B).
     const ZW = '\u200B';
+    // equação destacada no meio de um texto (parágrafo, título, item): no modo edição fica numa linha própria
+    // (span.eq-linha, só na edição), com os pontos antes e depois dela nessa linha, como no parágrafo de equação
+    function linhasDeEquacao() {
+      const camadas = new Set();   // camadas em linha que começam na equação: a camada inteira vira a linha dela
+      document.querySelectorAll('section.pagina mjx-container[display="true"]').forEach(m => {
+        if (m.closest('.tinta-html, td, th, caption')) return;
+        const o = m.closest('span.eq-num') || (m.parentElement.matches('span.eq-cor') ? m.parentElement : m);
+        const bl = o.closest(BLOCOS); if (!bl) return;
+        const ja = o.parentElement.matches('span.eq-linha');
+        const S = o.parentElement.closest('span.fragment');
+        // (camada criada no fim da linha de cima, por fora da linha da equação: a âncora fica lá, onde estava o cursor)
+        const porFora = ja && S && S.contains(o.parentElement);
+        if (S && !porFora && bl.contains(S) && S.querySelector(':scope > .ancora-camada') && nadaAntes(S, o) && !nadaAntes(bl, S)) {
+          camadas.add(S); if (ja) o.parentElement.replaceWith(...o.parentElement.childNodes); return;
+        }
+        if (nadaAntes(bl, o)) { if (ja) o.parentElement.replaceWith(...o.parentElement.childNodes); return; }   // no começo do bloco: a linha já começa nela
+        if (ja) return;
+        for (const v of [o.previousSibling, o.nextSibling]) if (v && v.nodeType === 3 && !v.data.replace(/\u200B/g, '')) v.remove();   // os pontos vão para dentro da linha
+        const w = document.createElement('span'); w.className = 'eq-linha'; o.replaceWith(w); w.append(o);
+      });
+      document.querySelectorAll('section.pagina span.eq-linha').forEach(w => { if (!w.querySelector('mjx-container[display="true"]')) w.replaceWith(...w.childNodes); });
+      document.querySelectorAll('section.pagina span.linha-eq').forEach(S => { if (!camadas.has(S)) S.classList.remove('linha-eq'); });
+      camadas.forEach(S => { if (!S.classList.contains('linha-eq')) S.classList.add('linha-eq'); });
+    }
+    // nada visível antes da equação no bloco (só espaços, âncoras e marcações)?
+    function nadaAntes(bl, o) {
+      const q = document.createRange(); q.setStart(bl, 0); q.setEndBefore(o.parentElement.matches('span.eq-linha') ? o.parentElement : o);
+      const c = q.cloneContents(); c.querySelectorAll('.ancora-camada, .marca').forEach(x => x.remove());
+      return !c.textContent.replace(/[\s\u200B]/g, '') && !c.querySelector('mjx-container, img, table, br');
+    }
+    function tirarLinhasDeEquacao(raiz) {
+      raiz.querySelectorAll('span.eq-linha').forEach(w => w.replaceWith(...w.childNodes));
+      raiz.querySelectorAll('span.linha-eq').forEach(S => { S.classList.remove('linha-eq'); if (!S.classList.length) S.removeAttribute('class'); });
+    }
     function garantirPontos() {
+      linhasDeEquacao();
       if (embrulharObjetos()) iconesCamada();
       document.querySelectorAll('section.pagina').forEach(sec => sec.querySelectorAll('mjx-container, .ancora-camada, span.eq-num, ' + LINHA_OBJ + ' > *, img:not(span.figura > img), span.figura').forEach(e => {
         if (!e.parentElement || e.parentElement.closest('mjx-container, .tinta-html')) return;
@@ -537,6 +571,7 @@
       for (let k = it.length - 1; k >= 0 && !it[k].el && (it[k].zw || /\s/.test(it[k].no.data[it[k].i])); k--) it[k].zw = true;
       return it;
     }
+    const linhaPropria = el => el.matches('mjx-container[display="true"], span.eq-num');
     function inicioDoItem(t) { const r = document.createRange(); if (t.el) r.setStartBefore(t.el); else r.setStart(t.no, t.i); return r; }
     function posicaoNoBloco(it, no, off) {   // índice do primeiro item que fica depois do cursor
       for (let k = 0; k < it.length; k++) { const r = inicioDoItem(it[k]); if (r.comparePoint(no, off) <= 0) return k; }
@@ -629,14 +664,15 @@
         while (k < it.length && it[k].zw) { k++; pulou = true; }
         if (k >= it.length) { if (pulou) porCursor(it, it.length); return; }
         else if (it[k].el && it[k].el.matches('.ancora-camada')) { ev.preventDefault(); selecionarAncora(it[k].el); return; }
-        else if (it[k].el) { k++; pulou = true; while (k < it.length && it[k].zw) k++; }
+        else if (pulou && linhaPropria(it[k].el) && it.slice(0, k).some(t => !t.zw)) { /* vindo do texto de cima: para antes da equação destacada */ }
+        else if (it[k].el) { k++; pulou = true; if (!linhaPropria(it[k - 1].el)) while (k < it.length && it[k].zw) k++; else if (k < it.length && it[k].zw) k++; }   // equação destacada: para logo depois dela, na linha dela
         else if (pulou) k++;
         else return;
       } else {
         while (k > 0 && it[k - 1].zw) { k--; pulou = true; }
         if (k <= 0) { if (pulou) porCursor(it, 0); return; }   // só invisíveis antes: o navegador vai para a linha anterior
         else if (it[k - 1].el && it[k - 1].el.matches('.ancora-camada')) { ev.preventDefault(); selecionarAncora(it[k - 1].el); return; }
-        else if (it[k - 1].el) { k--; pulou = true; while (k > 0 && it[k - 1].zw) k--; }
+        else if (it[k - 1].el) { k--; pulou = true; if (!linhaPropria(it[k].el)) while (k > 0 && it[k - 1].zw) k--; }
         else if (pulou) k--;
         else return;
       }
@@ -874,7 +910,7 @@
     function sairEdicao() {
       fecharFerr();
       document.querySelectorAll('.apostila .marca').forEach(m => { m.removeAttribute('contenteditable'); m.innerHTML = ''; });
-      tirarIconesCamada(); tirarPontos();
+      tirarIconesCamada(); tirarPontos(); tirarLinhasDeEquacao(document);
       document.body.classList.remove('editando');
       document.querySelectorAll('section.pagina').forEach(s => s.removeAttribute('contenteditable'));
       $('editor-eq').hidden = true;
@@ -1275,6 +1311,7 @@
       doc.querySelectorAll('[contenteditable]').forEach(e => e.removeAttribute('contenteditable'));
       doc.querySelectorAll('.visivel').forEach(e => e.classList.remove('visivel'));
       doc.querySelectorAll('svg.tinta, .tinta-html, .ancora-camada, .alca-marca').forEach(e => e.remove());
+      tirarLinhasDeEquacao(doc);
       doc.querySelectorAll('#ee-cores .ativo').forEach(e => e.classList.remove('ativo')); doc.querySelector('#ee-previa').removeAttribute('style');
       doc.querySelectorAll('#pm-texto').forEach(e => e.removeAttribute('value'));
       doc.querySelectorAll('.camada-foco, .na-camada').forEach(e => e.classList.remove('camada-foco', 'na-camada'));
@@ -1605,7 +1642,7 @@
       const blocos = new Set();
       document.querySelectorAll('.apostila span.fragment > .ancora-camada').forEach(a => { const b = a.closest(BLOCOS_L); if (b && b.closest('section.pagina')) blocos.add(b); });
       const anc = t => t.el && t.el.matches('span.fragment > .ancora-camada');
-      const vazio = t => t.zw || (!t.el && /\s/.test(t.no.data[t.i])) || (t.el && t.el.matches('.fragment:not(span) > .ancora-camada'));   // a âncora da camada do bloco fica na margem
+      const vazio = t => t.zw || (!t.el && /\s/.test(t.no.data[t.i])) || (t.el && t.el.matches('.fragment:not(span) > .ancora-camada, span.linha-eq > .ancora-camada'));   // a âncora da camada do bloco (ou da camada que é a linha da equação) fica na margem
       const destacada = t => t && t.el && t.el.matches('mjx-container[display="true"], span.eq-num');
       const objeto = t => t && t.el && t.el.matches(OBJETOS + ', ' + OBJ_LINHA);
       const larg = g => g.reduce((t, a) => { const cs = getComputedStyle(a); return t + a.getBoundingClientRect().width + (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0); }, 0);
@@ -1623,7 +1660,8 @@
           continue;
         }
         let wl = 0, wr = 0; const eqs = [];
-        for (let k = 0; k < it.length; k++) if (destacada(it[k])) { eqs.push(it[k].el); wl = Math.max(wl, larg(juntar(k - 1, -1))); wr = Math.max(wr, larg(juntar(k + 1, 1))); }
+        for (let k = 0; k < it.length; k++) if (destacada(it[k]) && !it[k].el.closest('span.eq-linha, span.linha-eq')) {   // na linha própria (eq-linha), as âncoras seguem para a linha de baixo
+          eqs.push(it[k].el); wl = Math.max(wl, larg(juntar(k - 1, -1))); wr = Math.max(wr, larg(juntar(k + 1, 1))); }
         wr = Math.max(wr, larg(juntar(it.length - 1, -1)));
         if (wl || wr) mudar.push({ b, wl, wr, eqs, cs: getComputedStyle(b) });
       }
@@ -1635,6 +1673,12 @@
         if (wl) b.style.marginLeft = (ml - wl - 2) + 'px';
         if (wr) b.style.marginRight = (mr - wr - 2) + 'px';
         // a equação destacada continua com a largura de antes, no mesmo lugar
+        // equações em linha própria (eq-linha) no mesmo bloco: margens que desfazem a do bloco, para não andarem
+        b.querySelectorAll('span.eq-linha').forEach(w => { w.classList.add('no-fim'); if (wl) w.style.marginLeft = (wl + 2) + 'px'; if (wr) w.style.marginRight = (wr + 2) + 'px'; });
+        b.querySelectorAll('span.linha-eq mjx-container[display="true"]').forEach(m => {   // camada que é a linha da equação: idem, na fórmula
+          m.classList.add('no-fim'); if (wl) m.style.setProperty('margin-left', (wl + 2) + 'px', 'important');
+          m.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)';
+        });
         eqs.filter(e => e.matches('mjx-container, span.eq-num')).forEach(e => { e.classList.add('no-fim'); e.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)'; });
       }
     }
@@ -2732,6 +2776,19 @@
       // do trecho. Ela sai, e a linha nova entra junto com essa camada (é onde o cursor estava).
       const vazio = e => !e.textContent.replace(/[\s\u200B]/g, '') && !e.querySelector('mjx-container, img, .marca, table');
       const sB0 = [...B.querySelectorAll('span.fragment:not(.marca)')].find(semAncora), sA0 = [...A.querySelectorAll('span.fragment:not(.marca)')].pop();
+      // Enter no começo de uma camada em linha (antes ou depois da âncora): a camada inteira desce e a linha
+      // de baixo passa a ser essa camada (sem cópia vazia em cima nem camada extra embaixo)
+      const sB1 = [...B.querySelectorAll('span.fragment:not(.marca)')][0];
+      const antesDe = (bl, el) => { const q = document.createRange(); q.setStart(bl, 0); q.setEndBefore(el); const c = q.cloneContents(); c.querySelectorAll('.ancora-camada').forEach(x => x.remove()); return !c.textContent.replace(/[\s\u200B]/g, '') && !c.querySelector('mjx-container, img, .marca, table'); };
+      let mover = null, j0 = null;
+      if (sA0 && vazio(sA0) && !semAncora(sA0) && sB0 && semAncora(sB0) && antesDe(B, sB0)) { j0 = sA0.dataset.junto; sA0.remove(); mover = sB0; }
+      else if (sB1 && !semAncora(sB1) && antesDe(B, sB1)) { j0 = sB1.dataset.junto; mover = sB1; }
+      if (mover) {
+        mover.querySelectorAll(':scope > .ancora-camada').forEach(x => x.remove());
+        mover.replaceWith(...mover.childNodes);
+        B.classList.add('fragment'); if (j0) B.dataset.junto = j0; else B.removeAttribute('data-junto');
+        iconesCamada(); return;
+      }
       if (sB0 && sA0 && vazio(sB0)) {
         sB0.replaceWith(...sB0.childNodes);
         B.classList.add('fragment'); const j = sA0.dataset.junto || novoJunto(); sA0.dataset.junto = j; B.dataset.junto = j;
@@ -2745,6 +2802,56 @@
       if (sB && sA) par(sA, sB);
       iconesCamada();
     });
+    // Enter no começo de uma camada em linha (antes ou depois da âncora, ou com a âncora selecionada): o bloco se
+    // divide ali e a linha de baixo passa a ser essa camada inteira (sem cópia vazia em cima nem camada extra)
+    document.addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter' || ev.shiftKey || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (!document.body.classList.contains('editando') || document.body.classList.contains('escolhendo')) return;
+      const sel = getSelection(); if (!sel.rangeCount) return;
+      let r = sel.getRangeAt(0);
+      const an = ancoraNaSelecao(r);
+      if (an) { r = document.createRange(); r.setStartBefore(an); r.collapse(true); } else if (!r.collapsed) return;
+      const n = noDe(r.startContainer), b = n && n.closest(BLOCOS_L);
+      if (!b || !b.closest('section.pagina') || b.closest('td, th, caption, .rodape, .notas-rodape')) return;
+      const nada = q => { const c = q.cloneContents(); c.querySelectorAll('.ancora-camada').forEach(x => x.remove()); return !c.textContent.replace(/[\s\u200B]/g, '') && !c.querySelector('mjx-container, img, .marca, table, br'); };
+      for (const S of [...b.children].filter(e => e.matches('span.fragment:not(.marca)'))) {
+        const a = S.querySelector(':scope > .ancora-camada'); if (!a) continue;
+        const tudo = document.createRange(); tudo.selectNodeContents(S); if (nada(tudo)) continue;   // camada vazia: outros tratamentos
+        const q = document.createRange();
+        if (S.contains(r.startContainer)) { q.setStart(S, 0); q.setEnd(r.startContainer, r.startOffset); }
+        else { q.setStart(r.startContainer, r.startOffset); if (q.comparePoint(S, 0) < 0) continue; q.setEndBefore(S); }
+        if (!nada(q)) {
+          // no meio da camada em linha: a parte de baixo continua nessa mesma camada (a linha nova entra junto com ela)
+          if (!S.contains(r.startContainer)) continue;
+          const resto = document.createRange(); resto.setStart(r.startContainer, r.startOffset); resto.setEnd(S, S.childNodes.length);
+          const fim = document.createRange(); fim.setStart(r.startContainer, r.startOffset); fim.setEnd(b, b.childNodes.length);
+          if (nada(fim)) return;   // no fim do bloco: tratamento de sempre
+          ev.preventDefault(); ev.stopImmediatePropagation();
+          const nb = document.createElement(b.tagName);
+          [...b.classList].filter(c => c !== 'no-fim' && c !== 'fragment').forEach(c => nb.classList.add(c));
+          nb.classList.add('fragment'); if (!S.dataset.junto) S.dataset.junto = novoJunto(); nb.dataset.junto = S.dataset.junto;
+          const depois = []; for (let x = S.nextSibling; x; x = x.nextSibling) depois.push(x);
+          nb.append(resto.extractContents(), ...depois); b.after(nb);
+          iconesCamada(); garantirPontos(); ajustarFimDeLinha();
+          const it = itensDoBloco(nb); it.forEach(t => { if (t.el && t.el.matches('.fragment:not(span) > .ancora-camada')) t.zw = true; });
+          let k = 0; while (k < it.length && it[k].zw) k++;
+          nb.closest('section.pagina').focus({ preventScroll: true }); porCursor(it, k);
+          sujo(true); desenharMarcas(); return;
+        }
+        const ini = document.createRange(); ini.setStart(b, 0); ini.setEndBefore(S); if (nada(ini)) return;   // camada no começo do bloco: Enter normal
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        const nb = document.createElement(b.tagName);
+        [...b.classList].filter(c => c !== 'no-fim' && c !== 'fragment').forEach(c => nb.classList.add(c));
+        nb.classList.add('fragment'); if (S.dataset.junto) nb.dataset.junto = S.dataset.junto;
+        const depois = []; for (let x = S.nextSibling; x; x = x.nextSibling) depois.push(x);
+        a.remove(); nb.append(...S.childNodes, ...depois); S.remove(); b.after(nb);
+        iconesCamada(); garantirPontos(); ajustarFimDeLinha();
+        const it = itensDoBloco(nb); it.forEach(t => { if (t.el && t.el.matches('.fragment:not(span) > .ancora-camada')) t.zw = true; });
+        let k = 0; while (k < it.length && it[k].zw) k++;
+        nb.closest('section.pagina').focus({ preventScroll: true }); porCursor(it, k);
+        sujo(true); desenharMarcas(); return;
+      }
+    }, true);
     function novoJunto() { const u = new Set([...document.querySelectorAll('[data-junto]')].map(e => e.dataset.junto)); let k = 1; while (u.has('j' + k)) k++; return 'j' + k; }
     function juntar(els, j) { els.forEach(e => { if (j) e.dataset.junto = j; else e.removeAttribute('data-junto'); }); }
     // tirar a âncora: a camada passa a fazer parte da camada anterior
@@ -2862,6 +2969,7 @@
       const r = s.getRangeAt(0); if (!noDe(r.startContainer).closest('section.pagina')) return;
       const as = [...document.querySelectorAll('.apostila .ancora-camada')].filter(a => contem(r, a));
       if (!as.length) return;
+      const naLinha = as.some(a => a.parentElement && a.parentElement.classList.contains('linha-eq'));
       const so = !!ancoraNaSelecao(r) || (!r.cloneContents().textContent.replace(/[\s\u200B]/g, '') && !r.cloneContents().querySelector('mjx-container, img, table'));
       as.forEach(a => { const f = a.parentElement; if (f && f.classList.contains('fragment') && cabeca(f)) removerCamada(f); });
       if (so && /^delete/.test(ev.inputType)) {
@@ -2869,10 +2977,23 @@
         const c = document.createRange(); c.setStart(r.startContainer, r.startOffset); c.collapse(true);
         iconesCamada(); focarCamada(null);
         try { s.removeAllRanges(); s.addRange(c); } catch (e) {}
-        lerCursor(); sujo(true); desenharMarcas(); return;
+        if (naLinha) pontoNaLinhaDaEq(); lerCursor(); sujo(true); desenharMarcas(); return;
       }
       setTimeout(() => { iconesCamada(); focarCamada(null); desenharMarcas(); }, 0);
     }, true);
+    // depois de tirar uma âncora que ficava antes de uma equação destacada em linha própria: o cursor fica no
+    // começo da linha da equação (onde estava), e não no fim da linha de cima
+    function pontoNaLinhaDaEq() {
+      garantirPontos();
+      const s = getSelection(); if (!s.rangeCount || !s.isCollapsed) return;
+      const r = s.getRangeAt(0), n = noDe(r.startContainer), b = n && n.closest(BLOCOS); if (!b) return;
+      for (const w of b.querySelectorAll('span.eq-linha, span.linha-eq')) {
+        const q = document.createRange(); q.setStart(r.startContainer, r.startOffset); if (q.comparePoint(w, 0) < 0) continue; q.setEndBefore(w);
+        const c = q.cloneContents(); if (c.textContent.replace(/\u200B/g, '') || c.querySelector('mjx-container, img, .ancora-camada, .marca, br')) continue;
+        const it = itensDoBloco(w); let k = 0; while (k < it.length && (it[k].zw || (it[k].el && it[k].el.matches('.ancora-camada')))) k++;
+        porCursor(it, k); return;
+      }
+    }
     function desselecionarCamada() {
       if (!CAMADA_SEL) return;
       getSelection().removeAllRanges(); ED.range = null; focarCamada(null);
@@ -2881,11 +3002,23 @@
       const r = ED.range; if (!r) return avisar('Clique no texto, no ponto em que a camada deve começar');
       const f = CAMADA_SEL || camadaNoCursor(r);
       let a = null;
-      if (f && cabeca(f)) { removerCamada(f); iconesCamada(); focarCamada(null); }
+      if (f && cabeca(f)) { const naLinha = f.classList.contains('linha-eq'); removerCamada(f); iconesCamada(); focarCamada(null); if (naLinha) pontoNaLinhaDaEq(); }
       else {
         if (f) separarCamada(f);
+        // Cursor no começo da linha da equação destacada (dentro do invólucro, antes da equação): a camada
+        // começa antes do invólucro, para não parti-lo em dois, e depois o invólucro sai, para a âncora ir
+        // para a linha da equação. Com o cursor no fim da linha de cima (fora do invólucro), ele fica e a âncora também.
+        let wEq = noDe(r.startContainer).closest('span.eq-linha');
+        if (wEq) {
+          const q = document.createRange(); q.setStart(wEq, 0); q.setEnd(r.startContainer, r.startOffset);
+          const fr = q.cloneContents();
+          if (!fr.textContent.replace(/\u200B/g, '').trim() && !fr.querySelector('mjx-container, img, table')) { r.setStartBefore(wEq); r.collapse(true); }
+          else wEq = null;
+        }
         const nova = f || criarCamada(r); if (!nova) return;
-        iconesCamada(); a = nova.querySelector(':scope > .ancora-camada');
+        iconesCamada();   // a âncora antes de tirar o invólucro, para a camada ser reconhecida como a linha da equação
+        if (wEq && wEq.isConnected && nova !== wEq && nova.contains(wEq)) { wEq.replaceWith(...wEq.childNodes); garantirPontos(); iconesCamada(); }
+        a = nova.querySelector(':scope > .ancora-camada');
         if (a) cursorDepois(a);
       }
       sujo(true); desenharMarcas();
@@ -4777,9 +4910,12 @@
         } catch (e) {}
       }
       sujo(true); montarSumario(); desenharMarcas();
+      if (!$('editor-eq').hidden) { previa(); $('ee-tex').focus(); }   // aberto pelo editor de fórmula: a prévia já usa as macros novas
       avisar('Macros aplicadas');
     }
     $('mi-macros').onclick = abrirMacros;
+    $('ee-macros').addEventListener('mousedown', e => e.preventDefault());
+    $('ee-macros').onclick = abrirMacros;
     // preferência de quem edita: cada Enter no texto começa uma camada nova
     const marcarEnterCamada = () => $('mi-enter-camada').setAttribute('aria-checked', String(ED.enterCamada));
     try { ED.enterCamada = localStorage.getItem('strata-enter-camada') === '1'; } catch (e) { ED.enterCamada = false; }

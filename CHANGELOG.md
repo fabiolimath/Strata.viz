@@ -2,6 +2,30 @@
 
 ## Próxima versão
 
+- Editor de fórmula: "numerar" aparece à direita de "destacada" (que não sai do lugar); botão
+  Macros LaTeX… (o mesmo do menu ☰), e a prévia já usa as macros novas.
+- Camada em linha que começa numa equação destacada: no modo edição a âncora fica no começo da
+  linha da equação (na margem), não no fim da linha de cima; o texto depois segue como na leitura.
+- Âncoras no fim de uma linha que passam da margem não movem mais as equações destacadas que estão
+  em outras linhas do mesmo bloco.
+- Equação destacada: o espaço antes e depois dela é o mesmo na edição e na leitura. A fórmula não
+  tem margem; o respiro de .3em fica na linha de equação que a tem como filha direta, e não muda
+  quando se põe ou tira uma camada, uma marcação ou texto ao lado.
+- Camada nova perto de uma equação destacada em linha própria: com o cursor no fim da linha de cima,
+  a âncora fica no fim dessa linha (antes ia para a linha da equação) e as linhas não se deslocam
+  para a esquerda; com o cursor no começo da linha da equação, a âncora fica na linha da equação.
+  Antes a camada nova partia o invólucro da linha da equação em dois.
+- Tirar a camada que começava numa equação destacada em linha própria: o cursor continua no começo
+  da linha da equação (antes ia para o fim da linha de cima).
+- Equação destacada com texto antes dela no mesmo bloco (parágrafo, título, item, linha de
+  equação): no modo edição fica numa linha própria, como na leitura (o texto antes e depois
+  não divide a linha com ela), e o cursor para antes e depois dela nessa linha. Ao salvar e
+  fora da edição, nada muda no HTML.
+- Enter no começo de uma camada em linha (antes ou depois da âncora, ou com a âncora selecionada):
+  a camada desce inteira e a linha nova passa a ser essa camada, sem uma cópia vazia em cima nem
+  uma camada a mais embaixo. Enter no meio dela: a linha de baixo continua na mesma camada.
+- Equação destacada no meio de um texto (parágrafo, título, item, como no enunciado da caixa
+  de exemplo): sem margem extra antes e depois na leitura e na apresentação, igual ao modo edição.
 - Equação destacada numerada: no modo edição, fórmula e número são um objeto só. Sem linha vazia
   antes e depois; os pontos de inserção ficam fora dela (o de depois, à direita do número), e o
   cursor não entra entre a fórmula e o número. Depois de numerar, o cursor vai para depois do número.

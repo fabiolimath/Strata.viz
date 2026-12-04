@@ -84,6 +84,16 @@ html, body { background: var(--mesa); margin: 0; }
 .apostila mjx-container[display="true"] { margin: .3em 0 !important; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 /* no modo edição a equação destacada ocupa a linha toda, mas como um "caractere": o cursor para antes e
    depois dela, e as âncoras ao lado ficam na mesma linha (passando da margem) */
+/* equação destacada no meio de um texto (parágrafo, título, item): sem margem extra, como no modo edição;
+   o espaço é o das linhas do próprio bloco */
+.apostila :is(p, h1, h2, h3, h4, h5, h6, li, .subtitulo, .eq) mjx-container[display="true"] { margin: 0 !important; }
+/* o respiro de .3em da equação destacada fica na linha de equação que a contém (não na fórmula), para não
+   depender do que está ao lado dela (âncoras, marcações, texto): igual na edição e na leitura */
+.apostila div.eq:has(> mjx-container[display="true"], > span.eq-cor > mjx-container[display="true"], > span.eq-num, > span.eq-linha) { padding: .3em 0; }
+body.editando .apostila span.eq-linha { display: block; text-indent: 0; }
+/* camada em linha que começa numa equação destacada: no modo edição, a camada é a linha da equação, com a âncora na margem */
+body.editando .apostila span.linha-eq::before { content: "\A"; white-space: pre; }   /* quebra a linha antes da camada; o resto do bloco segue depois dela, como na leitura */
+body.editando .apostila span.linha-eq > .ancora-camada { margin: 0 12px 0 -30px; }   /* na margem, sem ocupar lugar na linha */
 body.editando .apostila mjx-container[display="true"] { display: inline-block !important; width: 100%; vertical-align: top; margin: 0 !important; }
 .apostila svg.grafico { width: 100%; height: auto; display: block; margin: .3em 0 .6em; }
 .apostila .grafico .eixo { stroke: #888; stroke-width: 1.5; }
@@ -248,6 +258,10 @@ body.editando mjx-container { cursor: pointer; border-radius: 4px; }
 #ee-previa { min-height: 48px; margin: 8px 0; padding: 6px; background: #f7f7f9; border-radius: 4px; overflow-x: auto;
   color: #111; font-size: 20px; text-align: center; }
 #editor-eq .ee-botoes { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+#editor-eq .ee-vao { flex: 1; }
+/* destacada fica sempre no mesmo lugar; numerar e label aparecem à direita dela */
+#editor-eq .ee-opcoes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+#editor-eq #ee-num-l { margin-left: auto; }
 #editor-eq button { font: inherit; border: 1px solid #ccc; background: #fff; border-radius: 5px; padding: 5px 12px; cursor: pointer; }
 #ee-aplicar { background: #2a6 !important; color: #fff; border-color: #2a6 !important; }
 @media print { #barra, #editor-eq { display: none !important; } }
