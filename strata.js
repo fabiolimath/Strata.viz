@@ -137,7 +137,7 @@
   <span class="combo grupo" id="c-eq"><button type="button" id="b-eqs" class="b-icone" title="Equações" aria-label="Equações"></button><button type="button" class="combo-seta" title="Equações: escolher" aria-label="Equações: escolher">▾</button>
     <span class="combo-menu" hidden=""><button type="button" id="b-inline" title="Fórmula no meio do texto, na posição do cursor (Alt+X)"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="5" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="17">x</text><text x="14" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="10">2</text></svg></span>Equação em linha (Alt+X)</button><button type="button" id="b-display" title="Equação destacada (centralizada), abaixo do parágrafo atual"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20M2 21.5h20" stroke-width="1.3"/><g transform="translate(2.2 1.6) scale(.8)"><text x="6" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="17">x</text><text x="15" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="10">2</text></g></svg></span>Equação destacada</button></span></span>
   <span class="sep"></span>
-  <button type="button" id="b-olho" class="b-icone" title="Mostra ou recolhe as âncoras (Ctrl+Q)" aria-label="Mostrar ou recolher âncoras"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="olho-aberto" d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="olho-aberto" cx="12" cy="12" r="3"/><path class="olho-fechado" d="M2.5 10.5s3.5 4.5 9.5 4.5 9.5-4.5 9.5-4.5M5.2 13.4l-1.7 2.3M9.2 14.8l-.7 2.7M14.8 14.8l.7 2.7M18.8 13.4l1.7 2.3"/></svg></button>
+  <button type="button" id="b-olho" class="b-icone" title="Mostra ou esconde as âncoras (Ctrl+Q)" aria-label="Mostrar ou esconder âncoras"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="olho-aberto" d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle class="olho-aberto" cx="12" cy="12" r="3"/><path class="olho-fechado" d="M2.5 10.5s3.5 4.5 9.5 4.5 9.5-4.5 9.5-4.5M5.2 13.4l-1.7 2.3M9.2 14.8l-.7 2.7M14.8 14.8l.7 2.7M18.8 13.4l1.7 2.3"/></svg></button>
   <button type="button" id="b-camada" class="b-icone" title="Insere e remove camada no ponto de inserção. Ao remover suas marcações e desenhos passam para a camada anterior (Alt+C)" aria-label="Camada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></button>
   <a id="b-strata" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener" title="Sobre o Strata.viz (abre numa nova aba)">Strata.viz</a>
   <div id="barra-tabela" hidden="" role="toolbar" aria-label="Tabela"><button type="button" class="b-icone" data-tab="sel-linha" title="Selecionar a linha inteira (ou as linhas da seleção)" aria-label="Selecionar linha"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><rect x="3" y="9.5" width="18" height="5" fill="#3366ff" stroke="none" opacity=".45"/><path d="M3 9.5h18M3 14.5h18M9 4v16M15 4v16"/></svg></button><button type="button" class="b-icone" data-tab="sel-col" title="Selecionar a coluna inteira (ou as colunas da seleção)" aria-label="Selecionar coluna"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><rect x="9" y="4" width="6" height="16" fill="#3366ff" stroke="none" opacity=".45"/><path d="M3 9.5h18M3 14.5h18M9 4v16M15 4v16"/></svg></button><span class="sep"></span><button type="button" class="b-icone" data-tab="linha-acima" title="Inserir linha acima" aria-label="Inserir linha acima"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="9" rx="1"/><path d="M3 15.5h18M9 11v9M15 11v9M12 2.5v6M9 5.5h6"/></svg></button><button type="button" class="b-icone" data-tab="linha-abaixo" title="Inserir linha abaixo" aria-label="Inserir linha abaixo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="9" rx="1"/><path d="M3 8.5h18M9 4v9M15 4v9M12 15.5v6M9 18.5h6"/></svg></button><button type="button" class="b-icone" data-tab="col-esq" title="Inserir coluna à esquerda" aria-label="Inserir coluna à esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="3" width="9" height="18" rx="1"/><path d="M15.5 3v18M11 9h9M11 15h9M2.5 12h6M5.5 9v6"/></svg></button><button type="button" class="b-icone" data-tab="col-dir" title="Inserir coluna à direita" aria-label="Inserir coluna à direita"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="9" height="18" rx="1"/><path d="M8.5 3v18M4 9h9M4 15h9M15.5 12h6M18.5 9v6"/></svg></button><span class="sep"></span><button type="button" class="b-icone" data-tab="del-linha" title="Excluir linha" aria-label="Excluir linha"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M9 8v8M15 8v8"/><path d="M8 3l8 18" stroke="#d01c1c"/></svg></button><button type="button" class="b-icone" data-tab="del-col" title="Excluir coluna" aria-label="Excluir coluna"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="1"/><path d="M8 9h8M8 15h8"/><path d="M3 8l18 8" stroke="#d01c1c"/></svg></button><span class="sep"></span><button type="button" class="b-icone" data-tab="mesclar" title="Mesclar células (selecione duas ou mais)" aria-label="Mesclar células"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 12h10M14 9l3 3-3 3M10 9l-3 3 3 3"/></svg></button><button type="button" class="b-icone" data-tab="separar" title="Separar célula mesclada" aria-label="Separar célula mesclada"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M4.5 12h5M7 9.5L9.5 12 7 14.5M19.5 12h-5M17 9.5L14.5 12l2.5 2.5"/></svg></button><span class="sep"></span><span class="tab-cores" title="Posição da tabela na página"><button type="button" class="pt-pos" data-tab="tab-pos" data-pos="esq" title="À esquerda" aria-label="À esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16"/><rect x="5" y="7" width="10" height="10" rx="1"/><path d="M5 12h10M10 7v10"/></svg></button><button type="button" class="pt-pos" data-tab="tab-pos" data-pos="centro" title="Centralizada" aria-label="Centralizada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M21 4v16" stroke-dasharray="2 2"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M7 12h10M12 7v10"/></svg></button><button type="button" class="pt-pos" data-tab="tab-pos" data-pos="dir" title="À direita" aria-label="À direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v16"/><rect x="9" y="7" width="10" height="10" rx="1"/><path d="M9 12h10M14 7v10"/></svg></button></span><span class="sep"></span><button type="button" class="b-icone" data-tab="del-tabela" title="Excluir tabela" aria-label="Excluir tabela"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.5h18M3 15h18M9 4v16M15 4v16"/><path d="M4 21L20 3" stroke="#d01c1c"/></svg></button></div>
@@ -1479,6 +1479,7 @@
     const SVGNS = 'http://www.w3.org/2000/svg';
     const DS = { rascunho: null, existente: null, range: null, bloco: null, ferr: 'livre', cor: 'vermelho', esp: '2.6', vivo: null, desfeitos: [] };   // desenho em edição
     let CAMADA_SEL = null;   // camada selecionada pela âncora (modo edição)
+    const GRUPOS = { lista: [], de: new Map(), balao: null, mostrado: null, tAbrir: 0, tFechar: 0, cache: null };   // grupos de âncoras e o balão
     // ferramenta de marcação ou desenho ligada: tipo, camada em que os objetos novos entram (ou o ponto em que
     // ela será criada), objetos selecionados, função Selecionar, objetos recortados (Ctrl+X) e o 1º termo da ligação
     const FERR = { tipo: null, camada: null, range: null, sel: [], selecionar: false, recorte: null, pendente: null };
@@ -1636,69 +1637,10 @@
     function tirarFimDeLinha(raiz) {
       raiz.querySelectorAll('.no-fim').forEach(e => { e.classList.remove('no-fim'); ['margin-right', 'margin-left', 'left', 'width'].forEach(k => e.style.removeProperty(k)); if (!e.getAttribute('style')) e.removeAttribute('style'); if (!e.classList.length) e.removeAttribute('class'); });
     }
+    // as âncoras não ocupam lugar na linha (CSS): nada a compensar; só limpa ajustes antigos
     function ajustarFimDeLinha() {
       tirarFimDeLinha(document);
-      if (!document.body.classList.contains('editando')) return;
-      const blocos = new Set();
-      document.querySelectorAll('.apostila span.fragment > .ancora-camada').forEach(a => { const b = a.closest(BLOCOS_L); if (b && b.closest('section.pagina')) blocos.add(b); });
-      const anc = t => t.el && t.el.matches('span.fragment > .ancora-camada');
-      const vazio = t => t.zw || (!t.el && /\s/.test(t.no.data[t.i])) || (t.el && t.el.matches('.fragment:not(span) > .ancora-camada, span.linha-eq > .ancora-camada'));   // a âncora da camada do bloco (ou da camada que é a linha da equação) fica na margem
-      const destacada = t => t && t.el && t.el.matches('mjx-container[display="true"], span.eq-num');
-      const objeto = t => t && t.el && t.el.matches(OBJETOS + ', ' + OBJ_LINHA);
-      const larg = g => g.reduce((t, a) => { const cs = getComputedStyle(a); return t + a.getBoundingClientRect().width + (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0); }, 0);
-      const mudar = [], objs = [];
-      for (const b of blocos) {
-        const it = itensDoBloco(b), feitos = new Set();
-        const juntar = (k, passo) => { const g = []; for (; k >= 0 && k < it.length; k += passo) { const t = it[k]; if (vazio(t)) continue; if (anc(t) && !feitos.has(t.el)) { g.push(t.el); feitos.add(t.el); } else break; } return g; };
-        // linha só com um objeto (tabela, vídeo, imagem): as âncoras encostam nele e saem para fora, sem ocupar
-        // lugar (margem negativa do tamanho do grupo); o objeto fica onde estava
-        const cheios = it.map((t, k) => k).filter(k => !vazio(it[k]) && !anc(it[k]));
-        if (cheios.length === 1 && objeto(it[cheios[0]])) {
-          const k = cheios[0], antes = juntar(k - 1, -1), depois = juntar(k + 1, 1);
-          if (antes.length) objs.push({ e: antes[antes.length - 1], lado: 'marginLeft', w: larg(antes) });
-          if (depois.length) objs.push({ e: depois[depois.length - 1], lado: 'marginRight', w: larg(depois) });
-          continue;
-        }
-        let wl = 0, wr = 0; const eqs = [];
-        for (let k = 0; k < it.length; k++) if (destacada(it[k]) && !it[k].el.closest('span.eq-linha, span.linha-eq')) {   // na linha própria (eq-linha), as âncoras seguem para a linha de baixo
-          eqs.push(it[k].el); wl = Math.max(wl, larg(juntar(k - 1, -1))); wr = Math.max(wr, larg(juntar(k + 1, 1))); }
-        wr = Math.max(wr, larg(juntar(it.length - 1, -1)));
-        if (wl || wr) mudar.push({ b, wl, wr, eqs, cs: getComputedStyle(b) });
-      }
-      // medir tudo antes de mudar (mudar um bloco não mexe na largura das âncoras dos outros)
-      for (const { e, lado, w } of objs) { e.classList.add('no-fim'); e.style[lado] = (-w) + 'px'; }
-      for (const { b, wl, wr, eqs, cs } of mudar) {
-        const ml = parseFloat(cs.marginLeft) || 0, mr = parseFloat(cs.marginRight) || 0;
-        b.classList.add('no-fim');
-        if (wl) b.style.marginLeft = (ml - wl - 2) + 'px';
-        if (wr) b.style.marginRight = (mr - wr - 2) + 'px';
-        // a equação destacada continua com a largura de antes, no mesmo lugar
-        // equações em linha própria (eq-linha) no mesmo bloco: margens que desfazem a do bloco, para não andarem
-        b.querySelectorAll('span.eq-linha').forEach(w => { w.classList.add('no-fim'); if (wl) w.style.marginLeft = (wl + 2) + 'px'; if (wr) w.style.marginRight = (wr + 2) + 'px'; });
-        b.querySelectorAll('span.linha-eq mjx-container[display="true"]').forEach(m => {   // camada que é a linha da equação: idem, na fórmula
-          m.classList.add('no-fim'); if (wl) m.style.setProperty('margin-left', (wl + 2) + 'px', 'important');
-          m.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)';
-        });
-        eqs.filter(e => e.matches('mjx-container, span.eq-num')).forEach(e => { e.classList.add('no-fim'); e.style.width = 'calc(100% - ' + ((wl ? wl + 2 : 0) + (wr ? wr + 2 : 0)) + 'px)'; });
-      }
-    }
-    // no modo edição, as âncoras logo depois do termo empurram a seta e o visto para a direita
-    function depoisDasAncoras(e) {
-      const f = e.closest('mjx-container') || e;
-      let dir = e.getBoundingClientRect().right;
-      if (!document.body.classList.contains('editando') || Math.abs(f.getBoundingClientRect().right - dir) > 3) return dir;
-      for (let n = f.nextSibling; n; n = n.nextSibling) {
-        if (n.nodeType === 3) { if (/^[\s\u200B]*$/.test(n.data)) continue; break; }
-        if (n.nodeType === 1 && n.matches('.ancora-camada')) { dir = Math.max(dir, n.getBoundingClientRect().right); continue; }
-        if (n.nodeType === 1 && n.matches('span.fragment')) {   // camada que começa logo depois do termo: passa da âncora dela
-          if (temConteudo([n])) break;
-          const a = n.querySelector(':scope > .ancora-camada'), q = a && a.getBoundingClientRect(), t = e.getBoundingClientRect();
-          if (q && q.top < t.bottom && q.bottom > t.top) dir = Math.max(dir, q.right);   // só na mesma linha
-          continue;
-        }
-        break;
-      }
-      return dir;
+      agruparAncoras();
     }
     function desenharUma(m, anima, estado) {
       const tipo = m.dataset.tipo || 'destaque';
@@ -1729,7 +1671,7 @@
       }
       for (const n of nomes) for (const e of alvosDe(n)) for (const c of caixasDe(e)) {
         const s = tinta(c.pag), cy = c.y + c.h / 2;
-        const dir = (tipo === 'seta' || tipo === 'check' || tipo === 'texto') ? Math.max(c.x + c.w, depoisDasAncoras(e) - c.pag.getBoundingClientRect().left) : c.x + c.w;
+        const dir = c.x + c.w;
         MK.formas.push({ m, pag: c.pag, x: c.x - 4, y: c.y - 4, w: (tipo === 'seta' ? dir + 52 : tipo === 'check' ? dir + 26 : c.x + c.w) - c.x + 8, h: c.h + 8 });
         moldura(c);
         if (tipo === 'destaque') svgEl('rect', { x: c.x - 2, y: c.y, width: c.w + 4, height: c.h, rx: 3, class: 'pinta' + a, fill: cor }, s);
@@ -3060,12 +3002,178 @@
     });
     document.addEventListener('dragend', () => { MK.arrastoCamada = null; });
 
+    // ---------- grupos de âncoras e balão ----------
+    // As âncoras não ocupam lugar na linha: a de meio de linha fica sob o primeiro caractere da camada, coberta
+    // por ele. Âncoras seguidas, sem nada entre elas (só espaços invisíveis e sobreposições), no mesmo bloco,
+    // formam um grupo (em roxo), que aparece como uma âncora só. Pairar perto do grupo (do caractere antes ao
+    // caractere depois) abre o balão com uma âncora por camada; o cursor no grupo também abre o balão, com o
+    // ponto de inserção entre as âncoras. O texto não se move.
+    function blocoDaAncora(a) { return a.parentElement.closest('td, th, caption, ' + BLOCOS_L) || a.parentElement; }
+    function naMargem(a) { return a.matches('.fragment:not(span) > .ancora-camada, span.linha-eq > .ancora-camada'); }
+    function refDoGrupo(g) { return g.find(a => !a.classList.contains('no-grupo')) || g[0]; }
+    function comBalao(g) { return g.length > 1 || !naMargem(g[0]); }   // a âncora sozinha na margem se clica direto
+    function nadaEntre(a, b) {
+      const q = document.createRange(); q.setStartAfter(a); q.setEndBefore(b);
+      if (q.collapsed) return true;
+      const c = q.cloneContents(); c.querySelectorAll('.marca, .ancora-camada, svg.tinta, .tinta-html').forEach(x => x.remove());
+      return !c.textContent.replace(/​/g, '') && !c.querySelector('mjx-container, img, table, br, span.eq-num, span.figura, div.ambiente, div.video, iframe, video');
+    }
+    function agruparAncoras() {
+      document.querySelectorAll('.apostila .ancora-camada.em-grupo, .apostila .ancora-camada.no-grupo').forEach(a => a.classList.remove('em-grupo', 'no-grupo'));
+      GRUPOS.lista = []; GRUPOS.de = new Map(); GRUPOS.cache = null;
+      if (document.body.classList.contains('editando')) {
+        const as = [...document.querySelectorAll('.apostila section.pagina .ancora-camada')];
+        let g = null;
+        as.forEach((a, i) => {
+          const ant = as[i - 1];
+          if (g && ant && blocoDaAncora(ant) === blocoDaAncora(a) && nadaEntre(ant, a)) g.push(a);
+          else { g = [a]; GRUPOS.lista.push(g); }
+        });
+        for (const g of GRUPOS.lista) {
+          g.forEach(a => GRUPOS.de.set(a, g));
+          if (g.length < 2) continue;
+          g.forEach(a => a.classList.add('em-grupo'));
+          if (naMargem(g[0])) g.slice(1).forEach(a => { if (!naMargem(a)) a.classList.add('no-grupo'); });
+        }
+      }
+      atualizarBalao();
+    }
+    // caixa do caractere (ou fórmula) antes ou depois da âncora, no mesmo bloco
+    function vizinhoDaAncora(a, dir) {
+      const it = itensDoBloco(blocoDaAncora(a));
+      let k = it.findIndex(t => t.el === a); if (k < 0) return null;
+      for (k += dir; k >= 0 && k < it.length; k += dir) {
+        const t = it[k];
+        if (t.zw || (t.el && t.el.matches('.ancora-camada'))) continue;
+        if (t.el) return t.el.getBoundingClientRect();
+        const q = document.createRange(); q.setStart(t.no, t.i); q.setEnd(t.no, t.i + 1);
+        const rs = q.getClientRects(); return rs.length ? rs[0] : q.getBoundingClientRect();
+      }
+      return null;
+    }
+    // regiões de foco dos grupos, em coordenadas do documento (refeitas quando a página muda)
+    function regioesDasAncoras() {
+      if (GRUPOS.cache) return GRUPOS.cache;
+      const l = [];
+      for (const g of GRUPOS.lista) {
+        if (!comBalao(g)) continue;
+        const ref = refDoGrupo(g); if (!ref.isConnected) continue;
+        const r = ref.getBoundingClientRect(); if (!r.height) continue;
+        let x0 = r.left - 5, x1 = r.right + 5;
+        if (!naMargem(ref)) {
+          const mesma = q => q && q.width && q.top < r.bottom && q.bottom > r.top;
+          const ant = vizinhoDaAncora(g[0], -1), dep = vizinhoDaAncora(g[g.length - 1], 1);
+          if (mesma(ant)) x0 = Math.min(x0, Math.max(ant.left, r.left - 40));
+          if (mesma(dep)) x1 = Math.max(x1, Math.min(dep.right, r.right + 40));
+        }
+        l.push({ g, x0: x0 + scrollX, x1: x1 + scrollX, y0: r.top - 2 + scrollY, y1: r.bottom + 2 + scrollY });
+      }
+      return GRUPOS.cache = l;
+    }
+    function balaoAncoras() {
+      if (GRUPOS.balao) return GRUPOS.balao;
+      const b = document.createElement('div'); b.id = 'balao-ancoras'; b.hidden = true;
+      b.addEventListener('mousedown', ev => ev.preventDefault());   // não tira o cursor do texto
+      b.addEventListener('mouseenter', () => { clearTimeout(GRUPOS.tFechar); GRUPOS.tFechar = 0; });
+      b.addEventListener('mouseleave', () => { if (GRUPOS.mostrado && GRUPOS.mostrado.por === 'mouse') fecharBalaoLogo(); });
+      document.body.appendChild(b);
+      return GRUPOS.balao = b;
+    }
+    function fecharBalao() {
+      clearTimeout(GRUPOS.tAbrir); clearTimeout(GRUPOS.tFechar); GRUPOS.tAbrir = GRUPOS.tFechar = 0;
+      GRUPOS.mostrado = null; if (GRUPOS.balao) GRUPOS.balao.hidden = true;
+    }
+    function fecharBalaoLogo() { if (!GRUPOS.tFechar) GRUPOS.tFechar = setTimeout(fecharBalao, 300); }
+    function mostrarBalao(g, por, vao) {
+      if (!g.every(a => a.isConnected)) return fecharBalao();
+      const b = balaoAncoras(); GRUPOS.mostrado = { g, por, vao };
+      b.replaceChildren();
+      const fenda = i => { if (vao == null) return; const v = document.createElement('span'); v.className = 'vao' + (vao === i ? ' cursor' : ''); b.append(v); };
+      g.forEach((a, i) => {
+        fenda(i);
+        const bt = document.createElement('button'); bt.type = 'button'; bt.innerHTML = ICONE_CAMADA;
+        bt.title = FERR.tipo ? 'Camada: clique para inserir nela' : a.parentElement.tagName === 'SPAN' ? 'Camada: clique para selecionar; arraste para mudar onde ela começa' : 'Camada: clique para selecionar';
+        if (a.parentElement.classList.contains('camada-foco')) bt.classList.add('sel');
+        ['na-selecao', 'da-ferr', 'pairada'].forEach(k => { if (a.classList.contains(k)) bt.classList.add(k); });
+        bt.addEventListener('click', ev => { ev.preventDefault(); clicarAncora(a); });
+        if (a.parentElement.tagName === 'SPAN') {
+          bt.draggable = true;
+          bt.addEventListener('dragstart', ev => { MK.arrastoCamada = a.parentElement; ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', ' '); });
+        }
+        b.append(bt);
+      });
+      fenda(g.length);
+      const r = refDoGrupo(g).getBoundingClientRect();
+      b.hidden = false;
+      b.style.left = (r.left + r.width / 2 + scrollX) + 'px';
+      b.style.top = Math.max(0, r.top + scrollY - b.offsetHeight - 3) + 'px';
+    }
+    // clique numa âncora do balão: o mesmo que clicar na âncora (selecionar; com uma ferramenta, escolher a camada)
+    function clicarAncora(a) {
+      const f = a.parentElement; if (!f || !f.classList.contains('fragment')) return;
+      if (FERR.tipo) {
+        if (FERR.recorte) { FERR.recorte.forEach(m => moverSobre(m, f)); FERR.recorte = null; document.body.classList.remove('recortando'); iconesCamada(); sujo(true); }
+        FERR.camada = f; FERR.sel = []; FERR.pendente = null; if (FERR.tipo === 'desenho') DS.bloco = blocoDaFerr();
+        mostrarFerr(); desenharMarcas(); return;
+      }
+      $('editor-eq').hidden = true;
+      if (CAMADA_SEL === f) desselecionarCamada(); else selecionarAncora(a);
+      atualizarBalao();
+    }
+    // o grupo em que está o cursor (encostado numa âncora dele, ou com uma âncora dele selecionada) e o vão do cursor
+    function grupoNoCursor() {
+      const s = getSelection(); if (!s.rangeCount) return null;
+      const r = s.getRangeAt(0), n = noDe(r.startContainer);
+      if (!n || !n.closest('.apostila section.pagina') || n.closest('#editor-eq')) return null;
+      if (!r.collapsed) { const a = ancoraNaSelecao(r), g = a && GRUPOS.de.get(a); return g && comBalao(g) ? { g, vao: null } : null; }
+      const b = n.closest('td, th, caption, ' + BLOCOS_L) || n.closest('section.pagina'), it = itensDoBloco(b);
+      const k = posicaoNoBloco(it, r.startContainer, r.startOffset);
+      let i = k - 1; while (i >= 0 && it[i].zw) i--;
+      let j = k; while (j < it.length && it[j].zw) j++;
+      const anc = t => t && t.el && t.el.matches('.ancora-camada') ? t.el : null;
+      const antes = anc(it[i]), depois = anc(it[j]), a = antes || depois;
+      const g = a && GRUPOS.de.get(a); if (!g || !comBalao(g)) return null;
+      return { g, vao: antes ? g.indexOf(antes) + 1 : g.indexOf(depois) };
+    }
+    function atualizarBalao() {
+      document.querySelectorAll('.apostila .ancora-camada.no-cursor').forEach(a => a.classList.remove('no-cursor'));
+      if (!document.body.classList.contains('editando') || document.body.classList.contains('escolhendo')) return fecharBalao();
+      const c = grupoNoCursor();
+      if (c) { refDoGrupo(c.g).classList.add('no-cursor'); return mostrarBalao(c.g, 'cursor', c.vao); }
+      const m = GRUPOS.mostrado; if (!m) return;
+      if (m.por === 'cursor' || document.body.classList.contains('ancoras-recolhidas')) return fecharBalao();
+      const g = m.g[0] && GRUPOS.de.get(m.g[0]);   // os grupos foram refeitos: o mesmo grupo, atualizado
+      if (g) mostrarBalao(g, 'mouse', null); else fecharBalao();
+    }
+    document.addEventListener('selectionchange', () => { cancelAnimationFrame(atualizarBalao.q); atualizarBalao.q = requestAnimationFrame(atualizarBalao); });
+    document.addEventListener('input', () => { GRUPOS.cache = null; });
+    addEventListener('resize', () => { GRUPOS.cache = null; if (GRUPOS.mostrado) atualizarBalao(); });
+    document.addEventListener('dragend', () => { if (GRUPOS.mostrado && GRUPOS.mostrado.por === 'mouse') fecharBalao(); });
+    // pairar: só com o olho aberto (fechado, as âncoras só aparecem com o cursor nelas)
+    document.addEventListener('mousemove', ev => {
+      const B = document.body.classList;
+      if (!B.contains('editando') || B.contains('escolhendo') || B.contains('ancoras-recolhidas') || ev.buttons || MK.arrastoCamada) return;
+      if (GRUPOS.mostrado && GRUPOS.mostrado.por === 'cursor') return;   // o balão do cursor fica
+      if (GRUPOS.balao && GRUPOS.balao.contains(ev.target)) return;
+      const x = ev.clientX + scrollX, y = ev.clientY + scrollY;
+      const reg = regioesDasAncoras().find(r => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1);
+      if (reg) {
+        clearTimeout(GRUPOS.tFechar); GRUPOS.tFechar = 0;
+        if (GRUPOS.mostrado && GRUPOS.mostrado.g === reg.g) return;
+        clearTimeout(GRUPOS.tAbrir);
+        const g = reg.g; GRUPOS.tAbrir = setTimeout(() => { GRUPOS.tAbrir = 0; mostrarBalao(g, 'mouse', null); }, GRUPOS.mostrado ? 0 : 200);
+      } else {
+        clearTimeout(GRUPOS.tAbrir); GRUPOS.tAbrir = 0;
+        if (GRUPOS.mostrado) fecharBalaoLogo();
+      }
+    });
+
     // ---------- desfazer / refazer (Ctrl+Z, Ctrl+Y ou Ctrl+Shift+Z) ----------
     // O desfazer do navegador não vê o que o script muda (âncoras, marcações, fórmulas),
     // então a apostila guarda o próprio histórico: uma cópia das páginas a cada alteração.
     // Digitação seguida vira um passo só; o que uma mesma ação muda (mesmo clique/tecla) também.
     const HIST = { pilha: [], refazer: [], atual: null, t: 0, texto: false, gesto: 0, ultimo: null, selAntes: null, restaurando: false };
-    const TRANSITORIAS = ['eq-sel', 'na-selecao', 'da-ferr', 'camada-foco', 'na-camada', 'pairada', 'editando-agora', 'ligada'];
+    const TRANSITORIAS = ['eq-sel', 'na-selecao', 'da-ferr', 'camada-foco', 'na-camada', 'pairada', 'editando-agora', 'ligada', 'em-grupo', 'no-grupo', 'no-cursor'];
     function histTexto() { HIST.texto = true; }
     function caminhoDe(no, off) {
       const raiz = document.querySelector('main.apostila'), c = [];

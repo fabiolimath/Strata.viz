@@ -2,6 +2,14 @@
 
 ## Próxima versão
 
+- Âncoras de camada sem largura: viram linhas finas que não ocupam lugar no texto (a de meio de
+  linha fica sob o primeiro caractere da camada), e a página da edição fica igual à da leitura; os
+  desenhos feitos na edição ficam no mesmo lugar na leitura. Âncoras seguidas formam um grupo, em
+  roxo; pairar perto dele (ou pôr o cursor nele) abre um balão acima da linha, com uma âncora por
+  camada, para selecionar, arrastar ou escolher a camada da ferramenta; o ponto de inserção aparece
+  no balão, entre as âncoras. Saem as compensações de largura ao lado de equações e objetos.
+- Olho fechado: as âncoras ficam escondidas e aparecem com o cursor nelas, ao pairar sobre uma
+  sobreposição, na camada da ferramenta ligada e, no Ctrl+X, todas.
 - Editor de fórmula: "numerar" aparece à direita de "destacada" (que não sai do lugar); botão
   Macros LaTeX… (o mesmo do menu ☰), e a prévia já usa as macros novas.
 - Camada em linha que começa numa equação destacada: no modo edição a âncora fica no começo da

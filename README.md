@@ -187,9 +187,14 @@ MathJax (como o `fol.js` do site, que traz as macros do
 
 - Um clique numa fórmula seleciona; dois cliques abrem o LaTeX com prévia
   (Enter aplica, Ctrl+Enter quebra a linha). Alt+X insere fórmula na linha.
-- **Camada** (Alt+C): começa no ponto do cursor. Cada camada tem uma âncora
-  laranja. Pairar sobre ela destaca o conteúdo e as sobreposições; clicar (ou
-  chegar a ela pelas setas) a seleciona. Com a âncora selecionada, Del ou o botão
+- **Camada** (Alt+C): começa no ponto do cursor. Cada camada tem uma âncora:
+  uma linha laranja que não ocupa lugar (na margem, ou sob o primeiro caractere
+  da camada), para a página da edição ficar igual à da leitura. Âncoras seguidas,
+  sem nada entre elas, formam um grupo (roxo) que aparece como uma linha só.
+  Pairar perto da âncora (do caractere antes ao depois) abre um balão acima da
+  linha, com uma âncora por camada do grupo; o cursor encostado no grupo também
+  abre o balão, com o ponto de inserção entre as âncoras (digitar ali parte o
+  grupo). No balão, clicar (ou chegar pelas setas) seleciona a camada. Com a âncora selecionada, Del ou o botão
   Camada a juntam à anterior (as sobreposições vão junto). Arraste-a para mudar
   onde a camada começa (as sobreposições a acompanham).
 - **Marcar** e **Desenhar**: os botões da barra de cima só ligam e desligam a
@@ -230,7 +235,9 @@ MathJax (como o `fol.js` do site, que traz as macros do
   `<style id="strata-fundo">` do `<head>` que define `--strata-fundo`
   (imagens acima de ~700 KB são reduzidas para 2560 px de largura, em JPEG).
   **Remover plano de fundo** aparece no menu quando há um.
-- Olho (Ctrl+Q): recolhe as âncoras. Ctrl+Z / Ctrl+Y desfazem e refazem.
+- Olho (Ctrl+Q): esconde as âncoras (o texto fica como na leitura); elas
+  aparecem com o cursor nelas, ao pairar sobre uma sobreposição, na camada da
+  ferramenta e, no Ctrl+X, todas. Ctrl+Z / Ctrl+Y desfazem e refazem.
 - Barra de texto: estilos (Parágrafo, Título 1, Subtítulo, Título 2–4,
   Equação, Pré-formatado, Citação), negrito, itálico, cor, link (Ctrl+K),
   alinhamento, Q.E.D., listas, recuo, localizar e substituir (Ctrl+H).

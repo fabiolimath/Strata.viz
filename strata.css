@@ -93,7 +93,7 @@ html, body { background: var(--mesa); margin: 0; }
 body.editando .apostila span.eq-linha { display: block; text-indent: 0; }
 /* camada em linha que começa numa equação destacada: no modo edição, a camada é a linha da equação, com a âncora na margem */
 body.editando .apostila span.linha-eq::before { content: "\A"; white-space: pre; }   /* quebra a linha antes da camada; o resto do bloco segue depois dela, como na leitura */
-body.editando .apostila span.linha-eq > .ancora-camada { margin: 0 12px 0 -30px; }   /* na margem, sem ocupar lugar na linha */
+body.editando .apostila span.linha-eq > .ancora-camada { width: 3px; height: 1.15em; margin: 0 11px 0 -14px; vertical-align: -.2em; }   /* na margem, sem ocupar lugar na linha */
 body.editando .apostila mjx-container[display="true"] { display: inline-block !important; width: 100%; vertical-align: top; margin: 0 !important; }
 .apostila svg.grafico { width: 100%; height: auto; display: block; margin: .3em 0 .6em; }
 .apostila .grafico .eixo { stroke: #888; stroke-width: 1.5; }
@@ -338,20 +338,28 @@ body.desenhando:not(.recortando) section.pagina *:not(.ancora-camada):not(.ancor
 .apostila svg.tinta .apagada { opacity: .15; }
 .apostila svg.tinta .pinta.apagada { opacity: .12; }
 .apostila svg.tinta .moldura { fill: none; stroke: #ff8000; stroke-width: 1.5; stroke-dasharray: 5 3; }
-/* âncoras de camada (só no modo edição) */
+/* âncoras de camada (só no modo edição): linhas verticais que não ocupam lugar, para a página da edição
+   ficar igual à da leitura (os desenhos e as marcações ficam no mesmo lugar nos dois modos).
+   A de meio de linha fica sob o primeiro caractere da camada; a de bloco, na margem. Âncoras seguidas
+   (sem nada entre elas) formam um grupo, em roxo, que aparece como uma linha só; o balão abre o grupo. */
 body.editando .apostila .fragment:not(span):not(.marca) { position: relative; }
 .apostila .ancora-camada { display: none; }
-body.editando .apostila .ancora-camada { display: inline-flex; align-items: center; justify-content: center;
-  width: 18px; height: 18px; margin: 0 3px 0 1px; vertical-align: -2px; box-sizing: border-box;
-  border: 1px solid #ff8000; border-radius: 4px; background: #fff1e0; color: #ff8000; cursor: pointer; user-select: none; text-indent: 0; }
-body.editando .apostila span.fragment > .ancora-camada { cursor: grab; }
-body.editando .apostila .fragment:not(span) > .ancora-camada { position: absolute; left: -30px; top: .25em; margin: 0; }
+body.editando .apostila .ancora-camada { --linha: #ff8000; display: inline-block; box-sizing: border-box; padding: 0; border: 0; border-radius: 1px;
+  background: var(--linha); color: var(--linha); user-select: none; text-indent: 0; cursor: pointer; }
+body.editando .apostila .ancora-camada > svg { display: none; }
+body.editando .apostila span.fragment > .ancora-camada { width: 2px; height: 1.15em; margin: 0 -1px; vertical-align: -.2em; }
+body.editando .apostila .fragment:not(span) > .ancora-camada { position: absolute; width: 3px; top: 0; bottom: 0; left: -14px; margin: 0; }
+body.editando .apostila .fragment:not(span) > .ancora-camada::before { content: ""; position: absolute; inset: -2px -5px; }   /* área de clique maior */
 body.editando .apostila table.fragment { position: relative; }
 /* em listas, a âncora fica à esquerda do número ou marcador */
-body.editando .apostila li.fragment > .ancora-camada { left: calc(-2.5em - 22px); }
-body.editando.ancoras-recolhidas .apostila li.fragment > .ancora-camada { left: calc(-2.5em - 6px); }
-body.editando .apostila .ancora-camada svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-body.editando .apostila .ancora-camada:hover { background: #ffd9b0; }
+body.editando .apostila li.fragment > .ancora-camada { left: calc(-2.5em - 6px); }
+body.editando .apostila .ancora-camada.em-grupo { --linha: #8e3fd0; }
+/* no grupo que começa na margem, as âncoras do começo do texto ficam escondidas: a da margem representa todas */
+body.editando .apostila .ancora-camada.no-grupo:not(.camada-foco > *):not(.pairada):not(.na-selecao):not(.no-cursor):not(.da-ferr) { visibility: hidden !important; }
+/* olho fechado: as âncoras só aparecem com a camada selecionada, sob o mouse (sobreposição), com o cursor
+   nelas, na camada da ferramenta e, no Ctrl+X, todas */
+body.editando.ancoras-recolhidas .apostila .ancora-camada:not(.camada-foco > *):not(.pairada):not(.na-selecao):not(.no-cursor):not(.da-ferr) { visibility: hidden; }
+body.editando.ancoras-recolhidas.recortando .apostila .ancora-camada:not(.no-grupo) { visibility: visible; }
 /* camada selecionada: só o conteúdo dela fica destacado (texto e fórmulas), não a linha toda */
 ::highlight(camada-foco) { background-color: #ffdcb4; }
 body.editando .apostila mjx-container.na-camada > svg { background-image: linear-gradient(#ffdcb4, #ffdcb4); background-repeat: no-repeat; }
@@ -361,9 +369,8 @@ body.editando .apostila mjx-container.na-camada > svg { background-image: linear
 #painel-marca [data-tipo="caixa"], #painel-desenho [data-tipo="caixa"] { color: #ff7a00; }
 #painel-marca [data-tipo="circula"], #painel-desenho [data-tipo="circula"] { color: #0a9bd8; }
 #painel-marca [data-tipo="liga"], #painel-desenho [data-tipo="liga"] { color: #e020b0; }
-body.editando .apostila .camada-foco > .ancora-camada { background: #ff8000; color: #fff; }
-/* pairando sobre uma sobreposição: a âncora da camada dela */
-body.editando .apostila .ancora-camada.pairada { outline: 2px solid #ff8000; outline-offset: 1px; }
+/* camada selecionada, ou pairando sobre uma sobreposição: a âncora da camada fica realçada */
+body.editando .apostila .camada-foco > .ancora-camada, body.editando .apostila .ancora-camada.pairada, body.editando .apostila .ancora-camada.no-cursor { outline: 2px solid var(--linha); outline-offset: 1px; }
 #painel-marca [data-tipo], #pm-apagar, #painel-desenho [data-tipo] { width: 36px; height: 32px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
 #painel-marca [data-tipo] svg, #pm-apagar svg, #painel-desenho [data-tipo] svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* barra: botões com ícone e menus (combo) */
@@ -393,28 +400,27 @@ body.editando .apostila .ancora-camada.pairada { outline: 2px solid #ff8000; out
 #barra [data-tipo="circula"] .ci, #barra #b-marcar[data-tipo="circula"] { color: #0a9bd8; }
 #barra [data-tipo="liga"] .ci, #barra #b-marcar[data-tipo="liga"] { color: #e020b0; }
 #barra #b-cor .barra-cor { fill: var(--c, #111); }
-/* fórmula selecionada no modo edição */
-body.editando .apostila .ancora-camada.na-selecao, body.editando .apostila .ancora-camada.da-ferr { background: #9cc3ff !important; border-color: #2f6fe0 !important; color: #1d4fae !important; }
-/* botão do olho e âncoras recolhidas (linha vertical na cor da âncora) */
+/* âncora selecionada ou da camada da ferramenta: azul */
+body.editando .apostila .ancora-camada.na-selecao, body.editando .apostila .ancora-camada.da-ferr { --linha: #2f6fe0; }
+/* botão do olho */
 #barra #b-olho .olho-fechado { display: none; }
 body.ancoras-recolhidas #barra #b-olho .olho-aberto { display: none; }
 body.ancoras-recolhidas #barra #b-olho .olho-fechado { display: inline; }
 body.editando .apostila .no-fim { position: relative; }
-body.editando.ancoras-recolhidas .apostila span.fragment > .ancora-camada { width: 3px; height: 1.15em; margin: 0 2px; padding: 0; border: 0; border-radius: 2px;
-  background: var(--linha, #d9a400); vertical-align: -.2em; position: relative; box-shadow: none; }
-body.editando.ancoras-recolhidas .apostila .fragment:not(span) > .ancora-camada { width: 3px; height: auto; top: 0; bottom: 0; left: -14px; margin: 0; padding: 0;
-  border: 0; border-radius: 2px; background: var(--linha, #ff8000); }
-body.editando.ancoras-recolhidas .apostila .ancora-camada { --linha: #ff8000; }
-body.editando.ancoras-recolhidas .apostila .ancora-camada::before { content: ""; position: absolute; inset: -2px -5px; }   /* área de clique maior */
-body.editando.ancoras-recolhidas .apostila .ancora-camada > svg { display: none; }
-body.editando.ancoras-recolhidas .apostila .ancora-camada:hover > svg { display: block; position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%);
-  width: 18px; height: 18px; padding: 2px; background: #fff; border: 1px solid var(--linha); border-radius: 4px; z-index: 5; pointer-events: none; }
-body.editando.ancoras-recolhidas .apostila .ancora-camada:hover > svg { color: #ff8000; }
-body.editando.ancoras-recolhidas .apostila .fragment:not(span) > .ancora-camada:hover > svg { bottom: auto; top: 0; left: -16px; }
-body.editando.ancoras-recolhidas .apostila .ancora-camada.na-selecao, body.editando.ancoras-recolhidas .apostila .ancora-camada.da-ferr { background: #2f6fe0 !important; }
-body.editando.ancoras-recolhidas .apostila .camada-foco > .ancora-camada,
-body.editando.ancoras-recolhidas .apostila .ancora-camada:hover,
-body.editando.ancoras-recolhidas .apostila .ancora-camada.pairada { background: var(--linha); outline: 2px solid var(--linha); outline-offset: 1px; }
+/* balão das âncoras: o grupo aberto, acima da linha (o texto não se move) */
+#balao-ancoras { position: absolute; z-index: 60; display: flex; align-items: center; gap: 1px; padding: 2px 3px; transform: translateX(-50%);
+  background: #fff; border: 1px solid #c9a6ee; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.18); font: 12px system-ui, sans-serif; user-select: none; }
+#balao-ancoras[hidden] { display: none; }
+#balao-ancoras button { width: 22px; height: 22px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #ff8000; border-radius: 4px;
+  background: #fff1e0; color: #ff8000; cursor: grab; }
+#balao-ancoras button:hover, #balao-ancoras button.pairada { background: #ffd9b0; }
+#balao-ancoras button.sel { background: #ff8000; color: #fff; }
+#balao-ancoras button.da-ferr, #balao-ancoras button.na-selecao { background: #9cc3ff; border-color: #2f6fe0; color: #1d4fae; }
+#balao-ancoras button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+#balao-ancoras .vao { width: 3px; height: 18px; border-radius: 1px; }
+#balao-ancoras .vao.cursor { background: #222; animation: balao-pisca 1s steps(1) infinite; }
+@keyframes balao-pisca { 50% { opacity: 0; } }
+@media print { #balao-ancoras { display: none !important; } }
 body.editando .apostila mjx-container.eq-sel > svg { background: #b4d7ff; border-radius: 2px; }
 /* cor de equação: <span class="eq-cor cor-..."> em volta da fórmula */
 .apostila .cor-amarelo { color: #c9a000; }
@@ -568,13 +574,15 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #painel-marca .pm-termo, html.strata-escuro #painel-desenho .pm-termo { background: var(--ui-fundo2); border-color: var(--ui-borda); }
 html.strata-escuro #painel-marca [data-tipo="risca"], html.strata-escuro #painel-desenho [data-tipo="risca"] { color: var(--ui-texto); }
   html.strata-escuro body.editando .apostila mjx-container.eq-sel > svg { background: #24406b; }
-  html.strata-escuro body.editando .apostila .ancora-camada { background: #3a2a1a; }
-  html.strata-escuro body.editando .apostila .ancora-camada:hover { background: #5a3a18; }
   html.strata-escuro ::highlight(camada-foco) { background-color: #4a3418; }
   html.strata-escuro body.editando .apostila mjx-container.na-camada > svg { background-image: linear-gradient(#4a3418, #4a3418); }
   html.strata-escuro ::highlight(busca) { background-color: #6b5d00; }
   html.strata-escuro ::highlight(busca-atual) { background-color: #8a4a00; }
-  html.strata-escuro body.editando.ancoras-recolhidas .apostila .ancora-camada > svg,
+  html.strata-escuro #balao-ancoras { background: var(--ui-fundo); border-color: #6b4a8e; }
+  html.strata-escuro #balao-ancoras button { background: #3a2a1a; }
+  html.strata-escuro #balao-ancoras button:hover, html.strata-escuro #balao-ancoras button.pairada { background: #5a3a18; }
+  html.strata-escuro #balao-ancoras button.sel { background: #ff8000; color: #fff; }
+  html.strata-escuro #balao-ancoras .vao.cursor { background: var(--ui-texto); }
 }
 
 /* rascunho automático */
