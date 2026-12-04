@@ -97,7 +97,7 @@
 <nav id="sumario" aria-label="Painel de navegação">
   <div id="pn-abas" role="tablist"><button type="button" role="tab" data-aba="sumario" aria-selected="true">Sumário</button><button type="button" role="tab" data-aba="comentarios" aria-selected="false">Comentários<span id="pn-n-coment"></span></button><button type="button" role="tab" data-aba="paginas" aria-selected="false">Páginas</button></div>
   <div class="pn-aba" data-aba="sumario"><ol id="sum-lista"></ol></div>
-  <div class="pn-aba" data-aba="comentarios" hidden><div class="pn-acoes"><button type="button" id="pn-enviar" title="Baixa um arquivo com os seus comentários, para mandar ao professor ou autor">Enviar…</button><button type="button" id="pn-importar" title="Abre arquivos de comentários enviados por leitores e mostra os comentários aqui">Importar…</button></div><div id="pn-filtro" role="group" aria-label="Mostrar"><button type="button" data-f="" class="ativo">Todos</button><button type="button" data-f="meu">Meus</button><button type="button" data-f="doc">Do documento</button><button type="button" data-f="imp">Importados</button></div><div id="pn-coment"></div></div>
+  <div class="pn-aba" data-aba="comentarios" hidden><div class="pn-acoes"><button type="button" id="pn-enviar" title="Baixa um arquivo com os seus comentários, para mandar ao professor ou autor">Enviar…</button><button type="button" id="pn-importar" title="Abre arquivos de comentários enviados por leitores e mostra os comentários aqui">Importar…</button><select id="pn-filtro" title="Quais comentários mostrar" aria-label="Mostrar"><option value="">Todos</option><option value="meu">Meus</option><option value="doc">Do documento</option><option value="imp">Importados</option></select></div><div id="pn-coment"></div></div>
   <div class="pn-aba" data-aba="paginas" hidden><label class="pn-mini-op"><input type="checkbox" id="pn-miniaturas"> Miniaturas</label><ol id="pn-paginas"></ol></div>
 </nav>
 <div id="modos">
@@ -470,7 +470,7 @@
     function abrirSumario(sim) {
       document.body.classList.toggle('sumario-aberto', sim);
       if (sim) comPainelAberto();
-      if (COM_PRONTO) setTimeout(comMarcas, 260);   // o texto pode ter mudado de lugar (painel ao lado, em telas largas)
+      if (COM_PRONTO) setTimeout(() => { comMarcas(); posCaixa(); }, 260);   // o texto pode ter mudado de lugar (painel ao lado, em telas largas)
       try { localStorage.setItem('apostila-sumario', sim ? '1' : '0'); } catch (e) {}
     }
     document.getElementById('b-sumario').onclick = () => abrirSumario(!document.body.classList.contains('sumario-aberto'));
@@ -5243,7 +5243,10 @@
     function comAtual() {
       const modo = modoAtual();
       if (modo === 'aula') { const k = AULA.k; return { k, el: elDoIndice(k, AULA.passos), ps: AULA.passos }; }
-      if (modo !== 'edicao') return null;
+      if (modo !== 'edicao') {   // leitura: a camada escolhida no painel ou na marquinha (só para ver)
+        const ps = comPassos(), k = COM.sel ? indiceDe(COM.sel, ps) : -1;
+        return k < 0 ? null : { k, el: elDoIndice(k, ps), ps };
+      }
       const ps = comPassos();
       let f = null;
       if (FERR.tipo && FERR.camada && FERR.camada.isConnected) f = FERR.camada;                 // ferramenta ligada: a camada dela
@@ -5266,14 +5269,15 @@
       if (COM.aberto && a) renderCaixa(a);
     }
     function renderCaixa(a) {
-      const editando = modoAtual() === 'edicao';
+      const editando = modoAtual() === 'edicao', lendo = modoAtual() === 'leitura';
+      $('caixa-coment').classList.toggle('so-ver', lendo);
       const n = a.ps.length;
       $('cc-titulo').textContent = a.k ? 'Camada ' + a.k + ' de ' + n : (editando ? 'Documento (fora das camadas)' : 'Documento (antes da 1ª camada)');
       const pg = a.k ? paginaDe(a.el) : '';
       $('cc-desc').textContent = (pg ? 'pág. ' + pg + ' · ' : '') + (a.k ? descDe(a.k, a.ps) : 'vale para o documento todo');
       const outros = [];
       if (!editando) { const d = comDoc(a.el, a.ps); if (d) outros.push(['Do documento', d, 'doc']); }
-      else { const m = COM.meus.get(a.el); if (m) outros.push(['Seu, só neste navegador', m, 'meu']); }
+      if (editando || lendo) { const m = COM.meus.get(a.el); if (m) outros.push([lendo ? 'Você' : 'Seu, só neste navegador', m, 'meu']); }
       impDe(a.el).forEach(i => outros.push([i.nome || 'Sem nome', i.texto, 'imp']));
       $('cc-outros').innerHTML = outros.map(([q, t, c]) => '<div class="cc-outro ' + c + '"><b>' + escH(q) + ':</b> ' + escH(t) + '</div>').join('');
       const ta = $('cc-texto');
@@ -5282,10 +5286,31 @@
         COM.el = a.el;
       }
       ta.placeholder = editando ? 'Comentário do documento sobre esta camada (todos veem)' : 'Sua dúvida ou comentário sobre esta camada';
-      $('cc-nota').textContent = editando
-        ? 'Comentário do documento: fica gravado no arquivo e todos veem.'
+      $('cc-nota').textContent = lendo ? 'Modo leitura: só para ver. Para escrever, use o modo apresentação.'
+        : editando ? 'Comentário do documento: fica gravado no arquivo e todos veem.'
         : 'Só você vê: fica neste navegador. Para mandar ao professor, use Enviar.';
-      $('cc-enviar').hidden = editando;
+      ta.hidden = lendo;
+      $('cc-enviar').hidden = editando || lendo;
+      posCaixa();
+    }
+    // a caixa tem a largura da página e fica encostada embaixo; o contador sobe se ficar por cima dela
+    function posCaixa() {
+      const cx = $('caixa-coment'), ps = $('passos');
+      if (cx.hidden) { ps.style.removeProperty('bottom'); return; }
+      const secs = [...document.querySelectorAll('.apostila section.pagina')];
+      const sec = secs.find(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }) || secs[0];
+      if (sec) { const r = sec.getBoundingClientRect(); cx.style.left = Math.max(0, r.left) + 'px'; cx.style.width = Math.min(r.width, innerWidth) + 'px'; }
+      ps.style.removeProperty('bottom');
+      const a = cx.getBoundingClientRect(), b = ps.getBoundingClientRect();
+      if (b.width && b.left < a.right && b.right > a.left) ps.style.bottom = (innerHeight - a.top + 8) + 'px';
+    }
+    window.addEventListener('resize', () => { if (COM.aberto) posCaixa(); });
+    new ResizeObserver(() => { if (COM.aberto) posCaixa(); }).observe($('caixa-coment'));
+    // abre a caixa numa camada (painel e marquinhas); na leitura, só para ver
+    function abrirEm(el) {
+      if (modoAtual() === 'leitura') COM.sel = el;
+      irCamada(el);
+      if (COM.aberto) { COM.el = null; comAtualizar(); } else abrirCaixa(true);
     }
     function abrirCaixa(sim) {
       if (!sim && document.activeElement === $('cc-texto')) $('cc-texto').blur();   // senão a próxima tecla ainda vai para a caixa escondida
@@ -5294,7 +5319,8 @@
       document.body.classList.toggle('coment-aberto', sim);
       $('b-coment').classList.toggle('ativo', sim); $('b-coment').setAttribute('aria-pressed', String(sim));
       COM.el = null;
-      if (sim) { comAtualizar(); $('cc-texto').focus({ preventScroll: true }); }
+      if (!sim) { COM.sel = null; posCaixa(); }
+      if (sim) { comAtualizar(); if (modoAtual() !== 'leitura') $('cc-texto').focus({ preventScroll: true }); }
     }
     $('b-coment').addEventListener('mousedown', e => e.preventDefault());   // na edição, não tira o cursor do texto
     $('b-coment').onclick = () => { abrirCaixa(!COM.aberto); $('b-coment').blur(); };
@@ -5346,6 +5372,8 @@
       if (!COM_PRONTO) return;
       const caixa = $('marcas-coment'); caixa.innerHTML = '';
       const modo = modoAtual(), ps = comPassos();
+      // camadas comentadas, com o lugar da marquinha (altura da 1ª linha da camada)
+      const its = [];
       ps.forEach((p, i) => {
         const el = p.els[0];
         if (!temComent(el, ps)) return;
@@ -5354,19 +5382,45 @@
         let r = null;
         for (const e of p.els) { const rs = [...e.getClientRects()].filter(x => x.width || x.height); if (rs.length) { r = rs[0]; break; } }
         if (!r) return;
-        const rs = sec.getBoundingClientRect();
+        its.push({ el, k: i + 1, sec, y: r.top + window.scrollY + Math.min(r.height, 24) / 2 - 8 });
+      });
+      // camadas comentadas na mesma linha formam um grupo: uma marquinha com o número, e um balão com uma por camada
+      const grupos = [];
+      its.forEach(it => { const g = grupos[grupos.length - 1]; if (g && g[0].sec === it.sec && Math.abs(g[0].y - it.y) < 10) g.push(it); else grupos.push([it]); });
+      const resumo = it => [comDoc(it.el, ps) && 'Documento: ' + comDoc(it.el, ps), COM.meus.get(it.el) && 'Você: ' + COM.meus.get(it.el), ...impDe(it.el).map(x => (x.nome || 'Sem nome') + ': ' + x.texto)].filter(Boolean);
+      const alternar = el => { const a = comAtual(); if (COM.aberto && a && a.el === el) abrirCaixa(false); else abrirEm(el); };
+      const ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"></path></svg>';
+      grupos.forEach(g => {
+        const rs = g[0].sec.getBoundingClientRect();
         const b = document.createElement('button'); b.type = 'button'; b.className = 'marca-coment';
-        const textos = [comDoc(el, ps) && 'Documento: ' + comDoc(el, ps), COM.meus.get(el) && 'Você: ' + COM.meus.get(el), ...impDe(el).map(x => (x.nome || 'Sem nome') + ': ' + x.texto)].filter(Boolean);
-        b.title = 'Camada ' + (i + 1) + '\n' + textos.join('\n');
-        b.setAttribute('aria-label', 'Comentários da camada ' + (i + 1));
-        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"></path></svg>';
+        b.innerHTML = ICONE + (g.length > 1 ? '<span class="mc-n">' + g.length + '</span>' : '');
         b.style.left = (rs.left + window.scrollX + 6) + 'px';
-        b.style.top = (r.top + window.scrollY + Math.min(r.height, 24) / 2 - 8) + 'px';
+        b.style.top = g[0].y + 'px';
         b.addEventListener('mousedown', e => e.preventDefault());
-        b.onclick = () => {
-          if (modo === 'leitura') { abrirSumario(true); mostrarAba('comentarios'); const it = $('pn-coment').querySelector('[data-k="' + (i + 1) + '"]'); if (it) { it.scrollIntoView({ block: 'nearest' }); it.classList.remove('pisca'); void it.offsetWidth; it.classList.add('pisca'); } }
-          else { irCamada(el); if (!COM.aberto) abrirCaixa(true); }
-        };
+        if (g.length === 1) {
+          b.title = 'Camada ' + g[0].k + '\n' + resumo(g[0]).join('\n');
+          b.setAttribute('aria-label', 'Comentários da camada ' + g[0].k);
+          b.onclick = () => alternar(g[0].el);
+        } else {
+          b.setAttribute('aria-label', 'Comentários de ' + g.length + ' camadas nesta linha');
+          const balao = document.createElement('div'); balao.className = 'balao-coment'; balao.hidden = true;
+          g.forEach(it => {
+            const o = document.createElement('button'); o.type = 'button';
+            const t = resumo(it)[0] || '';
+            o.innerHTML = '<b>Camada ' + it.k + '</b> <span>' + escH(t.replace(/\s+/g, ' ')) + '</span>';
+            o.title = resumo(it).join('\n');
+            o.addEventListener('mousedown', e => e.preventDefault());
+            o.onclick = () => { balao.hidden = true; alternar(it.el); };
+            balao.append(o);
+          });
+          balao.style.left = (rs.left + window.scrollX + 28) + 'px';
+          balao.style.top = (g[0].y - 4) + 'px';
+          let t = 0;
+          const mostrar = () => { clearTimeout(t); balao.hidden = false; }, esconder = () => { clearTimeout(t); t = setTimeout(() => { balao.hidden = true; }, 350); };
+          [b, balao].forEach(x => { x.addEventListener('mouseenter', mostrar); x.addEventListener('mouseleave', esconder); });
+          b.onclick = mostrar;   // o balão fecha ao tirar o mouse
+          caixa.append(balao);
+        }
         caixa.append(b);
       });
     }
@@ -5398,7 +5452,7 @@
       [mainEl(), ...ps.map(p => p.els[0])].forEach(el => { if (temComent(el, ps)) n++; });
       $('pn-n-coment').textContent = n ? ' ' + n : '';
     }
-    document.querySelectorAll('#pn-filtro button').forEach(b => { b.onclick = () => { COM.filtro = b.dataset.f; document.querySelectorAll('#pn-filtro button').forEach(x => x.classList.toggle('ativo', x === b)); renderListaCom(); }; });
+    $('pn-filtro').onchange = () => { COM.filtro = $('pn-filtro').value; renderListaCom(); };
     function renderListaCom() {
       const lista = $('pn-coment'), ps = comPassos(), f = COM.filtro;
       const blocos = [];
@@ -5410,7 +5464,7 @@
         if (!f || f === 'imp') impDe(el).forEach(i => ent.push(['imp', i.nome || 'Sem nome', i.texto]));
         if (!ent.length) return;
         blocos.push('<div class="pn-c" data-k="' + k + '" tabindex="0" role="button"><div class="pn-c-cab"><b>' + escH(rotuloDe(k, ps)) + '</b> <span class="pn-c-desc">' + escH(descDe(k, ps)) + '</span></div>' +
-          ent.map(([c, q, t]) => '<div class="pn-c-txt ' + c + '"><b>' + escH(q) + ':</b> ' + escH(t) + '</div>').join('') + '</div>');
+          ent.map(([c, q, t]) => '<div class="pn-c-txt ' + c + '" title="' + escH(t) + '"><b>' + escH(q) + ':</b> ' + escH(t.replace(/\s+/g, ' ')) + '</div>').join('') + '</div>');
       });
       // de outras versões do documento (sem camada certa)
       const velhos = [];
@@ -5424,7 +5478,7 @@
       if (!blocos.length && !velhos.length) html = '<p class="pn-vazio">' + (f ? 'Nenhum comentário deste tipo.' : 'Nenhum comentário. No modo apresentação, o botão de comentário fica ao lado do contador de camadas.') + '</p>' + (COM.imp.length ? html : '');
       lista.innerHTML = html;
       lista.querySelectorAll('.pn-c[data-k]').forEach(d => {
-        const ir = () => irCamada(elDoIndice(+d.dataset.k));
+        const ir = () => abrirEm(elDoIndice(+d.dataset.k));
         d.onclick = ir; d.onkeydown = e => { if (e.key === 'Enter') ir(); };
       });
       lista.querySelectorAll('.pn-tirar').forEach(b => { b.onclick = () => { COM.imp.splice(+b.dataset.i, 1); persistirImp(); comRedesenhar(); }; });
