@@ -4,6 +4,8 @@
 
 - Ligar e desligar uma ferramenta (e outras ações que refazem as âncoras) não deixa mais um espaço
   invisível a cada vez no começo da camada. Saiu uma cópia antiga e sem uso de `iconesCamada`.
+- Seta para a direita depois de espaços invisíveis seguidos de texto: um erro no script deixava o
+  navegador andar de espaço invisível em espaço invisível (paradas sem mudar de lugar).
 - Ferramenta ligada: só os objetos da camada da ferramenta se selecionam (clicar num de outra camada
   não troca mais a camada); depois do Ctrl+X, os objetos vão para a outra camada e saem da edição.
   Alt+clique no texto passa a inserir na camada daquele conteúdo; Alt+Shift+clique cria uma camada

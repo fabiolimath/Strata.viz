@@ -664,7 +664,7 @@
         while (k < it.length && it[k].zw) { k++; pulou = true; }
         if (k >= it.length) { if (pulou) porCursor(it, it.length); return; }
         else if (it[k].el && it[k].el.matches('.ancora-camada')) { ev.preventDefault(); selecionarAncora(it[k].el); return; }
-        else if (pulou && linhaPropria(it[k].el) && it.slice(0, k).some(t => !t.zw)) { /* vindo do texto de cima: para antes da equação destacada */ }
+        else if (pulou && it[k].el && linhaPropria(it[k].el) && it.slice(0, k).some(t => !t.zw)) { /* vindo do texto de cima: para antes da equação destacada */ }
         else if (it[k].el) { k++; pulou = true; if (!linhaPropria(it[k - 1].el)) while (k < it.length && it[k].zw) k++; else if (k < it.length && it[k].zw) k++; }   // equação destacada: para logo depois dela, na linha dela
         else if (pulou) k++;
         else return;
