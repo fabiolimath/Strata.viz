@@ -214,7 +214,9 @@ MathJax (como o `fol.js` do site, que traz as macros do
   Ctrl+X troca a moldura por uma tracejada animada e o próximo clique escolhe a camada
   para onde eles vão (numa âncora ou no texto); lá eles saem da edição. Só os
   objetos da camada da ferramenta se selecionam; para editar os de outra camada,
-  clique na âncora dela. Esc desfaz um passo de cada vez
+  clique na âncora dela, ou Alt+clique no conteúdo dela (num grupo, vale a
+  camada do conteúdo; as outras, pelo balão). Alt+Shift+clique cria uma camada
+  no ponto e passa a inserir nela. Esc desfaz um passo de cada vez
   (recorte, seleção) e por fim desliga a ferramenta. Dicas e avisos aparecem num
   balão logo abaixo da barra. Olho, tema e Salvar não desligam
   a ferramenta; os outros botões da barra, sim.
