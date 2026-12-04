@@ -187,9 +187,14 @@ MathJax (como o `fol.js` do site, que traz as macros do
 
 - Um clique numa fórmula seleciona; dois cliques abrem o LaTeX com prévia
   (Enter aplica, Ctrl+Enter quebra a linha). Alt+X insere fórmula na linha.
-- **Camada** (Alt+C): começa no ponto do cursor. Cada camada tem uma âncora
-  laranja. Pairar sobre ela destaca o conteúdo e as sobreposições; clicar (ou
-  chegar a ela pelas setas) a seleciona. Com a âncora selecionada, Del ou o botão
+- **Camada** (Alt+C): começa no ponto do cursor. Cada camada tem uma âncora:
+  uma linha laranja que não ocupa lugar (na margem, ou sob o primeiro caractere
+  da camada), para a página da edição ficar igual à da leitura. Âncoras seguidas,
+  sem nada entre elas, formam um grupo (roxo) que aparece como uma linha só.
+  Pairar perto da âncora (do caractere antes ao depois) abre um balão acima da
+  linha, com uma âncora por camada do grupo; o cursor encostado no grupo também
+  abre o balão, com o ponto de inserção entre as âncoras (digitar ali parte o
+  grupo). No balão, clicar (ou chegar pelas setas) seleciona a camada. Com a âncora selecionada, Del ou o botão
   Camada a juntam à anterior (as sobreposições vão junto). Arraste-a para mudar
   onde a camada começa (as sobreposições a acompanham).
 - **Marcar** e **Desenhar**: os botões da barra de cima só ligam e desligam a
@@ -200,14 +205,20 @@ MathJax (como o `fol.js` do site, que traz as macros do
   camada, como um objeto; fora de camada, uma camada nova é criada no ponto do cursor.
 - **Objetos**: a marcação nova fica selecionada, com um × no canto inferior
   direito da moldura. Na marcação, as marcações da camada ficam emolduradas: clicar
-  numa delas a seleciona (alças e ×), arrastar marca de novo. No desenho, o botão
+  numa delas a seleciona (alças e ×), arrastar marca de novo. Fora das ferramentas,
+  Ctrl+clique numa sobreposição abre a ferramenta dela, na camada dela e com ela
+  selecionada. No desenho, o botão
   Selecionar (seta) da barra escolhe traços; arrastar um traço selecionado o move
   (as setas do teclado também, Shift para 10 px). Com um traço só selecionado, os
   quatro cantos redimensionam (Shift mantém a proporção) e a bolinha acima gira
   (Shift: de 15 em 15°). Shift ou Ctrl+clique soma à seleção. Com objetos selecionados, a barra muda o tipo
   e a cor deles; Del ou Backspace apagam; Ctrl+A seleciona os do mesmo tipo da camada;
   Ctrl+X troca a moldura por uma tracejada animada e o próximo clique escolhe a camada
-  para onde eles vão (numa âncora ou no texto). Esc desfaz um passo de cada vez
+  para onde eles vão (numa âncora ou no texto); lá eles saem da edição. Só os
+  objetos da camada da ferramenta se selecionam; para editar os de outra camada,
+  clique na âncora dela, ou Alt+clique no conteúdo dela (num grupo, vale a
+  camada do conteúdo; as outras, pelo balão). Alt+Shift+clique cria uma camada
+  no ponto e passa a inserir nela. Esc desfaz um passo de cada vez
   (recorte, seleção) e por fim desliga a ferramenta. Dicas e avisos aparecem num
   balão logo abaixo da barra. Olho, tema e Salvar não desligam
   a ferramenta; os outros botões da barra, sim.
@@ -230,7 +241,9 @@ MathJax (como o `fol.js` do site, que traz as macros do
   `<style id="strata-fundo">` do `<head>` que define `--strata-fundo`
   (imagens acima de ~700 KB são reduzidas para 2560 px de largura, em JPEG).
   **Remover plano de fundo** aparece no menu quando há um.
-- Olho (Ctrl+Q): recolhe as âncoras. Ctrl+Z / Ctrl+Y desfazem e refazem.
+- Olho (Ctrl+Q): esconde as âncoras (o texto fica como na leitura); elas
+  aparecem com o cursor nelas, ao pairar sobre uma sobreposição, na camada da
+  ferramenta e, no Ctrl+X, todas. Ctrl+Z / Ctrl+Y desfazem e refazem.
 - Barra de texto: estilos (Parágrafo, Título 1, Subtítulo, Título 2–4,
   Equação, Pré-formatado, Citação), negrito, itálico, cor, link (Ctrl+K),
   alinhamento, Q.E.D., listas, recuo, localizar e substituir (Ctrl+H).
