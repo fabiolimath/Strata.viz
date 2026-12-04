@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- Site: os três modos num carrossel (abas, setas e deslizar), com uma animação do editor (camada
+  nova, fórmula e marcação) e capturas novas do modo edição e da marcação, com as âncoras sem largura.
 - Ligar e desligar uma ferramenta (e outras ações que refazem as âncoras) não deixa mais um espaço
   invisível a cada vez no começo da camada. Saiu uma cópia antiga e sem uso de `iconesCamada`.
 - Seta para a direita depois de espaços invisíveis seguidos de texto: um erro no script deixava o
