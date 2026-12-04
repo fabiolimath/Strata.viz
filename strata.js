@@ -2370,7 +2370,9 @@
     function objetoEm(ev) {
       const pag = ev.target.closest && ev.target.closest('section.pagina'); if (!pag) return null;
       const P = pag.getBoundingClientRect(), x = ev.clientX - P.left, y = ev.clientY - P.top;
-      const ok = m => m.isConnected && m !== DS.rascunho && ((m.dataset.tipo === 'desenho') === (FERR.tipo === 'desenho'));
+      // só os objetos da camada da ferramenta: os de outras camadas (apagados) não se editam
+      const daFerr = FERR.camada && FERR.camada.isConnected ? new Set(sobrePasso(passoDe(FERR.camada))) : new Set();
+      const ok = m => m.isConnected && m !== DS.rascunho && daFerr.has(m) && ((m.dataset.tipo === 'desenho') === (FERR.tipo === 'desenho'));
       const fs = MK.formas.filter(f => f.pag === pag && ok(f.m) && x >= f.x && x <= f.x + f.w && y >= f.y && y <= f.y + f.h);
       fs.sort((a, b) => a.w * a.h - b.w * b.h);
       return fs.length ? fs[0].m : null;
@@ -2395,7 +2397,7 @@
         parar();
         const f = camadaDoClique(ev); if (!f) return;
         FERR.recorte.forEach(m => moverSobre(m, f));
-        FERR.camada = f; FERR.recorte = null; document.body.classList.remove('recortando');
+        FERR.sel = []; FERR.recorte = null; document.body.classList.remove('recortando');   // os objetos vão para a outra camada e saem da edição
         iconesCamada(); sujo(true); mostrarFerr(); desenharMarcas();
         return;
       }
@@ -2409,7 +2411,6 @@
       if (m && (ev.shiftKey || ev.ctrlKey || ev.metaKey)) FERR.sel = FERR.sel.includes(m) ? FERR.sel.filter(x => x !== m) : [...FERR.sel, m];
       else if (m) { if (!FERR.sel.includes(m)) FERR.sel = [m]; iniciarMover(ev, m); }   // arrastar move os selecionados
       else FERR.sel = [];
-      if (m) FERR.camada = camadaDe(m);
       mostrarFerr(); desenharMarcas();
     }, true);
     addEventListener('mouseup', ev => {
@@ -2418,7 +2419,6 @@
       ev.preventDefault(); ev.stopImmediatePropagation();
       MK.drag = null; mostrarFaixa(null); getSelection().removeAllRanges(); FERR.pendente = null;
       FERR.sel = c.soma ? (FERR.sel.includes(c.m) ? FERR.sel.filter(x => x !== c.m) : [...FERR.sel, c.m]) : [c.m];
-      FERR.camada = camadaDe(c.m);
       mostrarFerr(); desenharMarcas();
     }, true);
     addEventListener('click', ev => { if (FERR.tipo && ev.target.closest && ev.target.closest('.apostila .ancora-camada')) { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true);
@@ -3112,7 +3112,7 @@
     function clicarAncora(a) {
       const f = a.parentElement; if (!f || !f.classList.contains('fragment')) return;
       if (FERR.tipo) {
-        if (FERR.recorte) { FERR.recorte.forEach(m => moverSobre(m, f)); FERR.recorte = null; document.body.classList.remove('recortando'); iconesCamada(); sujo(true); }
+        if (FERR.recorte) { FERR.recorte.forEach(m => moverSobre(m, f)); FERR.sel = []; FERR.recorte = null; document.body.classList.remove('recortando'); iconesCamada(); sujo(true); mostrarFerr(); desenharMarcas(); return; }
         FERR.camada = f; FERR.sel = []; FERR.pendente = null; if (FERR.tipo === 'desenho') DS.bloco = blocoDaFerr();
         mostrarFerr(); desenharMarcas(); return;
       }
