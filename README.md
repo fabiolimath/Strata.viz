@@ -205,7 +205,9 @@ MathJax (como o `fol.js` do site, que traz as macros do
   camada, como um objeto; fora de camada, uma camada nova é criada no ponto do cursor.
 - **Objetos**: a marcação nova fica selecionada, com um × no canto inferior
   direito da moldura. Na marcação, as marcações da camada ficam emolduradas: clicar
-  numa delas a seleciona (alças e ×), arrastar marca de novo. No desenho, o botão
+  numa delas a seleciona (alças e ×), arrastar marca de novo. Fora das ferramentas,
+  Ctrl+clique numa sobreposição abre a ferramenta dela, na camada dela e com ela
+  selecionada. No desenho, o botão
   Selecionar (seta) da barra escolhe traços; arrastar um traço selecionado o move
   (as setas do teclado também, Shift para 10 px). Com um traço só selecionado, os
   quatro cantos redimensionam (Shift mantém a proporção) e a bolinha acima gira

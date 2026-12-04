@@ -6,6 +6,8 @@
   não troca mais a camada); depois do Ctrl+X, os objetos vão para a outra camada e saem da edição.
   Alt+clique no texto passa a inserir na camada daquele conteúdo; Alt+Shift+clique cria uma camada
   no ponto e passa a inserir nela.
+- Ctrl+clique (Cmd no Mac) numa sobreposição, com as ferramentas desligadas, abre a ferramenta dela
+  na camada dela, com ela selecionada (sem ir até a âncora).
 - Âncoras de camada sem largura: viram linhas finas que não ocupam lugar no texto (a de meio de
   linha fica sob o primeiro caractere da camada), e a página da edição fica igual à da leitura; os
   desenhos feitos na edição ficam no mesmo lugar na leitura. Âncoras seguidas formam um grupo, em

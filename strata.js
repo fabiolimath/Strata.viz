@@ -1963,12 +1963,15 @@
       pairar(sobreEm(ev, false));
     });
     // com a camada selecionada (pela âncora), clicar numa sobreposição dela abre a ferramenta para editá-la;
-    // no resto (texto, outras camadas), o clique põe o cursor
+    // no resto (texto, outras camadas), o clique põe o cursor. Ctrl+clique (Cmd no Mac) numa sobreposição
+    // qualquer faz o mesmo, sem precisar selecionar a camada pela âncora
     document.addEventListener('mousedown', ev => {
       if (!document.body.classList.contains('editando') || ev.button !== 0) return;
       if (document.body.classList.contains('escolhendo') || document.body.classList.contains('desenhando')) return;
-      if (!CAMADA_SEL || (ev.target.closest && ev.target.closest('.ancora-camada'))) return;
-      const m = sobreEm(ev, true); if (!m) return;
+      if (ev.target.closest && ev.target.closest('.ancora-camada')) return;
+      const ctrl = ev.ctrlKey || ev.metaKey;
+      if (!CAMADA_SEL && !ctrl) return;
+      const m = sobreEm(ev, !ctrl); if (!m) return;
       ev.preventDefault(); ev.stopPropagation();
       $('editor-eq').hidden = true; pairar(null);
       abrirFerr(m.dataset.tipo === 'desenho' ? 'desenho' : 'marca', { obj: m });
