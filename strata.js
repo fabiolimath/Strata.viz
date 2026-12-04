@@ -2659,20 +2659,6 @@
     const SEL_CAMADA = '.apostila .fragment:not(.marca)';
     function noDe(c) { return c.nodeType === 1 ? c : c.parentElement; }
     function semConteudo(r) { return !r.toString().replace(/[\s\u200B]/g, '') && !r.cloneContents().querySelector('mjx-container, img, svg:not([aria-hidden])'); }
-    function iconesCamada() {
-      document.querySelectorAll(SEL_CAMADA).forEach(f => {
-        if (!(f instanceof HTMLElement)) return;
-        const a0 = f.querySelector(':scope > .ancora-camada');
-        if (a0 && a0 === f.firstChild) return;
-        if (a0) a0.remove();
-        const a = document.createElement('span');
-        a.className = 'ancora-camada'; a.setAttribute('contenteditable', 'false');
-        if (f.tagName === 'SPAN') a.setAttribute('draggable', 'true');
-        a.title = 'Camada: clique para selecionar (o botão Camada remove); arraste para mudar onde ela começa';
-        a.innerHTML = ICONE_CAMADA;
-        f.prepend(a);
-      });
-    }
     function tirarIconesCamada() {
       document.querySelectorAll('.ancora-camada').forEach(a => a.remove());
       document.querySelectorAll('.camada-foco').forEach(f => f.classList.remove('camada-foco'));
@@ -2845,7 +2831,14 @@
       juntar(depois, depois.length > 1 ? novoJunto() : null);
     }
     function iconesCamada() {
-      document.querySelectorAll('.ancora-camada').forEach(a => a.remove());
+      // a âncora é refeita a cada vez; o espaço invisível que garantirPontos pôs antes dela, no começo da
+      // camada, sai junto (senão ficava depois da nova âncora, e a cada vez sobrava mais um)
+      const sel = getSelection(), cur = sel.rangeCount ? sel.getRangeAt(0) : null;   // com o cursor nele, o espaço fica
+      document.querySelectorAll('.ancora-camada').forEach(a => {
+        const v = a.previousSibling;
+        if (v && v.nodeType === 3 && !v.previousSibling && !v.data.replace(/\u200B/g, '') && a.parentElement.classList.contains('fragment') && !(cur && (cur.startContainer === v || cur.endContainer === v))) v.remove();
+        a.remove();
+      });
       passos().forEach(p => {
         const f = p.els[0];
         if (!(f instanceof HTMLElement) || f.classList.contains('marca')) return;

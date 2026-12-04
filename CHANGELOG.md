@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- Ligar e desligar uma ferramenta (e outras ações que refazem as âncoras) não deixa mais um espaço
+  invisível a cada vez no começo da camada. Saiu uma cópia antiga e sem uso de `iconesCamada`.
 - Ferramenta ligada: só os objetos da camada da ferramenta se selecionam (clicar num de outra camada
   não troca mais a camada); depois do Ctrl+X, os objetos vão para a outra camada e saem da edição.
   Alt+clique no texto passa a inserir na camada daquele conteúdo; Alt+Shift+clique cria uma camada
