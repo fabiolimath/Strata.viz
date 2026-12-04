@@ -2,6 +2,15 @@
 
 ## Próxima versão
 
+- Comentários das camadas: botão ao lado do contador e caixa na base da tela, que acompanha a
+  camada. Na edição, comentário do documento (`data-comentario`, gravado no arquivo); na
+  apresentação, comentário do leitor (só no navegador), que sai num arquivo pelo menu ☰ → Enviar
+  comentários… e entra no documento do autor por Importar comentários…. Camadas comentadas ganham
+  uma marquinha na margem.
+- Versão do documento: ao salvar, o `<main>` recebe `data-versao` (assinatura do conteúdo). Os
+  comentários dos leitores valem para a versão em que foram escritos.
+- O Sumário virou Painel de navegação, com as abas Sumário, Comentários e Páginas (miniaturas
+  opcionais), e ganhou um ícone próprio (antes era igual ao do menu).
 - Site: os três modos num carrossel (abas, setas e deslizar), com uma animação do editor (camada
   nova, fórmula e marcação) e capturas novas do modo edição e da marcação, com as âncoras sem largura.
 - Ligar e desligar uma ferramenta (e outras ações que refazem as âncoras) não deixa mais um espaço
