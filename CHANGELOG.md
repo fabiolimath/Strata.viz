@@ -12,6 +12,10 @@
 - Botões de camada (◀ n/N ▶) nos três modos: na edição, levam o ponto de inserção à âncora seguinte
   ou anterior; na leitura, escolhem a camada, que pisca no texto junto com as sobreposições dela, e
   os comentários funcionam como na apresentação.
+- A camada atual passa de um modo para o outro (a última mostrada na apresentação, a escolhida na
+  leitura, a do ponto de inserção na edição). Setas ← → andam pelas camadas também na leitura; na
+  edição, Alt+← e Alt+→. Na leitura, clicar no conteúdo escolhe a camada dele (as sobreposições não
+  contam); a opção do menu "Destacar a camada ao clicar" faz a camada piscar.
 - Enter depois do ◼ (Q.E.D.) cria um parágrafo comum abaixo, em vez de mais uma linha de equação.
 - Âncoras: as de camadas seguidas no HTML mas em linhas diferentes (como a do ◼ do Q.E.D. e a da
   última camada da linha de cima) não formam mais grupo; e as âncoras de meio de linha não aumentam

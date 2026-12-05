@@ -542,6 +542,7 @@ body.editando .apostila mjx-container.eq-sel > svg { background: #b4d7ff; border
 .menu-strata { position: relative; display: inline-flex; }
 #modos #menu-strata { left: auto; right: 0; }
 body:not(.editando) #menu-strata .so-edicao { display: none; }
+body.editando #menu-strata .fora-edicao, body.aula #menu-strata .fora-edicao { display: none; }
 body:has(#menu-strata:not([hidden])) #b-sumario { z-index: 59; }   /* o menu aberto fica por cima do botão Sumário */
 #menu-strata { position: absolute; top: calc(100% + 6px); left: 0; z-index: 90; min-width: 190px; display: flex; flex-direction: column;
   background: #fff; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); padding: 4px; }

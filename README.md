@@ -156,7 +156,9 @@ salva como `novo_documento.html`.
   miniaturas opcionais.
 - **Botões de camada** (`◀ 3/12 ▶`, embaixo à direita) nos três modos: na apresentação
   mostram as camadas; na edição levam o ponto de inserção à âncora seguinte ou anterior;
-  na leitura escolhem a camada, que pisca no texto (com as sobreposições).
+  na leitura escolhem a camada, que pisca no texto (com as sobreposições). Teclado: ← →
+  na apresentação e na leitura, Alt+← Alt+→ na edição. Na leitura, clicar no conteúdo
+  escolhe a camada dele. A camada atual é a mesma ao trocar de modo.
 - **Comentários das camadas**: o botão ao lado do contador abre uma
   caixa na base da tela para a camada atual, que acompanha as setas. Na edição, o
   comentário é do documento: vai para `data-comentario` no primeiro elemento da
