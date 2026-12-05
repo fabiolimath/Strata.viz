@@ -163,8 +163,9 @@ salva como `novo_documento.html`.
   (`style="width: 60%"`); uma barra roxa na lateral mostra quantas camadas o
   código criou. Um bloco novo entra como camada (o que o código desenha fora
   de `.fragment`, como os eixos, aparece nela, antes das camadas do código);
-  para ele aparecer junto com a página, remova a âncora. Pairar na barra
-  roxa abre um balão com uma âncora por camada do código: clicar seleciona a
+  para ele aparecer junto com a página, remova a âncora. Com o bloco sendo camada, a
+  âncora dele entra no grupo da barra roxa. Pairar na barra abre um balão com
+  a âncora do bloco e uma âncora verde-azulada por camada do código: clicar seleciona a
   camada (para os botões ◀ ▶, os comentários e as ferramentas). Desenhos e
   marcações dessas camadas ficam guardados no bloco, fora do `<template>`,
   como `span.marca` com `data-camada-codigo="N"` (N = camada do código; se o
