@@ -711,7 +711,7 @@ html.strata-escuro #painel-marca [data-tipo="risca"], html.strata-escuro #painel
   html.strata-escuro ::highlight(busca-atual) { background-color: #8a4a00; }
   html.strata-escuro #balao-ancoras { background: var(--ui-fundo); border-color: #6b4a8e; }
   html.strata-escuro #balao-ancoras button { background: #3a2a1a; }
-  html.strata-escuro #balao-ancoras button:hover, html.strata-escuro #balao-ancoras button.pairada { background: #5a3a18; }
+  html.strata-escuro #balao-ancoras button:hover, html.strata-escuro #balao-ancoras button.pairada { background: #a85a12; color: #fff; }
   html.strata-escuro #balao-ancoras button.sel { background: #ff8000; color: #fff; }
   html.strata-escuro #balao-ancoras .vao.cursor { background: var(--ui-texto); }
 }
@@ -894,8 +894,24 @@ body.editando .apostila .video iframe { pointer-events: none; }
 .apostila div.codigo { display: flow-root; width: 100%; max-width: 100%; margin: .6em auto; text-align: center; box-sizing: border-box; }
 /* a largura vem das alças (style="width: 60%"); o SVG com width 100% acompanha */
 body.editando .apostila div.codigo { position: relative; }
-body.editando .apostila .codigo-saida[data-camadas]::before { content: ''; position: absolute; left: -7px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: #8e3fd0; }
-body.editando .apostila .codigo-saida[data-camadas]::after { content: attr(data-camadas); position: absolute; left: -5.5px; top: -1.3em; transform: translateX(-50%); font: 600 11px system-ui, sans-serif; color: #8e3fd0; }
+body.editando .apostila .codigo-saida[data-camadas]::before { content: ''; position: absolute; left: -14px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: #8e3fd0; }
+body.editando .apostila .codigo-saida[data-camadas]::after { content: attr(data-camadas); position: absolute; left: -12.5px; top: -1.3em; transform: translateX(-50%); font: 600 11px system-ui, sans-serif; color: #8e3fd0; }
+/* camada do código selecionada (balão da barra roxa ou ◀ ▶), sob o mouse no balão ou da ferramenta: as outras camadas do bloco ficam apagadas */
+body.editando .apostila .codigo-saida[data-grupo]::after { content: attr(data-grupo); }
+body.editando .apostila .ancora-camada.do-bloco { visibility: hidden !important; }
+body.editando .apostila .codigo-saida .fragment.camada-foco, body.editando .apostila .codigo-saida .fragment.pairada { filter: drop-shadow(0 0 2px #14a394) drop-shadow(0 0 3px #14a394); }
+#balao-ancoras button.no-cursor { outline: 2px solid #ff8000; outline-offset: 1px; }
+/* âncoras das camadas do código (no balão): verde-azulado, porque não se arrastam nem se juntam */
+#balao-ancoras button.do-codigo { border-color: #0f8f82; color: #0f8f82; background: #eefaf8; }
+#balao-ancoras button.do-codigo:hover, #balao-ancoras button.do-codigo.pairada { background: #c8efe9; }
+#balao-ancoras button.do-codigo.sel { background: #0f8f82; color: #fff; }
+html.strata-escuro #balao-ancoras button.do-codigo { border-color: #35c9b8; color: #35c9b8; }
+html.strata-escuro #balao-ancoras button.do-codigo:hover, html.strata-escuro #balao-ancoras button.do-codigo.pairada { background: #1f7f74; color: #fff; }
+html.strata-escuro #balao-ancoras button.do-codigo.sel { background: #35c9b8; color: #10201e; }
+html.strata-escuro #balao-ancoras button.do-codigo:not(.sel):not(:hover):not(.pairada):not(.da-ferr) { background: #12302d; }
+#balao-ancoras button.do-codigo.da-ferr { background: #9cc3ff; border-color: #2f6fe0; color: #1d4fae; }
+body.editando .apostila .codigo-saida .fragment.da-ferr { filter: drop-shadow(0 0 2px #6f9fef) drop-shadow(0 0 3px #6f9fef); }
+body.editando .apostila .codigo-saida:has(.fragment.camada-foco, .fragment.pairada, .fragment.da-ferr) .fragment:not(.camada-foco):not(.pairada):not(.da-ferr) { opacity: .25; }
 body.editando.ancoras-recolhidas .apostila .codigo-saida[data-camadas]::before, body.editando.ancoras-recolhidas .apostila .codigo-saida[data-camadas]::after { display: none; }
 .apostila div.codigo > template { display: none; }
 .apostila .codigo-saida svg, #pc-previa svg { max-width: 100%; height: auto; }

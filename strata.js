@@ -1628,8 +1628,22 @@
     const MK = { formas: [], pairadas: new Set(), rascunho: null, existente: null, range: null, esc: [], arrasto: null, drag: null, foco: null, arrastoCamada: null };
     function svgEl(tag, at, pai) { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pai) pai.append(e); if (MK.coletor) MK.coletor.push(e); return e; }
     // ---------- sobreposições (marcações e desenhos) e a camada a que pertencem ----------
-    function camadaDe(m) { return m.parentElement ? m.parentElement.closest('.apostila .fragment') : null; }
-    function sobreposicoesDe(f) { return [...f.querySelectorAll('.marca')].filter(m => camadaDe(m) === f); }
+    // Camadas criadas por um bloco de código (.fragment dentro da .codigo-saida) são refeitas a cada abertura:
+    // as sobreposições delas ficam guardadas no próprio bloco (div.codigo > span.marca), com o número da camada
+    // do código em data-camada-codigo. Se o código passar a criar menos camadas, elas vão para a última.
+    function doCodigo(f) { return !!(f && f.closest && f.closest('.codigo-saida')); }
+    function camadasDoCodigo(b) { const s = b && b.querySelector(':scope > .codigo-saida'); return s ? [...s.querySelectorAll('.fragment')] : []; }
+    function camadaDe(m) {
+      if (!m.parentElement) return null;
+      if (m.dataset.camadaCodigo && m.parentElement.matches('div.codigo')) {
+        const l = camadasDoCodigo(m.parentElement); if (l.length) return l[Math.max(1, Math.min(l.length, +m.dataset.camadaCodigo || 1)) - 1];
+      }
+      return m.parentElement.closest('.apostila .fragment');
+    }
+    function sobreposicoesDe(f) {
+      if (doCodigo(f)) { const b = f.closest('div.codigo'); return [...b.querySelectorAll(':scope > .marca')].filter(m => camadaDe(m) === f); }
+      return [...f.querySelectorAll('.marca')].filter(m => camadaDe(m) === f);
+    }
     function sobrePasso(p) { return p ? p.els.flatMap(sobreposicoesDe) : []; }
     // a camada tem algo que aparece (texto, fórmula, imagem...), além da âncora e das sobreposições
     function temConteudo(els) {
@@ -1640,6 +1654,8 @@
     }
     // guarda a sobreposição no início da camada (depois da âncora e das outras sobreposições)
     function inserirSobre(f, m) {
+      if (doCodigo(f)) { const b = f.closest('div.codigo'); m.dataset.camadaCodigo = camadasDoCodigo(b).indexOf(f) + 1; b.append(m); return; }
+      delete m.dataset.camadaCodigo;
       let n = f.firstChild;
       while (n && ((n.nodeType === 1 && n.matches('.ancora-camada, .marca')) || (n.nodeType === 3 && !n.data.replace(/\u200B/g, '')))) n = n.nextSibling;
       f.insertBefore(m, n);
@@ -1724,6 +1740,7 @@
       const af = FERR.tipo && FERR.camada && FERR.camada.isConnected && passoDe(FERR.camada), aaf = af && af.els[0].querySelector(':scope > .ancora-camada');
       document.querySelectorAll('.ancora-camada.da-ferr').forEach(a => { if (a !== aaf) a.classList.remove('da-ferr'); });
       if (aaf) aaf.classList.add('da-ferr');
+      document.querySelectorAll('.apostila .codigo-saida .fragment').forEach(g => g.classList.toggle('da-ferr', !!FERR.tipo && g === FERR.camada));
       if (NUM_OK) numerar();
       document.querySelectorAll('.apostila svg.tinta, .apostila .tinta-html').forEach(s => s.replaceChildren());
       const lista = [...document.querySelectorAll('.apostila .marca')];
@@ -2084,6 +2101,17 @@
       MK.pairadas = new Set(p ? sobrePasso(p) : m ? [m] : []);
       document.querySelectorAll('.ancora-camada.pairada').forEach(a => a.classList.remove('pairada'));
       const a = p && p.els[0].querySelector(':scope > .ancora-camada'); if (a) a.classList.add('pairada');
+      // camada de bloco de código (ou o próprio bloco): a âncora dela aparece destacada no balão do bloco
+      document.querySelectorAll('.apostila .codigo-saida .fragment.pairada').forEach(g => g.classList.remove('pairada'));
+      const g0 = p && doCodigo(p.els[0]) ? p.els[0] : null;
+      const sc = g0 ? g0.closest('.codigo-saida') : a && a.classList.contains('do-bloco') ? a.parentElement.querySelector('.codigo-saida[data-camadas]') : null;
+      if (g0) g0.classList.add('pairada');
+      if (typeof mostrarBalaoCodigo === 'function' && document.body.classList.contains('editando')) {
+        const M = GRUPOS.mostrado;
+        if (sc && fa == null) { if (!(M && M.por === 'cursor' && M.codigo !== sc)) mostrarBalaoCodigo(sc, M && M.por === 'cursor' ? 'cursor' : 'sobre'); }
+        else if (M && M.codigo && M.por === 'sobre') fecharBalao();
+        else if (M && M.codigo) mostrarBalaoCodigo(M.codigo, M.por);
+      }
       const sel = CAMADA_SEL && CAMADA_SEL.isConnected && passoDe(CAMADA_SEL);
       if (typeof pintarCamada === 'function') pintarCamada(fa && p ? p.els : sel ? sel.els : []);
       if (!FERR.tipo) desenharMarcas();
@@ -2361,6 +2389,7 @@
     // opções: abrir pelo botão (objetos novos) ou por um objeto (edição dele); camada: a de antes de um Ctrl+Z
     async function abrirFerr(tipo, op) {
       op = op || {};
+      if (!op.obj && !op.camada && !op.reabrir && CAMADA_SEL && CAMADA_SEL.isConnected && doCodigo(CAMADA_SEL)) op = { camada: CAMADA_SEL };   // camada do código selecionada: a ferramenta entra nela
       if (FERR.tipo) fecharFerr(true);
       if (!op.obj && !op.camada && !op.reabrir) { lerCursor(); if (!ED.range || !ED.range.startContainer.isConnected) return avisar('Clique no texto, na camada em que ' + (tipo === 'desenho' ? 'o desenho' : 'a marcação') + ' deve entrar'); }
       if (MK.limpeza) await MK.limpeza;
@@ -2741,7 +2770,7 @@
     function faixaTexto(A, sp, lado) {   // trecho do texto: do ponto A até a ponta fixa do termo
       const r = document.createRange();
       if (lado === 'dir') { r.setStartBefore(sp); if (A.compareBoundaryPoints(Range.START_TO_START, r) < 0) { r.setStart(A.startContainer, A.startOffset); r.setEndAfter(sp.firstChild || sp); } else r.setEnd(A.startContainer, A.startOffset); }
-      else { r.setEndAfter(sp); if (A.compareBoundaryPoints(Range.START_TO_END, r) > 0) { r.setEnd(A.startContainer, A.startOffset); r.setStartBefore(sp.lastChild || sp); } else r.setStart(A.startContainer, A.startOffset); }
+      else { r.setEndAfter(sp); if (A.compareBoundaryPoints(Range.END_TO_START, r) > 0) { r.setEnd(A.startContainer, A.startOffset); r.setStartBefore(sp.lastChild || sp); } else r.setStart(A.startContainer, A.startOffset); }
       return r;
     }
     document.addEventListener('mousedown', ev => {
@@ -2993,6 +3022,11 @@
         a.innerHTML = ICONE_CAMADA;
         f.prepend(a);
       });
+      // bloco de código que é camada: a âncora dele some e entra no grupo da barra do bloco (com as camadas do código)
+      document.querySelectorAll('.apostila .codigo-saida[data-camadas]').forEach(s => {
+        const L = s.closest('div.linha-objeto'), a = L && L.classList.contains('fragment') && L.querySelector(':scope > .ancora-camada');
+        if (a) { a.classList.add('do-bloco'); s.dataset.grupo = +s.dataset.camadas + 1; } else delete s.dataset.grupo;
+      });
     }
     function cursorDepois(a) {
       // dentro do texto que vem logo depois da âncora (depois do espaço invisível): o que for digitado
@@ -3098,6 +3132,7 @@
       getSelection().removeAllRanges(); ED.range = null; focarCamada(null);
     }
     $('b-camada').onclick = () => {
+      if (CAMADA_SEL && doCodigo(CAMADA_SEL)) return avisar('As camadas do bloco vêm do código: para mudá-las, edite o código (dois cliques no bloco)');
       const r = ED.range; if (!r) return avisar('Clique no texto, no ponto em que a camada deve começar');
       const f = CAMADA_SEL || camadaNoCursor(r);
       let a = null;
@@ -3247,6 +3282,7 @@
     function fecharBalao() {
       clearTimeout(GRUPOS.tAbrir); clearTimeout(GRUPOS.tFechar); GRUPOS.tAbrir = GRUPOS.tFechar = 0;
       GRUPOS.mostrado = null; if (GRUPOS.balao) GRUPOS.balao.hidden = true;
+      document.querySelectorAll('.apostila .codigo-saida .pairada').forEach(g => g.classList.remove('pairada'));
     }
     function fecharBalaoLogo() { if (!GRUPOS.tFechar) GRUPOS.tFechar = setTimeout(fecharBalao, 300); }
     function mostrarBalao(g, por, vao) {
@@ -3276,27 +3312,89 @@
     // clique numa âncora do balão: o mesmo que clicar na âncora (selecionar; com uma ferramenta, escolher a camada)
     function clicarAncora(a) {
       const f = a.parentElement; if (!f || !f.classList.contains('fragment')) return;
-      if (FERR.tipo) {
-        if (FERR.recorte) { FERR.recorte.forEach(m => moverSobre(m, f)); FERR.sel = []; FERR.recorte = null; document.body.classList.remove('recortando'); iconesCamada(); sujo(true); mostrarFerr(); desenharMarcas(); return; }
-        FERR.camada = f; FERR.sel = []; FERR.pendente = null; if (FERR.tipo === 'desenho') DS.bloco = blocoDaFerr();
-        mostrarFerr(); desenharMarcas(); return;
-      }
+      if (FERR.tipo) return ferrNaCamada(f);
       $('editor-eq').hidden = true;
       if (CAMADA_SEL === f) desselecionarCamada(); else selecionarAncora(a);
       atualizarBalao();
+    }
+    // com uma ferramenta ligada, escolher a camada: os recortados (Ctrl+X) vão para ela, ou os objetos novos entram nela
+    function ferrNaCamada(f) {
+      if (FERR.recorte) { FERR.recorte.forEach(m => moverSobre(m, f)); FERR.sel = []; FERR.recorte = null; document.body.classList.remove('recortando'); iconesCamada(); sujo(true); mostrarFerr(); desenharMarcas(); }
+      else { FERR.camada = f; FERR.sel = []; FERR.pendente = null; if (FERR.tipo === 'desenho') DS.bloco = blocoDaFerr(); mostrarFerr(); desenharMarcas(); }
+      atualizarBalao();
+    }
+    // camada criada pelo código: não tem âncora no texto; escolhe-se pelo balão da barra roxa (ou pelos botões ◀ ▶)
+    function selecionarCodigo(f) {
+      const s = getSelection(); if (s.rangeCount) s.removeAllRanges();
+      ED.range = null; focarCamada(f); atualizarBalao();
+    }
+    function clicarCamadaCodigo(f) {
+      if (!f.isConnected) return;
+      if (FERR.tipo) return ferrNaCamada(f);
+      $('editor-eq').hidden = true;
+      if (CAMADA_SEL === f) desselecionarCamada(); else selecionarCodigo(f);
+      atualizarBalao();
+      if (typeof comAtualizar === 'function') comAtualizar();
+    }
+    // balão da barra roxa de um bloco de código: uma âncora por camada criada pelo código (sem arrastar)
+    function mostrarBalaoCodigo(s, por, cursorNoBloco) {
+      const fs = s.isConnected ? [...s.querySelectorAll('.fragment')] : [];
+      if (!fs.length) return fecharBalao();
+      const ab = ancoraDoBloco(s);   // o bloco também é camada: a âncora dele entra no grupo, antes das do código
+      const b = balaoAncoras(); GRUPOS.mostrado = { g: fs, por: por || 'mouse', vao: null, codigo: s };
+      b.replaceChildren();
+      if (ab) {
+        const bt = document.createElement('button'); bt.type = 'button'; bt.innerHTML = ICONE_CAMADA;
+        bt.title = FERR.tipo ? 'Camada do bloco: clique para inserir nela' : 'Camada do bloco: clique para selecionar';
+        if (ab.parentElement.classList.contains('camada-foco')) bt.classList.add('sel');
+        if (cursorNoBloco) bt.classList.add('no-cursor');
+        ['na-selecao', 'da-ferr', 'pairada'].forEach(k => { if (ab.classList.contains(k)) bt.classList.add(k); });
+        bt.addEventListener('click', ev => { ev.preventDefault(); clicarAncora(ab); });
+        b.append(bt);
+      }
+      fs.forEach((f, i) => {
+        const bt = document.createElement('button'); bt.type = 'button'; bt.innerHTML = ICONE_CAMADA; bt.className = 'do-codigo';
+        bt.title = 'Camada ' + (i + 1) + ' do código: ' + (FERR.tipo ? 'clique para inserir nela' : 'clique para selecionar') + ' (muda no código, não se arrasta)';
+        if (f.classList.contains('camada-foco')) bt.classList.add('sel');
+        if (f.classList.contains('pairada')) bt.classList.add('pairada');
+        if (FERR.tipo && FERR.camada === f) bt.classList.add('da-ferr');
+        bt.addEventListener('mouseenter', () => f.classList.add('pairada'));
+        bt.addEventListener('mouseleave', () => { if (!(MK.foco && camadaDoFoco() === f)) f.classList.remove('pairada'); });
+        bt.addEventListener('click', ev => { ev.preventDefault(); f.classList.remove('pairada'); clicarCamadaCodigo(f); });
+        b.append(bt);
+      });
+      const r = s.getBoundingClientRect();
+      b.hidden = false;
+      b.style.left = (r.left - 12.5 + scrollX) + 'px';
+      b.style.top = Math.max(0, r.top + scrollY - b.offsetHeight - 3) + 'px';
+    }
+    // âncora (escondida) da camada do bloco de código, quando o bloco é camada; ela é mostrada no balão
+    function ancoraDoBloco(s) {
+      const L = s.closest('div.linha-objeto');
+      return L && L.classList.contains('fragment') ? L.querySelector(':scope > .ancora-camada') : null;
+    }
+    function camadaDoFoco() { const m = MK.foco; return m && m.nodeType === 1 ? (m.classList.contains('marca') ? camadaDe(m) : m) : null; }
+    // saída de bloco de código cujo grupo de camadas está em uso: camada do código selecionada ou da ferramenta
+    function codigoEmUso() {
+      const f = FERR.tipo ? FERR.camada : CAMADA_SEL;
+      if (f && f.isConnected && doCodigo(f)) return f.closest('.codigo-saida');
+      if (f && f.isConnected && f.matches('div.linha-objeto')) { const a = f.querySelector(':scope > .ancora-camada.do-bloco'); if (a) return f.querySelector('.codigo-saida[data-camadas]'); }
+      return null;
     }
     // o grupo em que está o cursor (encostado numa âncora dele, ou com uma âncora dele selecionada) e o vão do cursor
     function grupoNoCursor() {
       const s = getSelection(); if (!s.rangeCount) return null;
       const r = s.getRangeAt(0), n = noDe(r.startContainer);
       if (!n || !n.closest('.apostila section.pagina') || n.closest('#editor-eq')) return null;
-      if (!r.collapsed) { const a = ancoraNaSelecao(r), g = a && GRUPOS.de.get(a); return g && comBalao(g) ? { g, vao: null } : null; }
+      const doBloco = a => a && a.classList.contains('do-bloco') ? { codigo: a.parentElement.querySelector('.codigo-saida[data-camadas]') } : null;
+      if (!r.collapsed) { const a = ancoraNaSelecao(r); if (doBloco(a)) return doBloco(a); const g = a && GRUPOS.de.get(a); return g && comBalao(g) ? { g, vao: null } : null; }
       const b = n.closest('td, th, caption, ' + BLOCOS_L) || n.closest('section.pagina'), it = itensDoBloco(b);
       const k = posicaoNoBloco(it, r.startContainer, r.startOffset);
       let i = k - 1; while (i >= 0 && it[i].zw) i--;
       let j = k; while (j < it.length && it[j].zw) j++;
       const anc = t => t && t.el && t.el.matches('.ancora-camada') ? t.el : null;
       const antes = anc(it[i]), depois = anc(it[j]), a = antes || depois;
+      if (doBloco(a)) return doBloco(a);
       const g = a && GRUPOS.de.get(a); if (!g || !comBalao(g)) return null;
       return { g, vao: antes ? g.indexOf(antes) + 1 : g.indexOf(depois) };
     }
@@ -3304,9 +3402,12 @@
       document.querySelectorAll('.apostila .ancora-camada.no-cursor').forEach(a => a.classList.remove('no-cursor'));
       if (!document.body.classList.contains('editando') || document.body.classList.contains('escolhendo')) return fecharBalao();
       const c = grupoNoCursor();
+      if (c && c.codigo) return mostrarBalaoCodigo(c.codigo, 'cursor', true);
       if (c) { refDoGrupo(c.g).classList.add('no-cursor'); return mostrarBalao(c.g, 'cursor', c.vao); }
+      const sc = codigoEmUso(); if (sc) return mostrarBalaoCodigo(sc, 'cursor');   // camada do código selecionada (ou da ferramenta)
       const m = GRUPOS.mostrado; if (!m) return;
       if (m.por === 'cursor' || document.body.classList.contains('ancoras-recolhidas')) return fecharBalao();
+      if (m.codigo) return mostrarBalaoCodigo(m.codigo, m.por);
       const g = m.g[0] && GRUPOS.de.get(m.g[0]);   // os grupos foram refeitos: o mesmo grupo, atualizado
       if (g) mostrarBalao(g, 'mouse', null); else fecharBalao();
     }
@@ -3320,6 +3421,15 @@
       if (!B.contains('editando') || B.contains('escolhendo') || B.contains('ancoras-recolhidas') || ev.buttons || MK.arrastoCamada) return;
       if (GRUPOS.mostrado && GRUPOS.mostrado.por === 'cursor') return;   // o balão do cursor fica
       if (GRUPOS.balao && GRUPOS.balao.contains(ev.target)) return;
+      // barra roxa de um bloco de código (e o número em cima dela): balão com as camadas do código
+      const sc = [...document.querySelectorAll('.apostila .codigo-saida[data-camadas]')].find(s => { const r = s.getBoundingClientRect(); return ev.clientX >= r.left - 19 && ev.clientX <= r.left && ev.clientY >= r.top - 18 && ev.clientY <= r.bottom; });
+      if (sc) {
+        clearTimeout(GRUPOS.tFechar); GRUPOS.tFechar = 0;
+        if (GRUPOS.mostrado && GRUPOS.mostrado.codigo === sc) return;
+        clearTimeout(GRUPOS.tAbrir);
+        GRUPOS.tAbrir = setTimeout(() => { GRUPOS.tAbrir = 0; mostrarBalaoCodigo(sc, 'mouse'); }, GRUPOS.mostrado ? 0 : 200);
+        return;
+      }
       const x = ev.clientX + scrollX, y = ev.clientY + scrollY;
       const reg = regioesDasAncoras().find(r => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1);
       if (reg) {
@@ -3329,7 +3439,7 @@
         const g = reg.g; GRUPOS.tAbrir = setTimeout(() => { GRUPOS.tAbrir = 0; mostrarBalao(g, 'mouse', null); }, GRUPOS.mostrado ? 0 : 200);
       } else {
         clearTimeout(GRUPOS.tAbrir); GRUPOS.tAbrir = 0;
-        if (GRUPOS.mostrado) fecharBalaoLogo();
+        if (GRUPOS.mostrado && GRUPOS.mostrado.por !== 'sobre') fecharBalaoLogo();   // o de uma sobreposição sob o mouse fecha quando ela deixa de estar
       }
     });
 
@@ -5602,13 +5712,13 @@
       // edição
       let t;
       if (dir > 0) t = k + 1;
-      else { const f = ED.range && camadaNoCursor(ED.range), noInicio = !!f && k > 0 && ps[k - 1].els.includes(f) && !FERR.tipo; t = noInicio || FERR.tipo ? k - 1 : k; }
+      else { const f = CAMADA_SEL && doCodigo(CAMADA_SEL) ? CAMADA_SEL : ED.range && camadaNoCursor(ED.range), noInicio = !!f && k > 0 && ps[k - 1].els.includes(f) && !FERR.tipo; t = noInicio || FERR.tipo ? k - 1 : k; }
       if (t < 1 || t > n) return;
       const cab = ps[t - 1].els[0], anc = cab.querySelector(':scope > .ancora-camada');
       if (FERR.tipo) { FERR.camada = cab; FERR.sel = []; FERR.pendente = null; if (FERR.tipo === 'desenho') DS.bloco = blocoDaFerr(); mostrarFerr(); }
       const sec = cab.closest('section.pagina'); if (sec) sec.focus({ preventScroll: true });
-      if (anc) cursorDepois(anc); else cursorEm(cab);
-      lerCursor(); desenharMarcas();
+      if (doCodigo(cab)) { if (FERR.tipo) { desenharMarcas(); atualizarBalao(); } else selecionarCodigo(cab); }   // camada do código: sem cursor, fica selecionada
+      else { if (anc) cursorDepois(anc); else cursorEm(cab); lerCursor(); desenharMarcas(); }
       const r = cab.getBoundingClientRect();
       if (r.top < 110 || r.bottom > innerHeight - 140) window.scrollTo({ top: r.top + window.scrollY - innerHeight / 3, behavior: 'smooth' });
       comAtualizar();
