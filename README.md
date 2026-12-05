@@ -150,8 +150,25 @@ salva como `novo_documento.html`.
   `class="sem-recuo"`, `alinha-esq|centro|dir|just`, `recuo-1..4`,
   `<span class="fragment fim-exemplo">◼</span>` (Q.E.D.), `table.tabela`,
   `svg.grafico`.
-- **Sumário**: montado sozinho com os `<h1>`, `<h2>` e os `<h3>` que começam
-  com "Exemplo".
+- **Painel de navegação** (botão no canto de cima, à esquerda): abas Sumário,
+  Comentários e Páginas. O sumário é montado sozinho com os `<h1>`, `<h2>` e os
+  `<h3>` que começam com "Exemplo"; Páginas lista as páginas pelo número, com
+  miniaturas opcionais.
+- **Botões de camada** (`◀ 3/12 ▶`, embaixo à direita) nos três modos: na apresentação
+  mostram as camadas; na edição levam o ponto de inserção à âncora seguinte ou anterior;
+  na leitura escolhem a camada, que pisca no texto (com as sobreposições). Teclado: ← →
+  na apresentação e na leitura, Alt+← Alt+→ na edição. Na leitura, clicar no conteúdo
+  escolhe a camada dele. A camada atual é a mesma ao trocar de modo.
+- **Comentários das camadas**: o botão ao lado do contador abre uma
+  caixa na base da tela para a camada atual, que acompanha as setas. Na edição, o
+  comentário é do documento: vai para `data-comentario` no primeiro elemento da
+  camada (o de antes da 1ª camada, no `<main>`) e todos o veem. Na apresentação e na leitura, o
+  comentário é do leitor: fica só no navegador, preso à versão do documento, e sai
+  pelo menu ☰ → **Enviar comentários…** num arquivo pequeno, que abre no navegador
+  e que o autor abre com **Importar comentários…**. Ao salvar, o `<main>` recebe
+  `data-versao`, uma assinatura do conteúdo (os comentários do documento não
+  contam); comentários de outra versão aparecem à parte. Camadas comentadas ganham
+  uma marquinha na margem. O PDF sai sem comentários.
 
 ### Macros LaTeX
 

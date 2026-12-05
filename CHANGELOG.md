@@ -2,6 +2,28 @@
 
 ## Próxima versão
 
+- Comentários das camadas: botão ao lado do contador e caixa na base da tela, que acompanha a
+  camada. Na edição, comentário do documento (`data-comentario`, gravado no arquivo); na
+  apresentação, comentário do leitor (só no navegador), que sai num arquivo pelo menu ☰ → Enviar
+  comentários… e entra no documento do autor por Importar comentários…. Camadas comentadas ganham
+  uma marquinha na margem.
+- Botão de enviar comentários no alto, à direita (como o de salvar), enquanto houver comentários seus:
+  laranja com o número enquanto houver algo não enviado, apagado depois. Botão de apagar na caixa do comentário.
+- Botões de camada (◀ n/N ▶) nos três modos: na edição, levam o ponto de inserção à âncora seguinte
+  ou anterior; na leitura, escolhem a camada, que pisca no texto junto com as sobreposições dela, e
+  os comentários funcionam como na apresentação.
+- A camada atual passa de um modo para o outro (a última mostrada na apresentação, a escolhida na
+  leitura, a do ponto de inserção na edição). Setas ← → andam pelas camadas também na leitura; na
+  edição, Alt+← e Alt+→. Na leitura, clicar no conteúdo escolhe a camada dele (as sobreposições não
+  contam); a opção do menu "Destacar a camada ao clicar" faz a camada piscar.
+- Enter depois do ◼ (Q.E.D.) cria um parágrafo comum abaixo, em vez de mais uma linha de equação.
+- Âncoras: as de camadas seguidas no HTML mas em linhas diferentes (como a do ◼ do Q.E.D. e a da
+  última camada da linha de cima) não formam mais grupo; e as âncoras de meio de linha não aumentam
+  mais a altura da linha (no ◼, a edição ficava 1 px mais alta que a leitura).
+- Versão do documento: ao salvar, o `<main>` recebe `data-versao` (assinatura do conteúdo). Os
+  comentários dos leitores valem para a versão em que foram escritos.
+- O Sumário virou Painel de navegação, com as abas Sumário, Comentários e Páginas (miniaturas
+  opcionais), e ganhou um ícone próprio (antes era igual ao do menu).
 - Site: os três modos num carrossel (abas, setas e deslizar), com uma animação do editor (camada
   nova, fórmula e marcação) e capturas novas do modo edição e da marcação, com as âncoras sem largura.
 - Ligar e desligar uma ferramenta (e outras ações que refazem as âncoras) não deixa mais um espaço

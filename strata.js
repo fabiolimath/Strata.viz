@@ -93,14 +93,20 @@
 
   // ---------- 3. interface ----------
   const UI_ANTES = String.raw`
-<button id="b-sumario" type="button" title="Mostrar/ocultar o sumário">☰ Sumário</button>
-<nav id="sumario" aria-label="Sumário"><div class="sum-titulo">Sumário</div><ol id="sum-lista"></ol></nav>
+<button id="b-sumario" type="button" title="Painel de navegação: sumário, comentários e páginas" aria-label="Painel de navegação"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9.5 4v16"></path><path d="M5.3 8.2h2M5.3 11.2h2M5.3 14.2h2"></path></svg></button>
+<nav id="sumario" aria-label="Painel de navegação">
+  <div id="pn-abas" role="tablist"><button type="button" role="tab" data-aba="sumario" aria-selected="true">Sumário</button><button type="button" role="tab" data-aba="comentarios" aria-selected="false">Comentários<span id="pn-n-coment"></span></button><button type="button" role="tab" data-aba="paginas" aria-selected="false">Páginas</button></div>
+  <div class="pn-aba" data-aba="sumario"><ol id="sum-lista"></ol></div>
+  <div class="pn-aba" data-aba="comentarios" hidden><div class="pn-acoes"><button type="button" id="pn-importar" title="Abre arquivos de comentários enviados por leitores e mostra os comentários aqui">Importar…</button><select id="pn-filtro" title="Quais comentários mostrar" aria-label="Mostrar"><option value="">Todos</option><option value="meu">Meus</option><option value="doc">Do documento</option><option value="imp">Importados</option></select></div><div id="pn-coment"></div></div>
+  <div class="pn-aba" data-aba="paginas" hidden><label class="pn-mini-op"><input type="checkbox" id="pn-miniaturas"> Miniaturas</label><ol id="pn-paginas"></ol></div>
+</nav>
 <div id="modos">
+  <button type="button" id="b-enviar-com" title="Há comentários seus ainda não enviados: clique para enviar ao professor ou autor" aria-label="Enviar comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"></path><path d="M21 3l-7 18-4-7-7-4z"></path></svg><span class="be-n"></span></button>
   <button type="button" id="b-salvar" title="Salvar (Ctrl+S): há alterações não salvas" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M8 3v5h7V3"></path><rect x="7" y="13" width="10" height="6" rx="1"></rect></svg></button>
   <button type="button" id="b-novo" title="Novo documento: abre, numa nova aba, uma página em branco com o mesmo editor" aria-label="Novo documento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8l5 5v6"></path><path d="M13 3v5h5"></path><path d="M5 3v18h8"></path><path d="M18 16v6M15 19h6"></path></svg></button>
   <button type="button" id="b-tema" title="Tema claro (clique para o escuro; só nesta tela, o arquivo não muda)" aria-label="Tema claro ou escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></button>
   <span class="menu-strata"><button type="button" id="b-menu" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"></path></svg></button>
-    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-edicao" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-edicao" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Salvar para usar offline</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
+    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-edicao" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-edicao" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitemcheckbox" id="mi-destacar" class="fora-edicao" aria-checked="true" title="No modo leitura, clicar no texto escolhe a camada dele; com esta opção ligada, a camada pisca (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Destacar a camada ao clicar</button><button type="button" role="menuitem" id="mi-enviar" title="Baixa um arquivo com os seus comentários das camadas, para mandar ao professor ou autor"><span class="mi-check" aria-hidden="true"></span>Enviar comentários…</button><button type="button" role="menuitem" id="mi-importar" title="Abre arquivos de comentários enviados por leitores (podem ser vários de uma vez)"><span class="mi-check" aria-hidden="true"></span>Importar comentários…</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Salvar para usar offline</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
   <span id="modos-v">
   <button type="button" id="m-leitura" data-modo="leitura" title="Modo leitura" aria-label="Modo leitura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.5 4.3 12 6c3.5-1.7 6.5-1.7 9-.5V19c-2.5-1.2-5.5-1.2-9 .5-3.5-1.7-6.5-1.7-9-.5z"></path><path d="M12 6v13.5"></path></svg></button>
   <button type="button" id="m-aula" data-modo="aula" title="Modo apresentação (camadas). Clique de novo para voltar ao modo anterior" aria-label="Modo apresentação"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M12 16v3M8 21l4-2 4 2"></path><path d="M10 7.8v4.4l3.8-2.2z"></path></svg></button>
@@ -212,7 +218,21 @@
 <button type="button" id="b-x-sobre" hidden="" title="Apagar (Del)" aria-label="Apagar">×</button>
 <button type="button" id="b-x-legenda" hidden="" title="Excluir a legenda" aria-label="Excluir a legenda">×</button>
 <div id="img-sel" hidden=""><span class="img-alca" data-canto="nw"></span><span class="img-alca" data-canto="ne"></span><span class="img-alca" data-canto="sw"></span><span class="img-alca" data-canto="se"></span><span id="img-tam"></span><button type="button" id="img-legenda" class="b-add-leg" title="Adicionar legenda (Figura n: ...)" aria-label="Adicionar legenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="15" height="10" rx="1"/><path d="M3 17h9M3 21h6M19 15v7M15.5 18.5h7"/></svg></button></div>
-<div id="passos"><button id="ant" title="Camada anterior (←)">◀</button><span id="contador"></span><button id="prox" title="Próxima camada (→)">▶</button></div>
+<div id="caixa-coment" hidden="" role="region" aria-label="Comentário da camada">
+  <div class="cc-topo"><b id="cc-titulo"></b><span id="cc-desc"></span><span class="cc-vao"></span><button type="button" id="cc-apagar" title="Apagar este comentário" aria-label="Apagar este comentário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"></path></svg></button><button type="button" id="cc-fechar" title="Fechar (Esc)" aria-label="Fechar">×</button></div>
+  <div id="cc-outros"></div>
+  <textarea id="cc-texto" rows="3" spellcheck="true"></textarea>
+  <div id="cc-nota"></div>
+</div>
+<div id="painel-enviar" class="painel-mini" hidden="" role="dialog" aria-label="Enviar comentários">
+  <div class="linha"><b>Enviar comentários</b></div>
+  <div id="pe-info"></div>
+  <div class="linha"><span class="rot">Seu nome</span><input type="text" id="pe-nome" spellcheck="false"></div>
+  <div class="linha" style="justify-content:flex-end"><button type="button" id="pe-fechar">Fechar</button><button type="button" id="pe-copiar" title="Copia os comentários como texto, para colar num fórum, chat ou e-mail">Copiar texto</button><button type="button" id="pe-baixar" style="background:#2a6;color:#fff;border-color:#2a6" title="Baixa um arquivo pequeno com os comentários (abre no navegador; o professor importa pelo menu ☰)">Baixar arquivo</button></div>
+</div>
+<input type="file" id="imp-arquivo" accept=".html,.htm,.json,text/html,application/json" multiple hidden>
+<div id="marcas-coment" aria-hidden="false"></div>
+<div id="passos"><button type="button" id="b-coment" title="Comentário desta camada" aria-label="Comentário desta camada" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"></path><path class="bc-linhas" d="M8 9.3h8M8 12.3h5"></path></svg></button><button id="ant" title="Camada anterior (←)">◀</button><span id="contador"></span><button id="prox" title="Próxima camada (→)">▶</button></div>
 `;
   const ICO_LEG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="15" height="10" rx="1"/><path d="M3 17h9M3 21h6M19 15v7M15.5 18.5h7"/></svg>';
   const IDS_UI = ['b-sumario', 'sumario', 'modos', 'barra', 'painel-link', 'painel-imagem', 'painel-busca', 'editor-eq', 'painel-marca', 'retangulo', 'passos'];
@@ -226,6 +246,23 @@
     };
     document.body.prepend(criar(UI_ANTES));
     document.body.append(criar(UI_DEPOIS));
+  }
+
+  // ---------- versão do documento ----------
+  // Uma assinatura curta do conteúdo (cyrb53). Muda quando o conteúdo muda; os comentários
+  // gravados no documento (data-comentario) e a própria marca de versão não entram na conta.
+  function hashTexto(t) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  function versaoDe(main) {
+    const c = main.cloneNode(true);
+    [c, ...c.querySelectorAll('[data-comentario]')].forEach(e => e.removeAttribute('data-comentario'));
+    c.removeAttribute('data-versao');
+    return hashTexto(c.innerHTML.replace(/\u200B/g, '').replace(/\s+/g, ' ').trim());
   }
 
   let mathjaxCarregado;
@@ -242,6 +279,9 @@
   function iniciar() {
     if (!document.querySelector('main.apostila')) { console.warn('[strata] a página não tem <main class="apostila">'); return; }
     porInterface();
+    // versão do documento: os comentários dos leitores valem para a versão em que foram escritos
+    const mainIni = document.querySelector('main.apostila');
+    var VERSAO_INICIAL = mainIni.dataset.versao || versaoDe(mainIni);
     mathjaxCarregado = carregarMathJax();
     mathjaxCarregado.catch(() => console.warn('[strata] MathJax não carregou (sem internet?)'));
 
@@ -277,7 +317,13 @@
       });
       AULA.passos = passos;
     }
-    function atualizarContador() { document.getElementById('contador').textContent = AULA.k + ' / ' + AULA.passos.length; }
+    function atualizarContador() { document.getElementById('contador').textContent = AULA.k + ' / ' + AULA.passos.length; comAtualizar(); }
+    // mostra as k primeiras camadas (k = número da camada atual)
+    function mostrarK(k) {
+      k = Math.max(0, Math.min(k, AULA.passos.length));
+      AULA.passos.forEach((p, i) => p.els.forEach(e => e.classList.toggle('visivel', i < k)));
+      AULA.k = k; atualizarContador(); desenharMarcas();
+    }
     // mostra as camadas que vêm antes de "alvo" (o alvo, se for camada, fica para a próxima seta)
     function mostrarAte(alvo, incluir) {
       let n = 0;
@@ -358,6 +404,10 @@
       if (novo === antes && !inicio) return;
       if (!inicio) MODO_ANT = antes;
       const a = inicio ? null : ancoraAtual();
+      // a camada atual passa de um modo para o outro (apresentação: a última mostrada; leitura: a escolhida;
+      // edição: a do ponto de inserção, se estiver na tela)
+      const atualAntes = !inicio && COM_PRONTO ? comAtual() : null;
+      const camAntes = atualAntes && !(antes === 'edicao' && !noEcra(ED.bloco)) ? atualAntes : null;
       // vindo da edição: as camadas aparecem até o parágrafo do cursor, inclusive (se estiver na tela)
       const cursor = antes === 'edicao' && typeof ED !== 'undefined' && noEcra(ED.bloco) ? ED.bloco : null;
       // vindo da apresentação para a edição: o cursor vai para o fim da última camada exibida
@@ -372,14 +422,22 @@
         contarCamadas();
         document.body.classList.add('aula');
         const ref = cursor || (a && a.el);
-        if (ref) mostrarAte(ref, !!cursor); else { AULA.k = 0; atualizarContador(); }
+        if (camAntes && camAntes.k > 0) mostrarK(indiceDe(camAntes.el));
+        else if (ref) mostrarAte(ref, !!cursor); else { AULA.k = 0; atualizarContador(); }
       }
       document.querySelectorAll('#modos [data-modo]').forEach(b => b.classList.toggle('ativo', b.dataset.modo === novo));
       try { history.replaceState(null, '', location.pathname + (novo === 'aula' ? '?aula' : novo === 'edicao' ? '?editar' : '') + location.hash); } catch (e) {}
       desenharMarcas();
       restaurar(a);
       if (ultimaVista && ultimaVista.isConnected) cursorNoFimDe(ultimaVista);
+      else if (novo === 'edicao' && antes === 'leitura' && camAntes && camAntes.k > 0) {   // vindo da leitura: o cursor vai para o fim da camada escolhida
+        const p = AULA.passos.find(q => q.els.includes(camAntes.el));
+        const ult = p && p.els.filter(e => !e.classList.contains('marca')).sort((x, y) => x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1).pop();
+        if (ult && ult.isConnected) cursorNoFimDe(ult);
+      }
+      if (novo === 'leitura' && camAntes) COM.sel = camAntes.k > 0 ? camAntes.el : null;
       if (typeof montarSumario === 'function' && SUM.itens) montarSumario();
+      comModo();
     }
     document.querySelectorAll('#modos [data-modo]').forEach(b => {
       b.addEventListener('mousedown', e => e.preventDefault());   // não tira o cursor do texto
@@ -414,6 +472,7 @@
         SUM.itens.push({ h, a });
       });
       marcarAtual();
+      comMontouSumario();
     }
     function irPara(h) {
       if (AULA.ir) AULA.ir(h);
@@ -428,6 +487,8 @@
     }
     function abrirSumario(sim) {
       document.body.classList.toggle('sumario-aberto', sim);
+      if (sim) comPainelAberto();
+      if (COM_PRONTO) setTimeout(() => { comMarcas(); posCaixa(); }, 260);   // o texto pode ter mudado de lugar (painel ao lado, em telas largas)
       try { localStorage.setItem('apostila-sumario', sim ? '1' : '0'); } catch (e) {}
     }
     document.getElementById('b-sumario').onclick = () => abrirSumario(!document.body.classList.contains('sumario-aberto'));
@@ -1199,6 +1260,13 @@
       if (!(ev.target.closest && ev.target.closest('section.pagina'))) return; // Enter no editor de fórmula não é Enter no texto
       const sel = getSelection(); if (!sel.rangeCount || !sel.isCollapsed) return;
       const r = sel.getRangeAt(0), n = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement;
+      // Enter depois do ◼ (Q.E.D.): o exemplo acabou, vem um parágrafo comum (e não outra linha de equação)
+      const bq = n && n.closest(BLOCOS_L), fe = bq && bq.querySelector('.fim-exemplo');
+      if (fe) {
+        const q = document.createRange(); q.setStartBefore(fe);
+        if (fe.compareDocumentPosition(r.startContainer) & Node.DOCUMENT_POSITION_PRECEDING) q.collapse(true); else q.setEnd(r.startContainer, r.startOffset);
+        if (q.toString().includes('◼')) { ev.preventDefault(); novoParagrafo(bq, true); desenharMarcas(); return; }
+      }
       const b = n && n.closest('section.pagina div.eq, section.pagina h1, section.pagina h2, section.pagina h3, section.pagina .subtitulo');
       if (!b) return;
       // Enter no ponto antes da equação destacada: parágrafo vazio em cima, o cursor fica antes dela
@@ -1357,6 +1425,9 @@
       while (corpo.lastChild && corpo.lastChild.nodeType === 3 && !corpo.lastChild.textContent.trim()) corpo.lastChild.remove();
       corpo.append('\n');
       limparExtensoes(doc);
+      // versão do documento (muda quando o conteúdo muda; os comentários do documento não contam)
+      const mainDoc = doc.querySelector('main.apostila');
+      if (mainDoc) { mainDoc.removeAttribute('data-versao'); gerarHTML.versao = versaoDe(mainDoc); mainDoc.setAttribute('data-versao', gerarHTML.versao); }
       // dentro das fórmulas, mantém "&" legível no código (ex.: \begin{cases} a & b)
       const html = doc.outerHTML.replace(/\u200B/g, '').replace(/\\[\[(][\s\S]*?\\[\])]/g, m => m.replace(/&amp;/g, '&'));
       return '<!doctype html>\n' + html.replace(/^(<html[^>]*>)<head>/, '$1\n<head>') + '\n';
@@ -1394,7 +1465,8 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     }
     async function salvar() {
-      const html = gerarHTML();
+      const html = gerarHTML(), versao = gerarHTML.versao;
+      const salvo = () => comNovaVersao(versao);
       const nome = new URLSearchParams(location.search).has('novo') ? 'novo_documento.html' : (decodeURIComponent(location.pathname.split('/').pop() || '') || 'apostila.html');
       // Dentro de um iframe (por exemplo, no Moodle) o Chrome não deixa abrir o diálogo
       // "Salvar como"; nesse caso o arquivo vai direto para a pasta de downloads.
@@ -1403,14 +1475,14 @@
         if (window.showSaveFilePicker && !emIframe) {
           if (!ED.handle) ED.handle = await showSaveFilePicker({ suggestedName: nome, types: [{ description: 'Página HTML', accept: { 'text/html': ['.html'] } }] });
           const w = await ED.handle.createWritable(); await w.write(html); await w.close();
-          sujo(false); avisar('Salvo ✓');
+          sujo(false); salvo(); avisar('Salvo ✓');
         } else {
           baixar(html, nome);
-          sujo(false); avisar('Baixado ✓');
+          sujo(false); salvo(); avisar('Baixado ✓');
         }
       } catch (e) {
         if (e.name === 'AbortError') return;
-        try { baixar(html, nome); sujo(false); avisar('Baixado ✓'); }
+        try { baixar(html, nome); sujo(false); salvo(); avisar('Baixado ✓'); }
         catch (e2) { avisar('Erro ao salvar'); }
       }
     }
@@ -1576,6 +1648,7 @@
       const f = camadaDe(m); return !f || f.classList.contains('visivel');
     }
     var NUM_OK = false;   // a numeração (mais abaixo) já pode rodar
+    var PISCA_SOBRE = null;   // sobreposições a piscar no próximo desenho (camada escolhida no modo leitura)
     function desenharMarcas(novas) {
       // a âncora da camada em que a ferramenta está inserindo fica destacada
       const af = FERR.tipo && FERR.camada && FERR.camada.isConnected && passoDe(FERR.camada), aaf = af && af.els[0].querySelector(':scope > .ancora-camada');
@@ -1605,6 +1678,7 @@
       for (const m of lista) {
         if (!marcaAtiva(m)) continue;
         const f = camadaDe(m), anima = !!(novas && f && novas.has(f));
+        if (!anima && PISCA_SOBRE && PISCA_SOBRE.has(m)) { MK.coletor = []; desenharUma(m, false, estado(m)); MK.coletor.forEach(e => e.classList.add('sobre-pisca')); MK.coletor = null; continue; }
         if (!anima) { desenharUma(m, false, estado(m)); continue; }
         MK.coletor = []; desenharUma(m, true, estado(m));
         const t = atrasos.get(f) || 0, el = MK.coletor; MK.coletor = null;
@@ -3031,6 +3105,14 @@
       const c = q.cloneContents(); c.querySelectorAll('.marca, .ancora-camada, svg.tinta, .tinta-html').forEach(x => x.remove());
       return !c.textContent.replace(/​/g, '') && !c.querySelector('mjx-container, img, table, br, span.eq-num, span.figura, div.ambiente, div.video, iframe, video');
     }
+    // seguidas no HTML, mas em linhas diferentes: entre as duas há um elemento que não é de linha
+    // (ex.: o ◼ do Q.E.D., span.fim-exemplo com display: block, logo depois da última camada da linha de cima)
+    function quebraEntre(a, b) {
+      const q = document.createRange(); q.setStartBefore(a); q.setEndAfter(b);
+      const c = q.commonAncestorContainer;
+      for (const x of [a, b]) for (let e = x.parentElement; e && e !== c; e = e.parentElement) if (!getComputedStyle(e).display.startsWith('inline')) return true;
+      return false;
+    }
     function agruparAncoras() {
       document.querySelectorAll('.apostila .ancora-camada.em-grupo, .apostila .ancora-camada.no-grupo').forEach(a => a.classList.remove('em-grupo', 'no-grupo'));
       GRUPOS.lista = []; GRUPOS.de = new Map(); GRUPOS.cache = null;
@@ -3039,7 +3121,7 @@
         let g = null;
         as.forEach((a, i) => {
           const ant = as[i - 1];
-          if (g && ant && blocoDaAncora(ant) === blocoDaAncora(a) && nadaEntre(ant, a)) g.push(a);
+          if (g && ant && blocoDaAncora(ant) === blocoDaAncora(a) && nadaEntre(ant, a) && !quebraEntre(ant, a)) g.push(a);
           else { g = [a]; GRUPOS.lista.push(g); }
         });
         for (const g of GRUPOS.lista) {
@@ -5058,6 +5140,627 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenu(); });
     $('menu-strata').addEventListener('click', fecharMenu);
     ['b-tema', 'b-menu'].forEach(id => $(id).addEventListener('mousedown', e => e.preventDefault()));
+
+    // ---------- comentários das camadas ----------
+    // Do documento: escritos no modo edição, gravados no HTML (data-comentario no 1º elemento da camada;
+    //   o do documento todo, antes da 1ª camada, no <main>). Todos veem.
+    // Do leitor: escritos no modo apresentação, ficam só neste navegador (localStorage), presos à versão
+    //   do documento em que foram escritos (camada = número do passo nessa versão). Saem num arquivo
+    //   pequeno (Enviar) que o professor abre pelo menu ☰ → Importar comentários.
+    var COM_PRONTO = false;
+    const COM = {
+      versao: VERSAO_INICIAL, aberto: false, el: null, filtro: '',
+      meus: new Map(),          // elemento-cabeça da camada (ou o <main>) → texto, da versão atual
+      meusOutras: [],           // { versao, k, texto } de outras versões
+      imp: [],                  // importados: { nome, data, versao, itens: [{ k, pag, desc, texto, el }] }
+      chave: 'strata-coment:' + location.pathname, chaveImp: 'strata-coment-imp:' + location.pathname
+    };
+    const mainEl = () => document.querySelector('main.apostila');
+    const lerLS = (k, pad) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : pad; } catch (e) { return pad; } };
+    const gravarLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    // camadas na ordem do modo apresentação (no modo apresentação, as da entrada nele)
+    function comPassos() { if (!emAula()) contarCamadas(); return AULA.passos; }
+    function elDoIndice(k, ps) { if (!k) return mainEl(); const p = (ps || comPassos())[k - 1]; return p ? p.els[0] : null; }
+    function indiceDe(el, ps) {
+      if (!el || !el.isConnected) return -1;
+      if (el === mainEl()) return 0;
+      const i = (ps || comPassos()).findIndex(p => p.els.includes(el));
+      return i < 0 ? -1 : i + 1;
+    }
+    function cabecaDe(el, ps) { const k = indiceDe(el, ps); return k < 0 ? null : elDoIndice(k, ps); }
+    // comentário do documento de uma camada (pode estar em qualquer elemento dela, por exemplo depois de Enter)
+    function comDoc(el, ps) {
+      if (!el) return '';
+      if (el === mainEl()) return el.dataset.comentario || '';
+      const p = (ps || comPassos()).find(q => q.els.includes(el)); if (!p) return '';
+      return [...new Set(p.els.map(e => e.dataset.comentario || '').filter(Boolean))].join('\n');
+    }
+    function gravarComDoc(el, texto) {
+      if (el === mainEl()) { if (texto) el.dataset.comentario = texto; else el.removeAttribute('data-comentario'); return; }
+      const p = comPassos().find(q => q.els.includes(el)); if (!p) return;
+      p.els.forEach(e => e.removeAttribute('data-comentario'));
+      if (texto) p.els[0].dataset.comentario = texto;
+    }
+    function impDe(el) {
+      const r = [];
+      COM.imp.forEach(f => f.itens.forEach(it => { if (it.el && it.el === el && it.texto) r.push({ nome: f.nome, texto: it.texto }); }));
+      return r;
+    }
+    function temComent(el, ps) { return !!el && !!(comDoc(el, ps) || COM.meus.get(el) || impDe(el).length); }
+    // página e descrição curta da camada (texto do começo; numa camada só com sobreposições, os tipos delas)
+    function paginaDe(el) {
+      const sec = el && el.closest && el.closest('section.pagina'); if (!sec) return '';
+      const r = sec.querySelector(':scope > .rodape'), n = r && r.textContent.trim();
+      return n || String([...document.querySelectorAll('.apostila section.pagina')].indexOf(sec) + 1);
+    }
+    const NOMES_SOBRE = { destaque: 'destaque', risca: 'risco', circula: 'círculo', caixa: 'retângulo', seta: 'seta', liga: 'ligação', check: 'check', texto: 'texto', desenho: 'desenho' };
+    function descDe(k, ps) {
+      if (!k) return 'documento todo';
+      const p = (ps || comPassos())[k - 1]; if (!p) return '';
+      let t = '';
+      const tipos = new Set();
+      p.els.forEach(e => {
+        const c = e.cloneNode(true);
+        c.querySelectorAll('.marca').forEach(m => tipos.add(NOMES_SOBRE[m.dataset.tipo] || 'marcação'));
+        if (e.classList.contains('marca')) tipos.add(NOMES_SOBRE[e.dataset.tipo] || 'marcação');
+        c.querySelectorAll('mjx-container').forEach(m => m.replaceWith(m.dataset.tex ? ' ' + texCurto(m.dataset.tex) + ' ' : ''));
+        c.querySelectorAll('.marca, .ancora-camada, .tinta-html, svg.tinta, .rodape, [data-strata-temp]').forEach(m => m.remove());
+        if (!e.classList.contains('marca')) t += ' ' + c.textContent;
+        if (!c.textContent.trim() && c.querySelector('img, svg, iframe, video')) t += ' [figura]';
+      });
+      t = t.replace(/[\s​]+/g, ' ').trim();
+      if (t) return t.length > 70 ? t.slice(0, 68).replace(/\s+\S*$/, '') + '…' : t;
+      if (tipos.size) return 'sobreposições: ' + [...tipos].join(', ');
+      return 'camada vazia';
+    }
+    // LaTeX mais legível na descrição: sem os rótulos das marcações (\mk{nome}{...}) nem \displaystyle
+    function texCurto(t) {
+      return t.trim().replace(/\\mk\{[^{}]*\}/g, '').replace(/\\(displaystyle|textstyle|left|right|,|;|!|quad|qquad)(?![a-zA-Z])/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function rotuloDe(k, ps) {
+      if (!k) return 'Documento';
+      const pg = paginaDe(elDoIndice(k, ps));
+      return 'Camada ' + k + (pg ? ' · pág. ' + pg : '');
+    }
+
+    // --- guardar e ler ---
+    function carregarCom() {
+      const g = lerLS(COM.chave, { versoes: {} }), ps = comPassos();
+      COM.nome = g.nome || '';
+      COM.meus.clear(); COM.meusOutras = [];
+      Object.entries(g.versoes || {}).forEach(([v, itens]) => Object.entries(itens).forEach(([k, it]) => {
+        const texto = typeof it === 'string' ? it : it.texto, el = v === COM.versao ? elDoIndice(+k, ps) : null;
+        if (!texto) return;
+        if (el) COM.meus.set(el, texto); else COM.meusOutras.push({ versao: v, k: +k, texto, pag: it.pag || '', desc: it.desc || '' });
+      }));
+      COM.imp = lerLS(COM.chaveImp, []).filter(f => f && Array.isArray(f.itens));
+      resolverImp(ps);
+    }
+    function resolverImp(ps) {
+      COM.imp.forEach(f => f.itens.forEach(it => { it.el = f.versao === COM.versao ? elDoIndice(it.k, ps) : null; }));
+    }
+    function persistirMeus() {
+      const g = lerLS(COM.chave, { versoes: {} }), ps = comPassos(), atual = {};
+      g.versoes = g.versoes || {};
+      COM.meus.forEach((texto, el) => {
+        const k = indiceDe(el, ps); if (k < 0 || !texto) return;
+        atual[k] = { texto, pag: paginaDe(k ? el : null), desc: descDe(k, ps) };
+      });
+      if (Object.keys(atual).length) g.versoes[COM.versao] = atual; else delete g.versoes[COM.versao];
+      if (COM.nome) g.nome = COM.nome;
+      gravarLS(COM.chave, g);
+      if (COM_PRONTO) atualizarPendente();
+    }
+    function persistirImp() {
+      gravarLS(COM.chaveImp, COM.imp.map(f => ({ nome: f.nome, data: f.data, versao: f.versao, itens: f.itens.map(({ k, pag, desc, texto }) => ({ k, pag, desc, texto })) })));
+    }
+    // o documento foi salvo com outra versão: os comentários ligados a camadas seguem com elas
+    function comNovaVersao(v) {
+      if (!v || v === COM.versao) return;
+      const g = lerLS(COM.chave, { versoes: {} }); if (g.versoes) delete g.versoes[COM.versao]; gravarLS(COM.chave, g);
+      const enviados = !document.body.classList.contains('com-pendente');
+      COM.versao = v; const m = mainEl(); if (m) m.dataset.versao = v;
+      persistirMeus();
+      if (enviados && itensMeus().length) marcarEnviado();   // já enviados continuam enviados na versão nova
+      const ps = comPassos();
+      COM.imp.forEach(f => {
+        if (!f.itens.some(it => it.el)) return;
+        const ligados = f.itens.filter(it => it.el && indiceDe(it.el, ps) >= 0);
+        ligados.forEach(it => { it.k = indiceDe(it.el, ps); it.pag = paginaDe(it.k ? it.el : null); it.desc = descDe(it.k, ps); });
+        if (ligados.length === f.itens.length) f.versao = v;
+        else {   // parte ficou sem camada: separa a parte ligada como importação da versão nova
+          f.itens = f.itens.filter(it => !ligados.includes(it));
+          COM.imp.push({ nome: f.nome, data: f.data, versao: v, itens: ligados });
+        }
+      });
+      persistirImp(); comRedesenhar();
+    }
+
+    // --- camada atual ---
+    function comAtual() {
+      const modo = modoAtual();
+      if (modo === 'aula') { const k = AULA.k; return { k, el: elDoIndice(k, AULA.passos), ps: AULA.passos }; }
+      if (modo !== 'edicao') {   // leitura: a camada escolhida no painel ou na marquinha (só para ver)
+        const ps = comPassos(), k = Math.max(0, COM.sel ? indiceDe(COM.sel, ps) : 0);
+        return { k, el: elDoIndice(k, ps), ps };
+      }
+      const ps = comPassos();
+      let f = null;
+      if (FERR.tipo && FERR.camada && FERR.camada.isConnected) f = FERR.camada;                 // ferramenta ligada: a camada dela
+      else if (CAMADA_SEL && CAMADA_SEL.isConnected) f = CAMADA_SEL;                            // âncora selecionada
+      else if (ED.range) {                                                                       // ponto de inserção
+        const n = noDe(ED.range.startContainer);
+        for (let x = n && n.closest('.apostila .fragment'); x; x = x.parentElement && x.parentElement.closest('.apostila .fragment')) {
+          if (ps.some(p => p.els.includes(x))) { f = x; break; }
+        }
+      }
+      const k = f ? indiceDe(f, ps) : 0;
+      return k > 0 ? { k, el: elDoIndice(k, ps), ps } : { k: 0, el: mainEl(), ps };
+    }
+
+    // --- botão e caixa ---
+    function comAtualizar() {
+      if (!COM_PRONTO) return;
+      const a = comAtual(), b = $('b-coment');
+      b.classList.toggle('tem', !!a && temComent(a.el, a.ps));
+      if (a && !emAula()) $('contador').textContent = a.k + ' / ' + a.ps.length;
+      if (COM.aberto && a) renderCaixa(a);
+    }
+    function renderCaixa(a) {
+      const editando = modoAtual() === 'edicao', lendo = false;   // na leitura, como na apresentação
+      const n = a.ps.length;
+      $('cc-titulo').textContent = a.k ? 'Camada ' + a.k + ' de ' + n : (editando ? 'Documento (fora das camadas)' : 'Documento (antes da 1ª camada)');
+      const pg = a.k ? paginaDe(a.el) : '';
+      $('cc-desc').textContent = (pg ? 'pág. ' + pg + ' · ' : '') + (a.k ? descDe(a.k, a.ps) : 'vale para o documento todo');
+      const outros = [];
+      if (!editando) { const d = comDoc(a.el, a.ps); if (d) outros.push(['Do documento', d, 'doc']); }
+      if (editando || lendo) { const m = COM.meus.get(a.el); if (m) outros.push([lendo ? 'Você' : 'Seu, só neste navegador', m, 'meu']); }
+      impDe(a.el).forEach(i => outros.push([i.nome || 'Sem nome', i.texto, 'imp']));
+      $('cc-outros').innerHTML = outros.map(([q, t, c]) => '<div class="cc-outro ' + c + '"><b>' + escH(q) + ':</b> ' + escH(t) + '</div>').join('');
+      const ta = $('cc-texto');
+      if (COM.el !== a.el || document.activeElement !== ta) {
+        ta.value = editando ? comDoc(a.el, a.ps) : (COM.meus.get(a.el) || '');
+        COM.el = a.el;
+      }
+      ta.placeholder = editando ? 'Comentário do documento sobre esta camada (todos veem)' : 'Sua dúvida ou comentário sobre esta camada';
+      $('cc-nota').textContent = lendo ? 'Modo leitura: só para ver. Para escrever, use o modo apresentação.'
+        : editando ? 'Comentário do documento: fica gravado no arquivo e todos veem.'
+        : 'Só você vê: fica neste navegador. Para mandar ao professor, use o botão laranja de enviar, no alto à direita.';
+      ta.hidden = lendo;
+      $('cc-apagar').hidden = lendo || !ta.value;
+      posCaixa();
+    }
+    // a caixa tem a largura da página e fica encostada embaixo; o contador sobe se ficar por cima dela
+    function posCaixa() {
+      const cx = $('caixa-coment'), ps = $('passos');
+      if (cx.hidden) { ps.style.removeProperty('bottom'); return; }
+      const secs = [...document.querySelectorAll('.apostila section.pagina')];
+      const sec = secs.find(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }) || secs[0];
+      if (sec) { const r = sec.getBoundingClientRect(); cx.style.left = Math.max(0, r.left) + 'px'; cx.style.width = Math.min(r.width, innerWidth) + 'px'; }
+      ps.style.removeProperty('bottom');
+      const a = cx.getBoundingClientRect(), b = ps.getBoundingClientRect();
+      if (b.width && b.left < a.right && b.right > a.left) ps.style.bottom = (innerHeight - a.top + 8) + 'px';
+    }
+    window.addEventListener('resize', () => { if (COM.aberto) posCaixa(); });
+    new ResizeObserver(() => { if (COM.aberto) posCaixa(); }).observe($('caixa-coment'));
+    // abre a caixa numa camada (painel e marquinhas); na leitura, só para ver
+    function abrirEm(el) {
+      if (modoAtual() === 'leitura') COM.sel = el;
+      irCamada(el);
+      if (COM.aberto) { COM.el = null; comAtualizar(); } else abrirCaixa(true);
+    }
+    function abrirCaixa(sim) {
+      if (!sim && document.activeElement === $('cc-texto')) $('cc-texto').blur();   // senão a próxima tecla ainda vai para a caixa escondida
+      COM.aberto = sim;
+      $('caixa-coment').hidden = !sim;
+      document.body.classList.toggle('coment-aberto', sim);
+      $('b-coment').classList.toggle('ativo', sim); $('b-coment').setAttribute('aria-pressed', String(sim));
+      COM.el = null;
+      if (!sim) posCaixa();
+      if (sim) { comAtualizar(); $('cc-texto').focus({ preventScroll: true }); }
+    }
+    $('b-coment').addEventListener('mousedown', e => e.preventDefault());   // na edição, não tira o cursor do texto
+    $('b-coment').onclick = () => { abrirCaixa(!COM.aberto); $('b-coment').blur(); };
+    $('cc-fechar').onclick = () => abrirCaixa(false);
+    $('cc-texto').addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') return;   // Ctrl+S continua salvando
+      e.stopPropagation();   // as teclas são do texto do comentário, não do editor nem da apresentação
+      if (e.key === 'Escape') { e.preventDefault(); abrirCaixa(false); }
+    });
+    $('cc-apagar').addEventListener('mousedown', e => e.preventDefault());
+    $('cc-apagar').onclick = () => { const ta = $('cc-texto'); ta.value = ''; ta.dispatchEvent(new Event('input')); ta.focus({ preventScroll: true }); };
+    $('cc-texto').addEventListener('input', () => {
+      const a = comAtual(); if (!a || a.el !== COM.el) return;
+      const t = $('cc-texto').value.replace(/\s+$/, '');
+      if (modoAtual() === 'edicao') { gravarComDoc(a.el, t); sujo(true); }
+      else {
+        if (t) COM.meus.set(a.el, t); else COM.meus.delete(a.el);
+        clearTimeout(COM.tg); COM.tg = setTimeout(persistirMeus, 400);
+      }
+      $('b-coment').classList.toggle('tem', temComent(a.el, a.ps));
+      $('cc-apagar').hidden = !$('cc-texto').value;
+      clearTimeout(COM.tr); COM.tr = setTimeout(() => { comMarcas(); if (abaAtiva() === 'comentarios') renderListaCom(); contarNoPainel(); }, 300);
+    });
+    // na edição, a camada atual muda com o cursor, a âncora selecionada e a ferramenta
+    document.addEventListener('selectionchange', () => { if (COM.aberto || modoAtual() === 'edicao') { cancelAnimationFrame(COM.raf); COM.raf = requestAnimationFrame(comAtualizar); } });
+    document.addEventListener('click', e => { if (modoAtual() === 'edicao' && !e.target.closest('#caixa-coment')) { cancelAnimationFrame(COM.raf); COM.raf = requestAnimationFrame(comAtualizar); } });
+    function comModo() {
+      if (!COM_PRONTO) return;
+      COM.el = null; titulosPassos(); comAtualizar(); comMarcas();
+      if (document.body.classList.contains('sumario-aberto')) comPainelAberto();
+    }
+
+    // --- ir até uma camada ---
+    function irCamada(el) {
+      if (!el || !el.isConnected) return;
+      const modo = modoAtual();
+      if (modo === 'aula') mostrarK(Math.max(0, indiceDe(el, AULA.passos)));
+      if (el !== mainEl()) {
+        const alvo = el.closest('.fragment') || el, r = alvo.getBoundingClientRect();
+        const topo = document.body.classList.contains('editando') ? 140 : 90;
+        window.scrollTo({ top: r.top + window.scrollY - Math.max(topo, innerHeight / 3), behavior: 'smooth' });
+        if (modo === 'edicao' && typeof focarCamada === 'function' && el.classList.contains('fragment')) focarCamada(el);
+        if (modo === 'leitura') piscarCamada(comPassos().find(p => p.els.includes(el)) || { els: [el] });
+      } else window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.innerWidth < 1500) abrirSumario(false);
+      comAtualizar();
+    }
+
+    // modo leitura: a camada escolhida (texto, fórmulas e sobreposições) pisca por um momento
+    function piscarCamada(p) {
+      const els = p.els.filter(e => !e.classList.contains('marca'));
+      clearTimeout(piscarCamada.t);
+      document.querySelectorAll('.apostila .coment-pisca').forEach(e => e.classList.remove('coment-pisca'));
+      els.forEach(e => { void e.offsetWidth; if (temConteudo([e])) e.classList.add('coment-pisca'); });
+      PISCA_SOBRE = new Set(sobrePasso(p)); desenharMarcas(); PISCA_SOBRE = null;
+      piscarCamada.t = setTimeout(() => document.querySelectorAll('.apostila .coment-pisca').forEach(e => e.classList.remove('coment-pisca')), 1800);
+    }
+
+    // --- botões de camada nos três modos ---
+    // apresentação: mostram a camada seguinte/anterior; edição: levam o ponto de inserção para a âncora
+    // seguinte/anterior; leitura: escolhem a camada seguinte/anterior, que pisca (e recebe o comentário)
+    function navCamada(dir) {
+      const modo = modoAtual();
+      if (modo === 'aula') { if (dir > 0) prox(); else ant(); return; }
+      const a = comAtual(), ps = a ? a.ps : comPassos(), n = ps.length, k = a ? a.k : 0;
+      if (modo === 'leitura') {
+        const nk = Math.max(0, Math.min(n, k + dir)); if (nk === k) return;
+        COM.sel = nk ? elDoIndice(nk, ps) : null;
+        if (nk) irCamada(COM.sel); else { window.scrollTo({ top: 0, behavior: 'smooth' }); comAtualizar(); }
+        return;
+      }
+      // edição
+      let t;
+      if (dir > 0) t = k + 1;
+      else { const f = ED.range && camadaNoCursor(ED.range), noInicio = !!f && k > 0 && ps[k - 1].els.includes(f) && !FERR.tipo; t = noInicio || FERR.tipo ? k - 1 : k; }
+      if (t < 1 || t > n) return;
+      const cab = ps[t - 1].els[0], anc = cab.querySelector(':scope > .ancora-camada');
+      if (FERR.tipo) { FERR.camada = cab; FERR.sel = []; FERR.pendente = null; if (FERR.tipo === 'desenho') DS.bloco = blocoDaFerr(); mostrarFerr(); }
+      const sec = cab.closest('section.pagina'); if (sec) sec.focus({ preventScroll: true });
+      if (anc) cursorDepois(anc); else cursorEm(cab);
+      lerCursor(); desenharMarcas();
+      const r = cab.getBoundingClientRect();
+      if (r.top < 110 || r.bottom > innerHeight - 140) window.scrollTo({ top: r.top + window.scrollY - innerHeight / 3, behavior: 'smooth' });
+      comAtualizar();
+    }
+    ['ant', 'prox'].forEach((id, i) => { $(id).addEventListener('mousedown', e => e.preventDefault()); $(id).onclick = () => navCamada(i ? 1 : -1); });
+    // setas: na leitura, ← e → andam pelas camadas; na edição, Alt+← e Alt+→
+    document.addEventListener('keydown', ev => {
+      if ((ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      const modo = modoAtual(), t = ev.target;
+      if (modo === 'leitura' && !ev.altKey) { if (t.closest && t.closest('input, textarea, select, [contenteditable="true"]')) return; }
+      else if (!(modo === 'edicao' && ev.altKey)) return;
+      if (t.closest && t.closest('#caixa-coment, .painel-mini, #editor-eq')) return;
+      ev.preventDefault(); ev.stopPropagation();
+      navCamada(ev.key === 'ArrowRight' ? 1 : -1);
+    }, true);
+    // leitura: clicar no conteúdo escolhe a camada dele (as sobreposições não contam); pode piscar (opção do menu)
+    const DESTACAR = { sim: true };
+    try { DESTACAR.sim = localStorage.getItem('strata-destacar-clique') !== '0'; } catch (e) {}
+    const marcarDestacar = () => $('mi-destacar').setAttribute('aria-checked', String(DESTACAR.sim));
+    marcarDestacar();
+    $('mi-destacar').onclick = () => { DESTACAR.sim = !DESTACAR.sim; marcarDestacar(); try { localStorage.setItem('strata-destacar-clique', DESTACAR.sim ? '1' : '0'); } catch (e) {} };
+    document.addEventListener('click', ev => {
+      if (modoAtual() !== 'leitura' || ev.button !== 0) return;
+      const t = ev.target;
+      if (!t.closest || !t.closest('.apostila section.pagina') || t.closest('a, button, input, textarea, select, iframe, video, .marca-coment')) return;
+      const sel = getSelection(); if (sel.rangeCount && !sel.isCollapsed) return;   // selecionando texto
+      const ps = comPassos();
+      let f = null;
+      for (let x = t.closest('.apostila .fragment'); x; x = x.parentElement && x.parentElement.closest('.apostila .fragment')) if (ps.some(p => p.els.includes(x))) { f = x; break; }
+      const k = f ? indiceDe(f, ps) : 0;
+      COM.sel = k > 0 ? elDoIndice(k, ps) : null;
+      if (k > 0 && DESTACAR.sim) piscarCamada(ps[k - 1]);
+      COM.el = null; comAtualizar();
+    });
+    function titulosPassos() {
+      const modo = modoAtual();
+      $('ant').title = modo === 'edicao' ? 'Ir para a âncora anterior' : modo === 'leitura' ? 'Camada anterior (destaca no texto)' : 'Camada anterior (←)';
+      $('prox').title = modo === 'edicao' ? 'Ir para a próxima âncora' : modo === 'leitura' ? 'Próxima camada (destaca no texto)' : 'Próxima camada (→)';
+    }
+
+    // --- marquinhas na margem das camadas comentadas ---
+    function comMarcas() {
+      if (!COM_PRONTO) return;
+      const caixa = $('marcas-coment'); caixa.innerHTML = '';
+      const modo = modoAtual(), ps = comPassos();
+      // camadas comentadas, com o lugar da marquinha (altura da 1ª linha da camada)
+      const its = [];
+      ps.forEach((p, i) => {
+        const el = p.els[0];
+        if (!temComent(el, ps)) return;
+        if (modo === 'aula' && i >= AULA.k) return;   // na apresentação, só nas camadas já mostradas
+        const sec = el.closest('section.pagina'); if (!sec) return;
+        let r = null;
+        for (const e of p.els) { const rs = [...e.getClientRects()].filter(x => x.width || x.height); if (rs.length) { r = rs[0]; break; } }
+        if (!r) return;
+        its.push({ el, k: i + 1, sec, y: r.top + window.scrollY + Math.min(r.height, 24) / 2 - 8 });
+      });
+      // camadas comentadas na mesma linha formam um grupo: uma marquinha com o número, e um balão com uma por camada
+      const grupos = [];
+      its.forEach(it => { const g = grupos[grupos.length - 1]; if (g && g[0].sec === it.sec && Math.abs(g[0].y - it.y) < 10) g.push(it); else grupos.push([it]); });
+      const resumo = it => [comDoc(it.el, ps) && 'Documento: ' + comDoc(it.el, ps), COM.meus.get(it.el) && 'Você: ' + COM.meus.get(it.el), ...impDe(it.el).map(x => (x.nome || 'Sem nome') + ': ' + x.texto)].filter(Boolean);
+      const alternar = el => { const a = comAtual(); if (COM.aberto && a && a.el === el) abrirCaixa(false); else abrirEm(el); };
+      const ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"></path></svg>';
+      grupos.forEach(g => {
+        const rs = g[0].sec.getBoundingClientRect();
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'marca-coment';
+        b.innerHTML = ICONE + (g.length > 1 ? '<span class="mc-n">' + g.length + '</span>' : '');
+        b.style.left = (rs.left + window.scrollX + 6) + 'px';
+        b.style.top = g[0].y + 'px';
+        b.addEventListener('mousedown', e => e.preventDefault());
+        if (g.length === 1) {
+          b.title = 'Camada ' + g[0].k + '\n' + resumo(g[0]).join('\n');
+          b.setAttribute('aria-label', 'Comentários da camada ' + g[0].k);
+          b.onclick = () => alternar(g[0].el);
+        } else {
+          b.setAttribute('aria-label', 'Comentários de ' + g.length + ' camadas nesta linha');
+          const balao = document.createElement('div'); balao.className = 'balao-coment'; balao.hidden = true;
+          g.forEach(it => {
+            const o = document.createElement('button'); o.type = 'button';
+            const t = resumo(it)[0] || '';
+            o.innerHTML = '<b>Camada ' + it.k + '</b> <span>' + escH(t.replace(/\s+/g, ' ')) + '</span>';
+            o.title = resumo(it).join('\n');
+            o.addEventListener('mousedown', e => e.preventDefault());
+            o.onclick = () => { balao.hidden = true; alternar(it.el); };
+            balao.append(o);
+          });
+          balao.style.left = (rs.left + window.scrollX + 28) + 'px';
+          balao.style.top = (g[0].y - 4) + 'px';
+          let t = 0;
+          const mostrar = () => { clearTimeout(t); balao.hidden = false; }, esconder = () => { clearTimeout(t); t = setTimeout(() => { balao.hidden = true; }, 350); };
+          [b, balao].forEach(x => { x.addEventListener('mouseenter', mostrar); x.addEventListener('mouseleave', esconder); });
+          b.onclick = mostrar;   // o balão fecha ao tirar o mouse
+          caixa.append(balao);
+        }
+        caixa.append(b);
+      });
+    }
+    const desenharMarcasBase = desenharMarcas;
+    desenharMarcas = function (...a) { const r = desenharMarcasBase.apply(this, a); clearTimeout(COM.tm); COM.tm = setTimeout(comMarcas, 60); return r; };
+    window.addEventListener('resize', () => { clearTimeout(COM.tm); COM.tm = setTimeout(comMarcas, 120); });
+
+    // --- painel de navegação ---
+    function abaAtiva() { const b = document.querySelector('#pn-abas [aria-selected="true"]'); return b ? b.dataset.aba : 'sumario'; }
+    function mostrarAba(aba) {
+      document.querySelectorAll('#pn-abas [role="tab"]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.aba === aba)));
+      document.querySelectorAll('#sumario .pn-aba').forEach(d => { d.hidden = d.dataset.aba !== aba; });
+      try { localStorage.setItem('strata-painel-aba', aba); } catch (e) {}
+      if (aba === 'comentarios') renderListaCom();
+      if (aba === 'paginas') renderPaginas(true);
+    }
+    document.querySelectorAll('#pn-abas [role="tab"]').forEach(b => { b.onclick = () => mostrarAba(b.dataset.aba); });
+    function comPainelAberto() { if (!COM_PRONTO) return; const a = abaAtiva(); if (a === 'comentarios') renderListaCom(); if (a === 'paginas') renderPaginas(true); }
+    function comMontouSumario() {
+      if (!COM_PRONTO) return;
+      contarNoPainel();
+      if (!document.body.classList.contains('sumario-aberto')) return;
+      if (abaAtiva() === 'comentarios') renderListaCom();
+      if (abaAtiva() === 'paginas') renderPaginas(false);
+    }
+    function comRedesenhar() { comAtualizar(); comMarcas(); contarNoPainel(); if (abaAtiva() === 'comentarios') renderListaCom(); }
+    function contarNoPainel() {
+      const ps = comPassos(); let n = 0;
+      [mainEl(), ...ps.map(p => p.els[0])].forEach(el => { if (temComent(el, ps)) n++; });
+      $('pn-n-coment').textContent = n ? ' ' + n : '';
+    }
+    $('pn-filtro').onchange = () => { COM.filtro = $('pn-filtro').value; renderListaCom(); };
+    function renderListaCom() {
+      const lista = $('pn-coment'), ps = comPassos(), f = COM.filtro;
+      const blocos = [];
+      [mainEl(), ...ps.map(p => p.els[0])].forEach((el, k) => {
+        const ent = [];
+        const d = comDoc(el, ps), m = COM.meus.get(el);
+        if (d && (!f || f === 'doc')) ent.push(['doc', 'Documento', d]);
+        if (m && (!f || f === 'meu')) ent.push(['meu', 'Você', m]);
+        if (!f || f === 'imp') impDe(el).forEach(i => ent.push(['imp', i.nome || 'Sem nome', i.texto]));
+        if (!ent.length) return;
+        blocos.push('<div class="pn-c" data-k="' + k + '" tabindex="0" role="button"><div class="pn-c-cab"><b>' + escH(rotuloDe(k, ps)) + '</b> <span class="pn-c-desc">' + escH(descDe(k, ps)) + '</span></div>' +
+          ent.map(([c, q, t]) => '<div class="pn-c-txt ' + c + '" title="' + escH(t) + '"><b>' + escH(q) + ':</b> ' + escH(t.replace(/\s+/g, ' ')) + '</div>').join('') + '</div>');
+      });
+      // de outras versões do documento (sem camada certa)
+      const velhos = [];
+      if (!f || f === 'meu') COM.meusOutras.forEach(x => velhos.push(['meu', 'Você', x]));
+      if (!f || f === 'imp') COM.imp.forEach(fi => fi.itens.forEach(x => { if (!x.el && x.texto) velhos.push(['imp', fi.nome || 'Sem nome', x]); }));
+      let html = blocos.join('');
+      if (velhos.length) html += '<details class="pn-velhos"><summary>De outra versão do documento (' + velhos.length + ')</summary>' +
+        velhos.map(([c, q, x]) => '<div class="pn-c velho"><div class="pn-c-cab"><b>' + (x.k ? 'Camada ' + x.k : 'Documento') + (x.pag ? ' · pág. ' + escH(x.pag) : '') + '</b> <span class="pn-c-desc">' + escH(x.desc || '') + '</span></div><div class="pn-c-txt ' + c + '"><b>' + escH(q) + ':</b> ' + escH(x.texto) + '</div></div>').join('') +
+        (COM.meusOutras.length ? '<button type="button" class="pn-esquecer" data-o="meus">Apagar os meus de outras versões</button>' : '') + '</details>';
+      if (COM.imp.length) html += '<div class="pn-imps"><div class="pn-imps-tit">Importados</div>' + COM.imp.map((fi, i) => '<div class="pn-imp"><span>' + escH(fi.nome || 'Sem nome') + ' · ' + fi.itens.filter(x => x.texto).length + (fi.versao === COM.versao ? '' : ' · outra versão') + '</span><button type="button" class="pn-tirar" data-i="' + i + '" title="Tirar estes comentários importados (o arquivo não muda)" aria-label="Tirar">×</button></div>').join('') + '</div>';
+      if (!blocos.length && !velhos.length) html = '<p class="pn-vazio">' + (f ? 'Nenhum comentário deste tipo.' : 'Nenhum comentário. No modo apresentação, o botão de comentário fica ao lado do contador de camadas.') + '</p>' + (COM.imp.length ? html : '');
+      lista.innerHTML = html;
+      lista.querySelectorAll('.pn-c[data-k]').forEach(d => {
+        const ir = () => abrirEm(elDoIndice(+d.dataset.k));
+        d.onclick = ir; d.onkeydown = e => { if (e.key === 'Enter') ir(); };
+      });
+      lista.querySelectorAll('.pn-tirar').forEach(b => { b.onclick = () => { COM.imp.splice(+b.dataset.i, 1); persistirImp(); comRedesenhar(); }; });
+      const esq = lista.querySelector('.pn-esquecer');
+      if (esq) esq.onclick = () => { const g = lerLS(COM.chave, { versoes: {} }); Object.keys(g.versoes || {}).forEach(v => { if (v !== COM.versao) delete g.versoes[v]; }); gravarLS(COM.chave, g); COM.meusOutras = []; renderListaCom(); };
+    }
+
+    // --- páginas (com miniaturas opcionais) ---
+    const PG = { n: -1, obs: null };
+    try { $('pn-miniaturas').checked = localStorage.getItem('strata-miniaturas') === '1'; } catch (e) {}
+    $('pn-miniaturas').onchange = () => { try { localStorage.setItem('strata-miniaturas', $('pn-miniaturas').checked ? '1' : '0'); } catch (e) {} renderPaginas(true); };
+    function tituloPagina(sec) {
+      const h = sec.querySelector('h1, h2, h3, .subtitulo, p');
+      if (!h) return '';
+      const c = h.cloneNode(true);
+      c.querySelectorAll('mjx-container').forEach(m => m.replaceWith(m.dataset.tex || ''));
+      c.querySelectorAll('.marca, .ancora-camada, [data-strata-temp]').forEach(m => m.remove());
+      const t = c.textContent.replace(/[\s​]+/g, ' ').trim();
+      return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, '') + '…' : t;
+    }
+    function renderPaginas(forcar) {
+      const secs = [...document.querySelectorAll('.apostila section.pagina')];
+      if (!forcar && secs.length === PG.n) return;   // enquanto se digita, só refaz se o número de páginas mudar
+      PG.n = secs.length;
+      const lista = $('pn-paginas'), mini = $('pn-miniaturas').checked;
+      if (PG.obs) PG.obs.disconnect();
+      lista.innerHTML = '';
+      lista.classList.toggle('com-mini', mini);
+      secs.forEach((sec, i) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#'; a.innerHTML = '<span class="pn-num">' + escH(paginaDe(sec.firstElementChild || sec) || i + 1) + '</span><span class="pn-tit">' + escH(tituloPagina(sec)) + '</span>';
+        a.onclick = ev => { ev.preventDefault(); irPagina(sec); a.blur(); };
+        if (mini) { const m = document.createElement('div'); m.className = 'pn-mini'; m._sec = sec; a.prepend(m); }
+        li.append(a); lista.append(li);
+      });
+      if (mini) {
+        PG.obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target._feita) { e.target._feita = true; miniatura(e.target); } }), { root: $('sumario'), rootMargin: '200px' });
+        lista.querySelectorAll('.pn-mini').forEach(m => PG.obs.observe(m));
+      }
+    }
+    function irPagina(sec) {
+      if (emAula()) mostrarAte(sec, false);   // na apresentação: as camadas de antes da página
+      const topo = document.body.classList.contains('editando') ? 110 : 30;
+      window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - topo, behavior: 'smooth' });
+      if (window.innerWidth < 1500) abrirSumario(false);
+    }
+    // miniatura = cópia da página reduzida, num shadow DOM (fora do alcance dos seletores do editor)
+    function miniatura(host) {
+      const sec = host._sec; if (!sec || !sec.isConnected) return;
+      const W = sec.offsetWidth || 800, H = sec.offsetHeight || 1100, w = host.clientWidth || 200, s = w / W;
+      host.style.height = Math.round(H * s) + 'px';
+      const raiz = host.shadowRoot || host.attachShadow({ mode: 'open' });
+      raiz.innerHTML = '';
+      document.querySelectorAll('head link[rel="stylesheet"], head style').forEach(e => raiz.append(e.cloneNode(true)));
+      const st = document.createElement('style');
+      st.textContent = ':host{display:block;overflow:hidden;pointer-events:none}' +
+        '.mini{transform-origin:0 0;transform:scale(' + s + ');width:' + W + 'px}' +
+        '.mini .apostila{padding:0!important;margin:0!important;max-width:none!important}' +
+        '.mini section.pagina{margin:0!important;box-shadow:none!important;width:' + W + 'px;max-width:none!important}' +
+        (emAula() ? '.mini .fragment:not(.visivel){visibility:hidden}' : '');
+      raiz.append(st);
+      const d = document.createElement('div'); d.className = 'mini';
+      const m = document.createElement('main'); m.className = 'apostila';
+      const c = sec.cloneNode(true);
+      c.removeAttribute('contenteditable'); c.removeAttribute('id');
+      c.querySelectorAll('.ancora-camada, .alca-marca, [contenteditable]').forEach(x => { if (x.matches('[contenteditable]')) x.removeAttribute('contenteditable'); else x.remove(); });
+      m.append(c); d.append(m); raiz.append(d);
+    }
+
+    // --- enviar (arquivo ou texto) ---
+    function itensMeus() {
+      const ps = comPassos(), r = [];
+      COM.meus.forEach((texto, el) => { const k = indiceDe(el, ps); if (k >= 0 && texto) r.push({ k, pag: paginaDe(k ? el : null), desc: descDe(k, ps), texto }); });
+      return r.sort((a, b) => a.k - b.k);
+    }
+    const nomeDoc = () => (decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '') || 'documento');
+    function abrirEnviar() {
+      const it = itensMeus();
+      $('pe-info').textContent = it.length
+        ? (it.length === 1 ? '1 comentário seu' : it.length + ' comentários seus') + ' nesta versão do documento. O arquivo abre no navegador; o professor o importa pelo menu ☰.'
+        : 'Você ainda não comentou nenhuma camada nesta versão do documento. No modo apresentação, use o botão de comentário ao lado do contador.';
+      $('pe-nome').value = COM.nome || '';
+      $('pe-baixar').disabled = $('pe-copiar').disabled = !it.length;
+      $('painel-enviar').hidden = false;
+      (it.length ? $('pe-nome') : $('pe-fechar')).focus();
+    }
+    const fecharEnviar = () => { $('painel-enviar').hidden = true; };
+    function lembrarNome() {
+      COM.nome = $('pe-nome').value.trim();
+      const g = lerLS(COM.chave, { versoes: {} }); g.nome = COM.nome; gravarLS(COM.chave, g);
+    }
+    function textoComentarios(it) {
+      const t = document.title || nomeDoc();
+      return 'Comentários sobre "' + t + '"' + (COM.nome ? ', de ' + COM.nome : '') + '\n\n' +
+        it.map(x => (x.k ? 'Camada ' + x.k + (x.pag ? ', pág. ' + x.pag : '') : 'Documento') + (x.k ? ' (' + x.desc + ')' : '') + ':\n' + x.texto).join('\n\n') + '\n';
+    }
+    function arquivoComentarios(it) {
+      const t = document.title || nomeDoc(), quando = new Date();
+      const dados = { strata: 'comentarios', versao_formato: 1, documento: t, arquivo: nomeDoc(), versao: COM.versao, nome: COM.nome, data: quando.toISOString(), itens: it };
+      const json = JSON.stringify(dados, null, 1).replace(/</g, '\\u003c');
+      return '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+        '<title>Comentários · ' + escH(t) + (COM.nome ? ' · ' + escH(COM.nome) : '') + '</title>\n' +
+        '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;color:#222}h1{font-size:1.35em}.dica{color:#777;font-size:.9em}ol{padding-left:1.4em}li{margin:0 0 1.1em}li i{color:#777}li p{margin:.3em 0 0;white-space:pre-wrap}</style>\n</head>\n<body>\n' +
+        '<h1>Comentários sobre “' + escH(t) + '”</h1>\n<p>' + (COM.nome ? 'De <b>' + escH(COM.nome) + '</b>, ' : '') + quando.toLocaleString('pt-BR') + '.</p>\n' +
+        '<p class="dica">Para ver estes comentários nas camadas, abra o documento no Strata.viz e use o menu ☰ → Importar comentários…</p>\n<ol>\n' +
+        it.map(x => '<li><b>' + (x.k ? 'Camada ' + x.k + (x.pag ? ', pág. ' + escH(x.pag) : '') : 'Documento') + '</b>' + (x.k ? ' <i>(' + escH(x.desc) + ')</i>' : '') + '<p>' + escH(x.texto) + '</p></li>').join('\n') +
+        '\n</ol>\n<script type="application/json" id="strata-comentarios">\n' + json + '\n<\/script>\n</body>\n</html>\n';
+    }
+    $('pe-baixar').onclick = () => {
+      lembrarNome(); const it = itensMeus(); if (!it.length) return;
+      const slug = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_').replace(/^_+|_+$/g, '');
+      marcarEnviado();
+      baixar(arquivoComentarios(it), 'comentarios-' + slug(nomeDoc()) + (COM.nome ? '-' + slug(COM.nome) : '') + '.html');
+      fecharEnviar(); avisar('Arquivo de comentários baixado ✓');
+    };
+    $('pe-copiar').onclick = async () => {
+      lembrarNome(); const t = textoComentarios(itensMeus());
+      try { await navigator.clipboard.writeText(t); marcarEnviado(); avisar('Comentários copiados ✓'); }
+      catch (e) {
+        const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('data-strata-temp', ''); ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.append(ta); ta.select(); try { document.execCommand('copy'); marcarEnviado(); avisar('Comentários copiados ✓'); } catch (e2) { avisar('Não foi possível copiar'); } ta.remove();
+      }
+    };
+    $('pe-fechar').onclick = fecharEnviar;
+    $('pe-nome').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); $('pe-baixar').click(); } else if (e.key === 'Escape') { e.preventDefault(); fecharEnviar(); } });
+    [$('mi-enviar'), $('b-enviar-com')].forEach(b => { b.onclick = abrirEnviar; });
+    // comentários ainda não enviados: o botão de enviar aparece no canto (como o de salvar)
+    const assinaturaMeus = it => JSON.stringify(it.map(x => [x.k, x.texto]));
+    function atualizarPendente() {
+      const it = itensMeus(), e = lerLS(COM.chave, { versoes: {} }).enviado;
+      const pend = it.length > 0 && !(e && e.versao === COM.versao && e.ass === assinaturaMeus(it));
+      // o botão fica enquanto houver comentários seus; laranja enquanto houver algo não enviado, apagado depois
+      document.body.classList.toggle('com-meus', it.length > 0);
+      document.body.classList.toggle('com-pendente', pend);
+      $('b-enviar-com').querySelector('.be-n').textContent = pend ? it.length : '';
+      $('b-enviar-com').title = pend ? 'Há comentários seus ainda não enviados: clique para enviar ao professor ou autor' : 'Seus comentários já foram enviados (ou copiados). Clique para enviar de novo';
+    }
+    function marcarEnviado() {
+      const g = lerLS(COM.chave, { versoes: {} }); g.enviado = { versao: COM.versao, ass: assinaturaMeus(itensMeus()) }; gravarLS(COM.chave, g);
+      atualizarPendente();
+    }
+
+    // --- importar ---
+    [$('mi-importar'), $('pn-importar')].forEach(b => { b.onclick = () => { $('imp-arquivo').value = ''; $('imp-arquivo').click(); }; });
+    $('imp-arquivo').onchange = async () => {
+      const arqs = [...$('imp-arquivo').files]; if (!arqs.length) return;
+      let n = 0, outra = 0, ruins = 0;
+      for (const a of arqs) {
+        let d = null;
+        try {
+          const t = await a.text();
+          if (/^\s*\{/.test(t)) d = JSON.parse(t);
+          else { const s = new DOMParser().parseFromString(t, 'text/html').getElementById('strata-comentarios'); d = s && JSON.parse(s.textContent); }
+        } catch (e) { d = null; }
+        if (!d || d.strata !== 'comentarios' || !Array.isArray(d.itens)) { ruins++; continue; }
+        const f = { nome: String(d.nome || ''), data: String(d.data || ''), versao: String(d.versao || ''), itens: d.itens.filter(x => x && typeof x.texto === 'string').map(x => ({ k: +x.k || 0, pag: String(x.pag || ''), desc: String(x.desc || ''), texto: x.texto })) };
+        const i = COM.imp.findIndex(g => g.nome === f.nome && g.versao === f.versao);   // o mesmo leitor de novo: troca pelo mais novo
+        if (i >= 0) { if ((COM.imp[i].data || '') <= f.data) COM.imp[i] = f; } else COM.imp.push(f);
+        n += f.itens.length; if (f.versao !== COM.versao) outra++;
+      }
+      resolverImp(comPassos()); persistirImp();
+      abrirSumario(true); mostrarAba('comentarios'); comRedesenhar();
+      avisar(n ? n + (n === 1 ? ' comentário importado' : ' comentários importados') + (outra ? ' (' + outra + (outra === 1 ? ' arquivo' : ' arquivos') + ' de outra versão do documento)' : '') : ruins ? 'Arquivo sem comentários do Strata' : 'Nenhum comentário', 4000);
+    };
+
+    carregarCom();
+    COM_PRONTO = true;
+    contarNoPainel(); atualizarPendente();
+    (() => { let a = null; try { a = localStorage.getItem('strata-painel-aba'); } catch (e) {} if (a && a !== 'sumario') mostrarAba(a); })();
 
     if (MODO_AULA) mudarModo('aula', true);
     else if (new URLSearchParams(location.search).has('editar') || new URLSearchParams(location.search).has('novo')) mudarModo('edicao', true);
