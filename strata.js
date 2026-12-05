@@ -1867,7 +1867,8 @@
           const caixa = (x, y, w, h) => { const X0 = Math.min(fo.x, x), Y0 = Math.min(fo.y, y); fo.w = Math.max(fo.x + fo.w, x + w) - X0; fo.h = Math.max(fo.y + fo.h, y + h) - Y0; fo.x = X0; fo.y = Y0; };
           caixa(ex - 6, ey - 6, 12, 12);
           const t = textoMarca(m.dataset.texto ?? '0', cor); if (!t) continue;
-          t.className = 'mk-texto' + a; camadaHtml(c.pag).append(t); if (MK.coletor) MK.coletor.push(t);
+          t.className = 'mk-texto' + a; t.style.fontSize = '70%';   // como o \\scriptsize do LaTeX
+          camadaHtml(c.pag).append(t); if (MK.coletor) MK.coletor.push(t);
           const tw = t.offsetWidth, th = t.offsetHeight, tx = ex + 2, ty = cima ? ey - th / 2 + 2 : ey + th / 2 - 4;
           Object.assign(t.style, { left: tx + 'px', top: ty + 'px' });
           caixa(tx, ty - th / 2, tw + 4, th);

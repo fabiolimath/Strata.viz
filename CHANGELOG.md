@@ -4,7 +4,7 @@
 
 - Marcações: o botão Risco virou um combo com Risco com seta para cima e Risco com seta para baixo
   (como o `\cancelto`): o risco cruza o termo e segue em seta, proporcional ao termo, com um texto na
-  ponta (0 por padrão; fórmulas entre `$...$`).
+  ponta, menor que o texto normal, como o `\scriptsize` (0 por padrão; fórmulas entre `$...$`).
 - Desenho: ferramenta Texto. Escreva na caixa da barra (fórmulas entre `$...$`) e clique na página; a
   espessura dá o tamanho do texto. Com Selecionar, o texto se move e a caixa o edita.
 - Camadas do bloco de código: pairar na barra roxa abre um balão com uma âncora por camada criada
