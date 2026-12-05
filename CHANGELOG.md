@@ -9,6 +9,7 @@
   uma marquinha na margem.
 - Comentários ainda não enviados: um botão de enviar aparece no alto, à direita (como o de salvar),
   e some depois de enviar. Botão de apagar na caixa do comentário.
+- Enter depois do ◼ (Q.E.D.) cria um parágrafo comum abaixo, em vez de mais uma linha de equação.
 - Âncoras: as de camadas seguidas no HTML mas em linhas diferentes (como a do ◼ do Q.E.D. e a da
   última camada da linha de cima) não formam mais grupo; e as âncoras de meio de linha não aumentam
   mais a altura da linha (no ◼, a edição ficava 1 px mais alta que a leitura).

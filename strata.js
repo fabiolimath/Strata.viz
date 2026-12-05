@@ -1243,6 +1243,13 @@
       if (!(ev.target.closest && ev.target.closest('section.pagina'))) return; // Enter no editor de fórmula não é Enter no texto
       const sel = getSelection(); if (!sel.rangeCount || !sel.isCollapsed) return;
       const r = sel.getRangeAt(0), n = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement;
+      // Enter depois do ◼ (Q.E.D.): o exemplo acabou, vem um parágrafo comum (e não outra linha de equação)
+      const bq = n && n.closest(BLOCOS_L), fe = bq && bq.querySelector('.fim-exemplo');
+      if (fe) {
+        const q = document.createRange(); q.setStartBefore(fe);
+        if (fe.compareDocumentPosition(r.startContainer) & Node.DOCUMENT_POSITION_PRECEDING) q.collapse(true); else q.setEnd(r.startContainer, r.startOffset);
+        if (q.toString().includes('◼')) { ev.preventDefault(); novoParagrafo(bq, true); desenharMarcas(); return; }
+      }
       const b = n && n.closest('section.pagina div.eq, section.pagina h1, section.pagina h2, section.pagina h3, section.pagina .subtitulo');
       if (!b) return;
       // Enter no ponto antes da equação destacada: parágrafo vazio em cima, o cursor fica antes dela
