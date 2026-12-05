@@ -136,8 +136,8 @@
   <button type="button" id="b-busca" class="b-icone" title="Localizar e substituir (Ctrl+H), também no LaTeX das fórmulas" aria-label="Localizar e substituir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg></button>
   <span class="sep"></span>
   <button type="button" id="b-link" class="b-icone" title="Inserir ou editar link (Ctrl+K)" aria-label="Link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
-  <span class="combo grupo" id="c-midia"><button type="button" id="b-midia" class="b-icone" title="Imagem, vídeo e símbolos" aria-label="Imagem, vídeo e símbolos"></button><button type="button" class="combo-seta" title="Imagem, vídeo e símbolos: escolher" aria-label="Imagem, vídeo e símbolos: escolher">▾</button>
-    <span class="combo-menu" hidden=""><button type="button" id="b-imagem" title="Inserir imagem: colar, arrastar, arquivo ou link"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span>Imagem</button><button type="button" id="b-video" title="Inserir vídeo ou conteúdo embutido (YouTube, Vimeo, GeoGebra, código de incorporação)"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></span>Vídeo</button><button type="button" id="b-simbolos" title="Símbolos e caracteres especiais"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="16" font-family="Times New Roman, serif" fill="currentColor" stroke="none">Ω</text></svg></span>Símbolos</button></span></span>
+  <span class="combo grupo" id="c-midia"><button type="button" id="b-midia" class="b-icone" title="Imagem, vídeo, código e símbolos" aria-label="Imagem, vídeo, código e símbolos"></button><button type="button" class="combo-seta" title="Imagem, vídeo, código e símbolos: escolher" aria-label="Imagem, vídeo, código e símbolos: escolher">▾</button>
+    <span class="combo-menu" hidden=""><button type="button" id="b-imagem" title="Inserir imagem: colar, arrastar, arquivo ou link"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span>Imagem</button><button type="button" id="b-video" title="Inserir vídeo ou conteúdo embutido (YouTube, Vimeo, GeoGebra, código de incorporação)"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></span>Vídeo</button><button type="button" id="b-codigo" title="Inserir bloco de código: HTML, SVG e JavaScript que desenham na página (gráficos, figuras interativas)"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg></span>Código</button><button type="button" id="b-simbolos" title="Símbolos e caracteres especiais"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="16" font-family="Times New Roman, serif" fill="currentColor" stroke="none">Ω</text></svg></span>Símbolos</button></span></span>
   <button type="button" id="b-tabela" class="b-icone" title="Inserir tabela" aria-label="Inserir tabela"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.5h18M3 15h18M9 4v16M15 4v16"/></svg></button>
   <span id="c-desenho"><button type="button" id="b-desenho" class="b-icone com-emblema" title="Desenho: cada traço entra na camada em que está o cursor e aparece com ela" aria-label="Desenhar"></button></span>
   <span id="c-marcar"><button type="button" id="b-marcar" class="b-icone com-emblema" title="Marcações: destaca trechos de texto e equações. Entra na camada em que está o cursor, após o conteúdo" aria-label="Marcar"></button></span>
@@ -175,6 +175,13 @@
   <div id="pv-erro"></div>
   <div class="pmc-dica">O vídeo fica na página como um quadro (precisa de internet). Na edição, clique nele para mudar a largura ou apagar.</div>
   <div class="linha" style="justify-content:flex-end"><button type="button" id="pv-cancelar">Cancelar</button><button type="button" id="pv-ok" style="background:#2a6;color:#fff;border-color:#2a6">Inserir</button></div>
+</div>
+<div id="painel-codigo" class="painel-mini" hidden="" role="dialog" aria-label="Bloco de código">
+  <div class="linha"><b id="pc-titulo">Inserir bloco de código</b><span class="pmc-dica" style="margin-left:auto">HTML, SVG e &lt;script&gt;; no script, <code>saida</code> é o lugar do bloco</span></div>
+  <div class="pc-lados"><textarea id="pc-codigo" spellcheck="false" wrap="off" aria-label="Código"></textarea><div id="pc-previa" aria-label="Prévia"></div></div>
+  <div id="pc-erro"></div>
+  <div class="pmc-dica">Grupos e elementos com a classe <code>fragment</code> viram camadas. O código vai para o arquivo; o desenho é refeito a cada abertura. Na edição, dois cliques no bloco abrem este quadro.</div>
+  <div class="linha" style="justify-content:flex-end"><button type="button" id="pc-previa-b" title="Rodar o código de novo na prévia">Atualizar prévia</button><button type="button" id="pc-cancelar">Cancelar</button><button type="button" id="pc-ok" style="background:#2a6;color:#fff;border-color:#2a6">Inserir</button></div>
 </div>
 <div id="painel-simbolos" class="painel-mini" hidden="" role="dialog" aria-label="Símbolos">
   <div class="linha"><b>Símbolos</b><select id="ps-secao" title="Seção de símbolos"><option value="0">Gregas</option><option value="1">Operadores</option><option value="2">Relações</option><option value="3">Setas</option><option value="4">Conjuntos</option><option value="5">Texto</option></select><span class="pmc-dica" style="margin-left:auto">clique para inserir no texto</span><button type="button" id="ps-fechar" title="Fechar (Esc)">✕</button></div>
@@ -261,9 +268,42 @@
   }
   function versaoDe(main) {
     const c = main.cloneNode(true);
+    c.querySelectorAll('[data-strata-temp]').forEach(e => e.remove());
     [c, ...c.querySelectorAll('[data-comentario]')].forEach(e => e.removeAttribute('data-comentario'));
     c.removeAttribute('data-versao');
     return hashTexto(c.innerHTML.replace(/\u200B/g, '').replace(/\s+/g, ' ').trim());
+  }
+
+  // ---------- blocos de código (div.codigo) ----------
+  // <div class="codigo"><template>HTML, SVG e <script> do autor</template></div>. Ao abrir (e ao editar),
+  // o Strata põe uma cópia do conteúdo do <template> numa div.codigo-saida (data-strata-temp, não é gravada)
+  // e roda os scripts dela. No script, a variável saida (ou Strata.saida) é o lugar do desenho. Elementos com a classe fragment criados ali viram camadas.
+  function rodarCodigo(bloco) {
+    bloco.querySelectorAll(':scope > .codigo-saida').forEach(e => e.remove());
+    const t = bloco.querySelector(':scope > template'); if (!t) return null;
+    const s = document.createElement('div'); s.className = 'codigo-saida'; s.setAttribute('data-strata-temp', '');
+    const frag = t.content.cloneNode(true);
+    // os <script> da cópia saem antes de ela entrar na página (senão rodariam ao entrar, antes da hora) e
+    // voltam um a um, depois, como scripts novos, na mesma ordem
+    const pend = [...frag.querySelectorAll('script')].map(v => {
+      const n = document.createElement('script');
+      [...v.attributes].forEach(a => n.setAttribute(a.name, a.value));
+      // cada script roda numa função própria: as const e let dele não vão para a página
+      // (rodar o bloco de novo, ou ter dois blocos, não dá "já declarada"); "saida" é o lugar do bloco
+      const js = !v.src && (!v.type || /^(text|application)\/(java|ecma)script$/i.test(v.type));
+      n.textContent = js ? '(function (saida) {\n' + v.textContent + '\n}).call(window, Strata.saida);' : v.textContent;
+      const m = document.createComment(''); v.replaceWith(m);
+      return [m, n];
+    });
+    s.append(frag);
+    bloco.append(s);
+    let erro = null;
+    const pegar = e => { if (!erro) erro = e.message || String(e.error || e); };
+    window.addEventListener('error', pegar);
+    try {
+      pend.forEach(([m, n]) => { Strata.saida = s; m.replaceWith(n); });   // um <script> inline posto na página roda na hora
+    } finally { window.removeEventListener('error', pegar); }
+    return erro;
   }
 
   let mathjaxCarregado;
@@ -287,6 +327,7 @@
     // versão do documento: os comentários dos leitores valem para a versão em que foram escritos
     const mainIni = document.querySelector('main.apostila');
     var VERSAO_INICIAL = mainIni.dataset.versao || versaoDe(mainIni);
+    mainIni.querySelectorAll('div.codigo').forEach(b => { const e = rodarCodigo(b); if (e) console.warn('[strata] erro num bloco de código:', e); });
     mathjaxCarregado = carregarMathJax();
     mathjaxCarregado.catch(() => console.warn('[strata] MathJax não carregou (sem internet?)'));
 
@@ -517,11 +558,11 @@
     // tabela, vídeo e caixa de ambiente (exemplo, definição, ...) ficam numa linha própria (div.linha-objeto):
     // os pontos antes e depois deles recebem o cursor e as âncoras de camada, como na equação destacada
     const LINHA_OBJ = 'div.linha-objeto';
-    const OBJ_LINHA = 'table, div.video, div.ambiente';
+    const OBJ_LINHA = 'table, div.video, div.codigo, div.ambiente';
     const BLOCOS_L = BLOCOS + ', ' + LINHA_OBJ;
     function embrulharObjetos() {
       let mudou = false;
-      document.querySelectorAll('section.pagina table.tabela, section.pagina div.video, section.pagina div.ambiente').forEach(t => {
+      document.querySelectorAll('section.pagina table.tabela, section.pagina div.video, section.pagina div.codigo, section.pagina div.ambiente').forEach(t => {
         const pai = t.parentElement;
         if (pai.matches(LINHA_OBJ) || pai.closest('td, th, ' + BLOCOS)) return;
         const d = document.createElement('div'); d.className = 'linha-objeto';
@@ -779,7 +820,7 @@
         const fora = document.createRange(); fora.selectNodeContents(sec);
         if (frente) fora.setStart(r.startContainer, r.startOffset); else fora.setEnd(r.startContainer, r.startOffset);
         const resto = fora.cloneContents(); resto.querySelectorAll('.rodape, .notas-rodape, svg.tinta, .tinta-html, .ancora-camada').forEach(e => e.remove());
-        if (resto.textContent.replace(/[\s\u200B]/g, '') || resto.querySelector('mjx-container, img, table, div.video, div.ambiente, .marca')) return;
+        if (resto.textContent.replace(/[\s\u200B]/g, '') || resto.querySelector('mjx-container, img, table, div.video, div.codigo, div.ambiente, .marca')) return;
         const b = pontaDaPagina(viz, !frente); if (!b) return;
         viz.focus({ preventScroll: true });
         const it = itensDoBloco(b);
@@ -851,7 +892,7 @@
         const q = document.createRange(); q.selectNodeContents(p); q.collapse(false); sel.removeAllRanges(); sel.addRange(q);
         sujo(true); desenharMarcas(); return;
       }
-      const L = n.closest(LINHA_OBJ + ', td, th, caption, div.ambiente, div.video'); if (!L || !L.matches(LINHA_OBJ)) return;
+      const L = n.closest(LINHA_OBJ + ', td, th, caption, div.ambiente, div.video, div.codigo'); if (!L || !L.matches(LINHA_OBJ)) return;
       const tab = L.querySelector(':scope > table, :scope > div.ambiente'); if (!tab) return;
       ev.preventDefault();
       const antes = r.comparePoint(tab, 0) > 0;   // cursor antes da tabela
@@ -1305,7 +1346,7 @@
     function paginaVazia(sec) {
       const c = sec.cloneNode(true);
       c.querySelectorAll('.rodape, .notas-rodape, svg.tinta, .tinta-html, .ancora-camada').forEach(e => e.remove());
-      return !c.textContent.replace(/[\s\u200B]/g, '') && !c.querySelector('mjx-container, img, table, div.video, div.ambiente, .marca, hr, iframe');
+      return !c.textContent.replace(/[\s\u200B]/g, '') && !c.querySelector('mjx-container, img, table, div.video, div.codigo, div.ambiente, .marca, hr, iframe');
     }
     document.addEventListener('keydown', ev => {
       if ((ev.key !== 'Backspace' && ev.key !== 'Delete') || ev.ctrlKey || ev.metaKey || ev.altKey) return;
@@ -1592,7 +1633,7 @@
     function temConteudo(els) {
       return els.some(f => {
         const c = f.cloneNode(true); c.querySelectorAll('.marca, .ancora-camada').forEach(x => x.remove());
-        return !!c.textContent.replace(/[\s\u200B]/g, '') || !!c.querySelector('mjx-container, img, table, svg, div.video, iframe, hr');
+        return !!c.textContent.replace(/[\s\u200B]/g, '') || !!c.querySelector('mjx-container, img, table, svg, div.video, div.codigo, iframe, hr');
       });
     }
     // guarda a sobreposição no início da camada (depois da âncora e das outras sobreposições)
@@ -2942,7 +2983,7 @@
       });
       passos().forEach(p => {
         const f = p.els[0];
-        if (!(f instanceof HTMLElement) || f.classList.contains('marca')) return;
+        if (!(f instanceof HTMLElement) || f.classList.contains('marca') || f.closest('.codigo-saida')) return;
         const a = document.createElement('span');
         a.className = 'ancora-camada'; a.setAttribute('contenteditable', 'false');
         if (f.tagName === 'SPAN') a.setAttribute('draggable', 'true');
@@ -3130,7 +3171,7 @@
       const q = document.createRange(); q.setStartAfter(a); q.setEndBefore(b);
       if (q.collapsed) return true;
       const c = q.cloneContents(); c.querySelectorAll('.marca, .ancora-camada, svg.tinta, .tinta-html').forEach(x => x.remove());
-      return !c.textContent.replace(/​/g, '') && !c.querySelector('mjx-container, img, table, br, span.eq-num, span.figura, div.ambiente, div.video, iframe, video');
+      return !c.textContent.replace(/​/g, '') && !c.querySelector('mjx-container, img, table, br, span.eq-num, span.figura, div.ambiente, div.video, div.codigo, iframe, video');
     }
     // seguidas no HTML, mas em linhas diferentes: entre as duas há um elemento que não é de linha
     // (ex.: o ◼ do Q.E.D., span.fim-exemplo com display: block, logo depois da última camada da linha de cima)
@@ -3892,7 +3933,7 @@
     function selecionarImagem(im) { ISEL.img = im; posImagem(); }
     document.addEventListener('mousedown', e => {
       if (e.target.closest && e.target.closest('#img-sel')) return;
-      const im = document.body.classList.contains('editando') && e.target.closest && e.target.closest('section.pagina img, section.pagina .video');
+      const im = document.body.classList.contains('editando') && e.target.closest && e.target.closest('section.pagina img, section.pagina .video, section.pagina div.codigo');
       if (im) {
         e.preventDefault(); selecionarImagem(im);
         const sec = im.closest('section.pagina'); sec.focus({ preventScroll: true });
@@ -3904,7 +3945,7 @@
     // apagar a imagem selecionada; outra tecla tira a seleção
     document.addEventListener('keydown', e => {
       if (!ISEL.img) return;
-      if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); e.stopImmediatePropagation(); const im = ISEL.img; ISEL.img = null; posImagem(); const L = im.closest(LINHA_OBJ); (figuraDe(im) || im).remove(); if (L && !L.querySelector('table, div.video')) { const p = document.createElement('p'); p.innerHTML = '<br>'; L.replaceWith(p); cursorEm(p); } sujo(true); iconesCamada(); desenharMarcas(); }
+      if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); e.stopImmediatePropagation(); const im = ISEL.img; ISEL.img = null; posImagem(); const L = im.closest(LINHA_OBJ); (figuraDe(im) || im).remove(); if (L && !L.querySelector('table, div.video, div.codigo')) { const p = document.createElement('p'); p.innerHTML = '<br>'; L.replaceWith(p); cursorEm(p); } sujo(true); iconesCamada(); desenharMarcas(); }
       else if (!['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) { ISEL.img = null; posImagem(); }
     }, true);
     document.querySelectorAll('#img-sel .img-alca').forEach(a => {
@@ -4519,7 +4560,7 @@
         if (a.textContent !== t) a.textContent = t;
         naoEditavel(a);
       });
-      document.querySelectorAll('.apostila .video').forEach(naoEditavel);
+      document.querySelectorAll('.apostila .video, .apostila div.codigo').forEach(naoEditavel);
     }
 
     // ---------- diálogo de legenda / título / nome + label ----------
@@ -4900,6 +4941,87 @@
     $('pv-url').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inserirVideo(); } else if (e.key === 'Escape') { e.preventDefault(); fecharVideo(true); } });
     document.querySelectorAll('#painel-video button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
     document.addEventListener('mousedown', e => { const P = $('painel-video'); if (!P.hidden && !P.contains(e.target) && !e.target.closest('#c-midia')) fecharVideo(false); }, true);
+
+    // ---------- bloco de código ----------
+    const COD = { r: null, bloco: null, t: 0 };
+    const CODIGO_NOVO = [
+      '<svg viewBox="0 0 600 220" style="width:100%;max-width:600px">',
+      '  <line x1="20" y1="110" x2="580" y2="110" stroke="#888"/>',
+      '</svg>',
+      '<script>',
+      '  // saida é o lugar deste bloco; cada <g class="fragment"> é uma camada',
+      '  const svg = saida.querySelector("svg"), ns = "http://www.w3.org/2000/svg";',
+      '  const curva = (f, cor) => {',
+      '    let d = "";',
+      '    for (let i = 0; i <= 400; i++) { const x = i / 400 * 4 * Math.PI; d += (i ? "L" : "M") + (20 + x / (4 * Math.PI) * 560).toFixed(1) + "," + (110 - 80 * f(x)).toFixed(1); }',
+      '    const g = document.createElementNS(ns, "g"); g.setAttribute("class", "fragment");',
+      '    const p = document.createElementNS(ns, "path"); p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", cor); p.setAttribute("stroke-width", 3);',
+      '    g.append(p); svg.append(g);',
+      '  };',
+      '  curva(Math.sin, "#3333cc");',
+      '  curva(x => Math.sin(2 * x) / 2, "#ff8000");',
+      '</' + 'script>'
+    ].join('\n');
+    function abrirCodigo(bloco) {
+      COD.bloco = bloco || null;
+      if (!bloco) { const r = faixaAtual(); if (!r) return avisar('Clique no texto'); COD.r = r.cloneRange(); }
+      const t = bloco && bloco.querySelector(':scope > template');
+      $('pc-codigo').value = t ? t.innerHTML.replace(/^\n+/, '') : CODIGO_NOVO;
+      $('pc-titulo').textContent = bloco ? 'Editar bloco de código' : 'Inserir bloco de código';
+      $('pc-ok').textContent = bloco ? 'Aplicar' : 'Inserir';
+      $('painel-codigo').hidden = false;
+      previaCodigo();
+      $('pc-codigo').focus(); $('pc-codigo').setSelectionRange(0, 0); $('pc-codigo').scrollTop = 0;
+    }
+    function fecharCodigo(voltar) {
+      $('painel-codigo').hidden = true; $('pc-previa').innerHTML = ''; clearTimeout(COD.t);
+      if (voltar && !COD.bloco && COD.r && COD.r.startContainer.isConnected) { const sec = noDe(COD.r.startContainer).closest('section.pagina'); if (sec) sec.focus({ preventScroll: true }); const s = getSelection(); s.removeAllRanges(); s.addRange(COD.r); }
+    }
+    async function tipografarSaida(b) {
+      const s = b.querySelector(':scope > .codigo-saida');
+      if (s && window.MathJax && MathJax.typesetPromise && /\\[(\[]|\$/.test(s.textContent)) { try { await MathJax.typesetPromise([s]); } catch (e) {} }
+    }
+    function previaCodigo() {
+      const P = $('pc-previa'); P.innerHTML = '';
+      const b = document.createElement('div'); b.className = 'codigo';
+      const t = document.createElement('template'); t.innerHTML = $('pc-codigo').value; b.append(t); P.append(b);
+      const erro = rodarCodigo(b);
+      $('pc-erro').textContent = erro ? 'Erro no script: ' + erro : '';
+      tipografarSaida(b);
+    }
+    function aplicarCodigo() {
+      const cod = $('pc-codigo').value.trim();
+      if (!cod) return fecharCodigo(true);
+      let b = COD.bloco;
+      if (b && !b.isConnected) b = null;
+      if (!b) {
+        const r = COD.r; fecharCodigo(true); if (!r || !r.startContainer.isConnected) return;
+        b = document.createElement('div'); b.className = 'codigo'; b.setAttribute('contenteditable', 'false');
+        b.append(document.createElement('template'));
+        if (!inserirBloco(b, r)) return;
+        const nx = b.nextElementSibling; if (nx) { b.closest('section.pagina').focus({ preventScroll: true }); cursorEm(nx); }
+      } else fecharCodigo(false);
+      b.querySelector(':scope > template').innerHTML = '\n' + cod + '\n';
+      const erro = rodarCodigo(b); if (erro) avisar('Erro no script do bloco: ' + erro);
+      tipografarSaida(b);
+      embrulharObjetos(); lerCursor(); contarCamadas(); iconesCamada(); sujo(true); desenharMarcas(); posImagem();
+    }
+    $('b-codigo').onclick = () => $('painel-codigo').hidden ? abrirCodigo(null) : fecharCodigo(true);
+    $('pc-ok').onclick = aplicarCodigo;
+    $('pc-cancelar').onclick = () => fecharCodigo(true);
+    $('pc-previa-b').onclick = previaCodigo;
+    $('pc-codigo').addEventListener('input', () => { clearTimeout(COD.t); COD.t = setTimeout(previaCodigo, 700); });
+    $('pc-codigo').addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); fecharCodigo(true); }
+      else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); aplicarCodigo(); }
+      else if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); document.execCommand('insertText', false, '  '); }
+    });
+    document.querySelectorAll('#painel-codigo button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+    // dois cliques num bloco de código (na edição) abrem o código
+    document.addEventListener('dblclick', e => {
+      const b = document.body.classList.contains('editando') && e.target.closest && e.target.closest('section.pagina div.codigo');
+      if (b) { e.preventDefault(); ISEL.img = null; posImagem(); abrirCodigo(b); }
+    });
 
     // ---------- símbolos ----------
     function fecharSimbolos() { $('painel-simbolos').hidden = true; }

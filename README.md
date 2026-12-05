@@ -150,6 +150,16 @@ salva como `novo_documento.html`.
   (Teorema 1, (3), Figura 2); label inexistente vira ??.
 - **Vídeo / conteúdo embutido**: `<div class="video"><iframe src="..."></iframe></div>`
   (16:9; largura em % com `style="width: 60%"`).
+- **Bloco de código** (gráficos e figuras feitos por programa):
+  `<div class="codigo"><template>HTML, SVG e <script></template></div>`. Ao
+  abrir, o Strata copia o conteúdo do `<template>` para uma
+  `div.codigo-saida` (não gravada) e roda os scripts; no script, a variável
+  `saida` (ou `Strata.saida`) é esse lugar, e cada script roda numa função
+  própria (as `const` não vazam para a página). Elementos com a classe
+  `fragment` criados ali (como `<g class="fragment">` num SVG) viram camadas.
+  O SVG com `class="grafico"` usa as classes `eixo`, `alvo` e `soma`. No
+  editor: combo de mídia → Código (código à esquerda, prévia à direita);
+  dois cliques no bloco reabrem o código. Exemplo: a 2ª página do Exemplo 3.
 - **Links internos**: `<a href="#id">` para títulos; para itens numerados, `a.ref` (acima).
 - **Cores do texto**: `rotulo` (laranja), `cor-azul`, `cor-vermelho`,
   `cor-verde`, `cor-roxo`. Cor de uma fórmula:
