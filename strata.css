@@ -95,10 +95,10 @@ body.editando .apostila span.eq-linha { display: block; text-indent: 0; }
 body.editando .apostila span.linha-eq::before { content: "\A"; white-space: pre; }   /* quebra a linha antes da camada; o resto do bloco segue depois dela, como na leitura */
 body.editando .apostila span.linha-eq > .ancora-camada { width: 3px; height: 1.15em; margin: -.3em 11px -.3em -14px; vertical-align: .1em; }   /* na margem, sem ocupar lugar na linha */
 body.editando .apostila mjx-container[display="true"] { display: inline-block !important; width: 100%; vertical-align: top; margin: 0 !important; }
-.apostila svg.grafico { width: 100%; height: auto; display: block; margin: .3em 0 .6em; }
-.apostila .grafico .eixo { stroke: #888; stroke-width: 1.5; }
-.apostila .grafico .alvo { stroke: var(--tinta); stroke-width: 2.5; fill: none; }
-.apostila .grafico .soma { fill: none; stroke-width: 2.2; }
+.apostila svg.grafico, #pc-previa svg.grafico { width: 100%; height: auto; display: block; margin: .3em 0 .6em; }
+.apostila .grafico .eixo, #pc-previa .grafico .eixo { stroke: #888; stroke-width: 1.5; }
+.apostila .grafico .alvo, #pc-previa .grafico .alvo { stroke: var(--tinta); stroke-width: 2.5; fill: none; }
+.apostila .grafico .soma, #pc-previa .grafico .soma { fill: none; stroke-width: 2.2; }
 .apostila table.tabela { border-collapse: collapse; margin: .3em auto .8em; color: var(--tinta); font-size: .85em; }
 .apostila table.tabela th, .apostila table.tabela td { border: 1px solid #bbb; padding: .2em .55em; text-align: center; font-weight: normal; }
 .apostila table.tabela th { color: var(--laranja); }
@@ -123,6 +123,8 @@ body.editando .apostila div.linha-objeto > div.ambiente { flex: 1 1 auto; min-wi
 /* caixa: os pontos antes e depois ficam logo fora das bordas (o vão compensa a margem negativa) */
 body.editando .apostila div.linha-objeto:has(> div.ambiente) { margin: .5em -4px .8em; gap: 4px; clear: both; }
 body.editando .apostila div.linha-objeto > div.video { flex: none; }
+body.editando .apostila div.linha-objeto > div.codigo { flex: none; margin-top: 0; margin-bottom: 0; }
+body.editando .apostila div.linha-objeto:has(> div.codigo) { margin: .6em 0; }
 body.editando .apostila div.linha-objeto > .ancora-camada, body.editando .apostila div.linha-objeto > .marca, body.editando .apostila div.linha-objeto > span.fragment { flex: none; margin-top: .3em; }
 #painel-tabela { width: min(360px, calc(100vw - 32px)); }
 #painel-tabela input[type=number] { width: 64px; font: inherit; padding: 4px 6px; border: 1px solid #bbb; border-radius: 4px; }
@@ -616,7 +618,7 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro .apostila mjx-container [stroke="blue"] { stroke: #8fa0ff; }
   html.strata-escuro .apostila mjx-container [fill="red"] { fill: #ff6b6b; }
   html.strata-escuro .apostila mjx-container [stroke="red"] { stroke: #ff6b6b; }
-  html.strata-escuro .apostila .grafico .eixo { stroke: #8a8d96; }
+  html.strata-escuro .apostila .grafico .eixo, html.strata-escuro #pc-previa .grafico .eixo { stroke: #8a8d96; }
   html.strata-escuro .apostila table.tabela th, html.strata-escuro .apostila table.tabela td { border-color: #555; }
   /* marcações: o marca-texto clareia (screen) em vez de escurecer (multiply) */
   html.strata-escuro .apostila svg.tinta { mix-blend-mode: screen; }
@@ -887,3 +889,27 @@ body.editando .apostila .video iframe { pointer-events: none; }
 #barra #barra-tabela .tab-cores { gap: 4px; }
 #barra #barra-tabela .tab-cores .pt-pos { width: 32px; height: 32px; border-radius: 5px; }
 #barra #barra-tabela .tab-cores .pt-pos svg { width: 20px; height: 20px; stroke-width: 1.8; }
+
+/* ---------- bloco de código (div.codigo): o desenho fica na div.codigo-saida, refeita a cada abertura ---------- */
+.apostila div.codigo { display: flow-root; width: 100%; max-width: 100%; margin: .6em auto; text-align: center; box-sizing: border-box; }
+/* a largura vem das alças (style="width: 60%"); o SVG com width 100% acompanha */
+body.editando .apostila div.codigo { position: relative; }
+body.editando .apostila .codigo-saida[data-camadas]::before { content: ''; position: absolute; left: -7px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: #8e3fd0; }
+body.editando .apostila .codigo-saida[data-camadas]::after { content: attr(data-camadas); position: absolute; left: -5.5px; top: -1.3em; transform: translateX(-50%); font: 600 11px system-ui, sans-serif; color: #8e3fd0; }
+body.editando.ancoras-recolhidas .apostila .codigo-saida[data-camadas]::before, body.editando.ancoras-recolhidas .apostila .codigo-saida[data-camadas]::after { display: none; }
+.apostila div.codigo > template { display: none; }
+.apostila .codigo-saida svg, #pc-previa svg { max-width: 100%; height: auto; }
+body.editando .apostila div.codigo { outline: 1px dashed #c8c8c8; outline-offset: 3px; border-radius: 4px; cursor: pointer; }
+body.editando .apostila div.codigo:hover { outline-color: #ff9a3c; }
+#painel-codigo { left: 50%; top: 64px; transform: translateX(-50%); width: min(1000px, calc(100vw - 32px)); z-index: 76; }
+#painel-codigo .pc-lados { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 6px 0; }
+#pc-codigo { font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; height: min(52vh, 480px); resize: vertical; box-sizing: border-box; width: 100%; padding: 8px; border: 1px solid #bbb; border-radius: 5px; tab-size: 2; white-space: pre; }
+#pc-previa { height: min(52vh, 480px); overflow: auto; border: 1px solid #ddd; border-radius: 5px; background: var(--fundo, #fff); color: var(--tinta, #000); padding: 8px; box-sizing: border-box; font-family: 'Times New Roman', serif; }
+#pc-erro { color: #c00; font-size: 13px; min-height: 1em; }
+#painel-codigo code { font-size: 12px; background: #f2f2f4; padding: 0 3px; border-radius: 3px; }
+#painel-codigo .pmc-dica { color: #666; font-size: 13px; }
+@media (max-width: 760px) { #painel-codigo .pc-lados { grid-template-columns: 1fr; } }
+html.strata-escuro #pc-codigo { background: var(--ui-fundo2); color: var(--ui-texto); border-color: var(--ui-borda); }
+html.strata-escuro #painel-codigo code { background: var(--ui-fundo2); color: var(--ui-texto); }
+html.strata-escuro #painel-codigo .pmc-dica { color: var(--ui-suave); }
+html.strata-escuro body.editando .apostila div.codigo { outline-color: #555; }

@@ -2,6 +2,11 @@
 
 ## Próxima versão
 
+- Bloco de código (`div.codigo` com um `<template>`): HTML, SVG e JavaScript que desenham na página a
+  cada abertura; o que o código cria não é gravado, e os elementos com a classe `fragment` viram
+  camadas. No editor, combo de mídia → Código, com prévia; dois cliques no bloco reabrem o código.
+  Um bloco novo já entra como camada (o fundo desenhado fora de `.fragment` aparece nela).
+  O Exemplo 3 ganhou uma 2ª página com as somas parciais da série de Fourier da onda quadrada.
 - Site e README no estado atual: nova seção Comentários das camadas, versão do autor e versão para
   leitores em "Começar e publicar", menu e atalhos atualizados; animação nova do modo leitura (setas
   pelas camadas, clique no texto, comentário) e capturas refeitas da apresentação, das camadas e do
