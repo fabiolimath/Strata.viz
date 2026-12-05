@@ -7,6 +7,11 @@
   apresentação, comentário do leitor (só no navegador), que sai num arquivo pelo menu ☰ → Enviar
   comentários… e entra no documento do autor por Importar comentários…. Camadas comentadas ganham
   uma marquinha na margem.
+- Comentários ainda não enviados: um botão de enviar aparece no alto, à direita (como o de salvar),
+  e some depois de enviar. Botão de apagar na caixa do comentário.
+- Âncoras: as de camadas seguidas no HTML mas em linhas diferentes (como a do ◼ do Q.E.D. e a da
+  última camada da linha de cima) não formam mais grupo; e as âncoras de meio de linha não aumentam
+  mais a altura da linha (no ◼, a edição ficava 1 px mais alta que a leitura).
 - Versão do documento: ao salvar, o `<main>` recebe `data-versao` (assinatura do conteúdo). Os
   comentários dos leitores valem para a versão em que foram escritos.
 - O Sumário virou Painel de navegação, com as abas Sumário, Comentários e Páginas (miniaturas

@@ -101,6 +101,7 @@
   <div class="pn-aba" data-aba="paginas" hidden><label class="pn-mini-op"><input type="checkbox" id="pn-miniaturas"> Miniaturas</label><ol id="pn-paginas"></ol></div>
 </nav>
 <div id="modos">
+  <button type="button" id="b-enviar-com" title="Há comentários seus ainda não enviados: clique para enviar ao professor ou autor" aria-label="Enviar comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"></path><path d="M21 3l-7 18-4-7-7-4z"></path></svg><span class="be-n"></span></button>
   <button type="button" id="b-salvar" title="Salvar (Ctrl+S): há alterações não salvas" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M8 3v5h7V3"></path><rect x="7" y="13" width="10" height="6" rx="1"></rect></svg></button>
   <button type="button" id="b-novo" title="Novo documento: abre, numa nova aba, uma página em branco com o mesmo editor" aria-label="Novo documento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8l5 5v6"></path><path d="M13 3v5h5"></path><path d="M5 3v18h8"></path><path d="M18 16v6M15 19h6"></path></svg></button>
   <button type="button" id="b-tema" title="Tema claro (clique para o escuro; só nesta tela, o arquivo não muda)" aria-label="Tema claro ou escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></button>
@@ -218,7 +219,7 @@
 <button type="button" id="b-x-legenda" hidden="" title="Excluir a legenda" aria-label="Excluir a legenda">×</button>
 <div id="img-sel" hidden=""><span class="img-alca" data-canto="nw"></span><span class="img-alca" data-canto="ne"></span><span class="img-alca" data-canto="sw"></span><span class="img-alca" data-canto="se"></span><span id="img-tam"></span><button type="button" id="img-legenda" class="b-add-leg" title="Adicionar legenda (Figura n: ...)" aria-label="Adicionar legenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="15" height="10" rx="1"/><path d="M3 17h9M3 21h6M19 15v7M15.5 18.5h7"/></svg></button></div>
 <div id="caixa-coment" hidden="" role="region" aria-label="Comentário da camada">
-  <div class="cc-topo"><b id="cc-titulo"></b><span id="cc-desc"></span><span class="cc-vao"></span><button type="button" id="cc-enviar" title="Baixa um arquivo com os seus comentários, para mandar ao professor ou autor">Enviar…</button><button type="button" id="cc-fechar" title="Fechar (Esc)" aria-label="Fechar">×</button></div>
+  <div class="cc-topo"><b id="cc-titulo"></b><span id="cc-desc"></span><span class="cc-vao"></span><button type="button" id="cc-apagar" title="Apagar este comentário" aria-label="Apagar este comentário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"></path></svg></button><button type="button" id="cc-fechar" title="Fechar (Esc)" aria-label="Fechar">×</button></div>
   <div id="cc-outros"></div>
   <textarea id="cc-texto" rows="3" spellcheck="true"></textarea>
   <div id="cc-nota"></div>
@@ -3078,6 +3079,14 @@
       const c = q.cloneContents(); c.querySelectorAll('.marca, .ancora-camada, svg.tinta, .tinta-html').forEach(x => x.remove());
       return !c.textContent.replace(/​/g, '') && !c.querySelector('mjx-container, img, table, br, span.eq-num, span.figura, div.ambiente, div.video, iframe, video');
     }
+    // seguidas no HTML, mas em linhas diferentes: entre as duas há um elemento que não é de linha
+    // (ex.: o ◼ do Q.E.D., span.fim-exemplo com display: block, logo depois da última camada da linha de cima)
+    function quebraEntre(a, b) {
+      const q = document.createRange(); q.setStartBefore(a); q.setEndAfter(b);
+      const c = q.commonAncestorContainer;
+      for (const x of [a, b]) for (let e = x.parentElement; e && e !== c; e = e.parentElement) if (!getComputedStyle(e).display.startsWith('inline')) return true;
+      return false;
+    }
     function agruparAncoras() {
       document.querySelectorAll('.apostila .ancora-camada.em-grupo, .apostila .ancora-camada.no-grupo').forEach(a => a.classList.remove('em-grupo', 'no-grupo'));
       GRUPOS.lista = []; GRUPOS.de = new Map(); GRUPOS.cache = null;
@@ -3086,7 +3095,7 @@
         let g = null;
         as.forEach((a, i) => {
           const ant = as[i - 1];
-          if (g && ant && blocoDaAncora(ant) === blocoDaAncora(a) && nadaEntre(ant, a)) g.push(a);
+          if (g && ant && blocoDaAncora(ant) === blocoDaAncora(a) && nadaEntre(ant, a) && !quebraEntre(ant, a)) g.push(a);
           else { g = [a]; GRUPOS.lista.push(g); }
         });
         for (const g of GRUPOS.lista) {
@@ -5215,6 +5224,7 @@
       if (Object.keys(atual).length) g.versoes[COM.versao] = atual; else delete g.versoes[COM.versao];
       if (COM.nome) g.nome = COM.nome;
       gravarLS(COM.chave, g);
+      if (COM_PRONTO) atualizarPendente();
     }
     function persistirImp() {
       gravarLS(COM.chaveImp, COM.imp.map(f => ({ nome: f.nome, data: f.data, versao: f.versao, itens: f.itens.map(({ k, pag, desc, texto }) => ({ k, pag, desc, texto })) })));
@@ -5223,8 +5233,10 @@
     function comNovaVersao(v) {
       if (!v || v === COM.versao) return;
       const g = lerLS(COM.chave, { versoes: {} }); if (g.versoes) delete g.versoes[COM.versao]; gravarLS(COM.chave, g);
+      const enviados = !document.body.classList.contains('com-pendente');
       COM.versao = v; const m = mainEl(); if (m) m.dataset.versao = v;
       persistirMeus();
+      if (enviados && itensMeus().length) marcarEnviado();   // já enviados continuam enviados na versão nova
       const ps = comPassos();
       COM.imp.forEach(f => {
         if (!f.itens.some(it => it.el)) return;
@@ -5288,9 +5300,9 @@
       ta.placeholder = editando ? 'Comentário do documento sobre esta camada (todos veem)' : 'Sua dúvida ou comentário sobre esta camada';
       $('cc-nota').textContent = lendo ? 'Modo leitura: só para ver. Para escrever, use o modo apresentação.'
         : editando ? 'Comentário do documento: fica gravado no arquivo e todos veem.'
-        : 'Só você vê: fica neste navegador. Para mandar ao professor, use Enviar.';
+        : 'Só você vê: fica neste navegador. Para mandar ao professor, use o botão laranja de enviar, no alto à direita.';
       ta.hidden = lendo;
-      $('cc-enviar').hidden = editando || lendo;
+      $('cc-apagar').hidden = lendo || !ta.value;
       posCaixa();
     }
     // a caixa tem a largura da página e fica encostada embaixo; o contador sobe se ficar por cima dela
@@ -5330,6 +5342,8 @@
       e.stopPropagation();   // as teclas são do texto do comentário, não do editor nem da apresentação
       if (e.key === 'Escape') { e.preventDefault(); abrirCaixa(false); }
     });
+    $('cc-apagar').addEventListener('mousedown', e => e.preventDefault());
+    $('cc-apagar').onclick = () => { const ta = $('cc-texto'); ta.value = ''; ta.dispatchEvent(new Event('input')); ta.focus({ preventScroll: true }); };
     $('cc-texto').addEventListener('input', () => {
       const a = comAtual(); if (!a || a.el !== COM.el) return;
       const t = $('cc-texto').value.replace(/\s+$/, '');
@@ -5339,6 +5353,7 @@
         clearTimeout(COM.tg); COM.tg = setTimeout(persistirMeus, 400);
       }
       $('b-coment').classList.toggle('tem', temComent(a.el, a.ps));
+      $('cc-apagar').hidden = !$('cc-texto').value;
       clearTimeout(COM.tr); COM.tr = setTimeout(() => { comMarcas(); if (abaAtiva() === 'comentarios') renderListaCom(); contarNoPainel(); }, 300);
     });
     // na edição, a camada atual muda com o cursor, a âncora selecionada e a ferramenta
@@ -5590,20 +5605,33 @@
     $('pe-baixar').onclick = () => {
       lembrarNome(); const it = itensMeus(); if (!it.length) return;
       const slug = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_').replace(/^_+|_+$/g, '');
+      marcarEnviado();
       baixar(arquivoComentarios(it), 'comentarios-' + slug(nomeDoc()) + (COM.nome ? '-' + slug(COM.nome) : '') + '.html');
       fecharEnviar(); avisar('Arquivo de comentários baixado ✓');
     };
     $('pe-copiar').onclick = async () => {
       lembrarNome(); const t = textoComentarios(itensMeus());
-      try { await navigator.clipboard.writeText(t); avisar('Comentários copiados ✓'); }
+      try { await navigator.clipboard.writeText(t); marcarEnviado(); avisar('Comentários copiados ✓'); }
       catch (e) {
         const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('data-strata-temp', ''); ta.style.cssText = 'position:fixed;opacity:0';
-        document.body.append(ta); ta.select(); try { document.execCommand('copy'); avisar('Comentários copiados ✓'); } catch (e2) { avisar('Não foi possível copiar'); } ta.remove();
+        document.body.append(ta); ta.select(); try { document.execCommand('copy'); marcarEnviado(); avisar('Comentários copiados ✓'); } catch (e2) { avisar('Não foi possível copiar'); } ta.remove();
       }
     };
     $('pe-fechar').onclick = fecharEnviar;
     $('pe-nome').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); $('pe-baixar').click(); } else if (e.key === 'Escape') { e.preventDefault(); fecharEnviar(); } });
-    [$('mi-enviar'), $('pn-enviar'), $('cc-enviar')].forEach(b => { b.onclick = abrirEnviar; });
+    [$('mi-enviar'), $('pn-enviar'), $('b-enviar-com')].forEach(b => { b.onclick = abrirEnviar; });
+    // comentários ainda não enviados: o botão de enviar aparece no canto (como o de salvar)
+    const assinaturaMeus = it => JSON.stringify(it.map(x => [x.k, x.texto]));
+    function atualizarPendente() {
+      const it = itensMeus(), e = lerLS(COM.chave, { versoes: {} }).enviado;
+      const pend = it.length > 0 && !(e && e.versao === COM.versao && e.ass === assinaturaMeus(it));
+      document.body.classList.toggle('com-pendente', pend);
+      $('b-enviar-com').querySelector('.be-n').textContent = pend ? it.length : '';
+    }
+    function marcarEnviado() {
+      const g = lerLS(COM.chave, { versoes: {} }); g.enviado = { versao: COM.versao, ass: assinaturaMeus(itensMeus()) }; gravarLS(COM.chave, g);
+      atualizarPendente();
+    }
 
     // --- importar ---
     [$('mi-importar'), $('pn-importar')].forEach(b => { b.onclick = () => { $('imp-arquivo').value = ''; $('imp-arquivo').click(); }; });
@@ -5630,7 +5658,7 @@
 
     carregarCom();
     COM_PRONTO = true;
-    contarNoPainel();
+    contarNoPainel(); atualizarPendente();
     (() => { let a = null; try { a = localStorage.getItem('strata-painel-aba'); } catch (e) {} if (a && a !== 'sumario') mostrarAba(a); })();
 
     if (MODO_AULA) mudarModo('aula', true);

@@ -93,7 +93,7 @@ html, body { background: var(--mesa); margin: 0; }
 body.editando .apostila span.eq-linha { display: block; text-indent: 0; }
 /* camada em linha que começa numa equação destacada: no modo edição, a camada é a linha da equação, com a âncora na margem */
 body.editando .apostila span.linha-eq::before { content: "\A"; white-space: pre; }   /* quebra a linha antes da camada; o resto do bloco segue depois dela, como na leitura */
-body.editando .apostila span.linha-eq > .ancora-camada { width: 3px; height: 1.15em; margin: 0 11px 0 -14px; vertical-align: -.2em; }   /* na margem, sem ocupar lugar na linha */
+body.editando .apostila span.linha-eq > .ancora-camada { width: 3px; height: 1.15em; margin: -.3em 11px -.3em -14px; vertical-align: .1em; }   /* na margem, sem ocupar lugar na linha */
 body.editando .apostila mjx-container[display="true"] { display: inline-block !important; width: 100%; vertical-align: top; margin: 0 !important; }
 .apostila svg.grafico { width: 100%; height: auto; display: block; margin: .3em 0 .6em; }
 .apostila .grafico .eixo { stroke: #888; stroke-width: 1.5; }
@@ -168,6 +168,11 @@ body.editando .apostila .duas-colunas { outline: 1px dashed #ffb366; outline-off
 #modos #b-salvar { display: none; background: #2a6; border-color: #2a6; color: #fff; }
 #modos #b-salvar:hover { background: #239a58; }
 body.sujo #modos #b-salvar { display: inline-flex; }
+#modos #b-enviar-com { display: none; position: relative; background: #ff8000; border-color: #ff8000; color: #fff; }
+#modos #b-enviar-com:hover { background: #e67300; }
+body.com-pendente #modos #b-enviar-com { display: inline-flex; }
+#modos #b-enviar-com .be-n { position: absolute; right: -5px; top: -6px; min-width: 15px; height: 15px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; background: #fff; color: #c25e00; border: 1px solid #ff8000; font: 700 10px/13px system-ui, sans-serif; }
+#modos #b-enviar-com .be-n:empty { display: none; }
 #modos .sep { width: 1px; height: 24px; background: #ccc; margin: 0 2px; display: none; }
 body.sujo #modos .sep { display: block; }
 /* modos: coluna flutuante à direita, sempre no mesmo lugar (leitura, apresentação, edição) */
@@ -253,6 +258,10 @@ body.editando #passos > :not(#b-coment) { display: none; }
 #caixa-coment .cc-vao { flex: 1; }
 #caixa-coment button { font: inherit; font-size: 13px; border: 1px solid #ccc; background: #fff; border-radius: 5px; padding: 2px 9px; cursor: pointer; flex: none; }
 #caixa-coment button:hover { background: #eef; }
+#caixa-coment #cc-apagar { border: 0; padding: 0 4px; color: #888; display: inline-flex; align-items: center; }
+#caixa-coment #cc-apagar[hidden] { display: none; }
+#caixa-coment #cc-apagar:hover { color: #d01c1c; background: none; }
+#caixa-coment #cc-apagar svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 #caixa-coment #cc-fechar { border: 0; font-size: 18px; line-height: 1; padding: 0 4px; color: #888; }
 #cc-outros .cc-outro { white-space: pre-wrap; overflow-wrap: anywhere; padding: 2px 0 2px 7px; border-left: 3px solid #1b8a3a; margin: 0 0 5px; max-height: 6.5em; overflow-y: auto; }
 #cc-outros .cc-outro.doc { border-left-color: #3333cc; }
@@ -434,7 +443,9 @@ body.editando .apostila .fragment:not(span):not(.marca) { position: relative; }
 body.editando .apostila .ancora-camada { --linha: #ff8000; display: inline-block; box-sizing: border-box; padding: 0; border: 0; border-radius: 1px;
   background: var(--linha); color: var(--linha); user-select: none; text-indent: 0; cursor: pointer; }
 body.editando .apostila .ancora-camada > svg { display: none; }
-body.editando .apostila span.fragment > .ancora-camada { width: 2px; height: 1.15em; margin: 0 -1px; vertical-align: -.2em; }
+/* margens de cima e de baixo negativas (e vertical-align compensado): a âncora fica no mesmo lugar, mas não aumenta
+   a altura da linha (numa linha de letra maior ou mais apertada, como a do ◼, a edição ficava mais alta que a leitura) */
+body.editando .apostila span.fragment > .ancora-camada { width: 2px; height: 1.15em; margin: -.3em -1px; vertical-align: .1em; }
 body.editando .apostila .fragment:not(span) > .ancora-camada { position: absolute; width: 3px; top: 0; bottom: 0; left: -14px; margin: 0; }
 body.editando .apostila .fragment:not(span) > .ancora-camada::before { content: ""; position: absolute; inset: -2px -5px; }   /* área de clique maior */
 body.editando .apostila table.fragment { position: relative; }
@@ -613,6 +624,7 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #painel-marca button.ativo, html.strata-escuro #painel-desenho button.ativo, html.strata-escuro #barra .barra-ferr button.ativo, html.strata-escuro #editor-eq .ee-cor.ativo,
   html.strata-escuro #barra .combo-menu button.ativo, html.strata-escuro #barra .combo-menu button.ativo-fmt {
     background: var(--ui-ativo); border-color: #ff9a3c; color: #ffc48a; }
+  html.strata-escuro #modos #b-enviar-com { background: #ff9a3c !important; border-color: #ff9a3c !important; color: #1a1c21; }
   html.strata-escuro #modos #b-salvar, html.strata-escuro #ee-aplicar, html.strata-escuro #pm-ok { background: #2a6 !important; border-color: #2a6 !important; color: #fff; }
   html.strata-escuro #aviso { background: #eceae6; color: #1b1b1b; }
   html.strata-escuro   html.strata-escuro #barra #b-camada { color: #ff9a3c; }
