@@ -154,10 +154,13 @@ salva como `novo_documento.html`.
   Comentários e Páginas. O sumário é montado sozinho com os `<h1>`, `<h2>` e os
   `<h3>` que começam com "Exemplo"; Páginas lista as páginas pelo número, com
   miniaturas opcionais.
-- **Comentários das camadas**: o botão ao lado do contador (`◀ 3/12 ▶`) abre uma
+- **Botões de camada** (`◀ 3/12 ▶`, embaixo à direita) nos três modos: na apresentação
+  mostram as camadas; na edição levam o ponto de inserção à âncora seguinte ou anterior;
+  na leitura escolhem a camada, que pisca no texto (com as sobreposições).
+- **Comentários das camadas**: o botão ao lado do contador abre uma
   caixa na base da tela para a camada atual, que acompanha as setas. Na edição, o
   comentário é do documento: vai para `data-comentario` no primeiro elemento da
-  camada (o de antes da 1ª camada, no `<main>`) e todos o veem. Na apresentação, o
+  camada (o de antes da 1ª camada, no `<main>`) e todos o veem. Na apresentação e na leitura, o
   comentário é do leitor: fica só no navegador, preso à versão do documento, e sai
   pelo menu ☰ → **Enviar comentários…** num arquivo pequeno, que abre no navegador
   e que o autor abre com **Importar comentários…**. Ao salvar, o `<main>` recebe

@@ -1631,6 +1631,7 @@
       const f = camadaDe(m); return !f || f.classList.contains('visivel');
     }
     var NUM_OK = false;   // a numeração (mais abaixo) já pode rodar
+    var PISCA_SOBRE = null;   // sobreposições a piscar no próximo desenho (camada escolhida no modo leitura)
     function desenharMarcas(novas) {
       // a âncora da camada em que a ferramenta está inserindo fica destacada
       const af = FERR.tipo && FERR.camada && FERR.camada.isConnected && passoDe(FERR.camada), aaf = af && af.els[0].querySelector(':scope > .ancora-camada');
@@ -1660,6 +1661,7 @@
       for (const m of lista) {
         if (!marcaAtiva(m)) continue;
         const f = camadaDe(m), anima = !!(novas && f && novas.has(f));
+        if (!anima && PISCA_SOBRE && PISCA_SOBRE.has(m)) { MK.coletor = []; desenharUma(m, false, estado(m)); MK.coletor.forEach(e => e.classList.add('sobre-pisca')); MK.coletor = null; continue; }
         if (!anima) { desenharUma(m, false, estado(m)); continue; }
         MK.coletor = []; desenharUma(m, true, estado(m));
         const t = atrasos.get(f) || 0, el = MK.coletor; MK.coletor = null;
@@ -5263,8 +5265,8 @@
       const modo = modoAtual();
       if (modo === 'aula') { const k = AULA.k; return { k, el: elDoIndice(k, AULA.passos), ps: AULA.passos }; }
       if (modo !== 'edicao') {   // leitura: a camada escolhida no painel ou na marquinha (só para ver)
-        const ps = comPassos(), k = COM.sel ? indiceDe(COM.sel, ps) : -1;
-        return k < 0 ? null : { k, el: elDoIndice(k, ps), ps };
+        const ps = comPassos(), k = Math.max(0, COM.sel ? indiceDe(COM.sel, ps) : 0);
+        return { k, el: elDoIndice(k, ps), ps };
       }
       const ps = comPassos();
       let f = null;
@@ -5285,11 +5287,11 @@
       if (!COM_PRONTO) return;
       const a = comAtual(), b = $('b-coment');
       b.classList.toggle('tem', !!a && temComent(a.el, a.ps));
+      if (a && !emAula()) $('contador').textContent = a.k + ' / ' + a.ps.length;
       if (COM.aberto && a) renderCaixa(a);
     }
     function renderCaixa(a) {
-      const editando = modoAtual() === 'edicao', lendo = modoAtual() === 'leitura';
-      $('caixa-coment').classList.toggle('so-ver', lendo);
+      const editando = modoAtual() === 'edicao', lendo = false;   // na leitura, como na apresentação
       const n = a.ps.length;
       $('cc-titulo').textContent = a.k ? 'Camada ' + a.k + ' de ' + n : (editando ? 'Documento (fora das camadas)' : 'Documento (antes da 1ª camada)');
       const pg = a.k ? paginaDe(a.el) : '';
@@ -5338,8 +5340,8 @@
       document.body.classList.toggle('coment-aberto', sim);
       $('b-coment').classList.toggle('ativo', sim); $('b-coment').setAttribute('aria-pressed', String(sim));
       COM.el = null;
-      if (!sim) { COM.sel = null; posCaixa(); }
-      if (sim) { comAtualizar(); if (modoAtual() !== 'leitura') $('cc-texto').focus({ preventScroll: true }); }
+      if (!sim) posCaixa();
+      if (sim) { comAtualizar(); $('cc-texto').focus({ preventScroll: true }); }
     }
     $('b-coment').addEventListener('mousedown', e => e.preventDefault());   // na edição, não tira o cursor do texto
     $('b-coment').onclick = () => { abrirCaixa(!COM.aberto); $('b-coment').blur(); };
@@ -5368,8 +5370,9 @@
     document.addEventListener('click', e => { if (modoAtual() === 'edicao' && !e.target.closest('#caixa-coment')) { cancelAnimationFrame(COM.raf); COM.raf = requestAnimationFrame(comAtualizar); } });
     function comModo() {
       if (!COM_PRONTO) return;
-      if (modoAtual() === 'leitura' && COM.aberto) abrirCaixa(false);
-      COM.el = null; comAtualizar(); comMarcas();
+      // da apresentação para a leitura: a camada escolhida é a última mostrada
+      if (modoAtual() === 'leitura' && MODO_ANT === 'aula') COM.sel = AULA.k ? AULA.passos[AULA.k - 1].els[0] : null;
+      COM.el = null; titulosPassos(); comAtualizar(); comMarcas();
       if (document.body.classList.contains('sumario-aberto')) comPainelAberto();
     }
 
@@ -5383,10 +5386,54 @@
         const topo = document.body.classList.contains('editando') ? 140 : 90;
         window.scrollTo({ top: r.top + window.scrollY - Math.max(topo, innerHeight / 3), behavior: 'smooth' });
         if (modo === 'edicao' && typeof focarCamada === 'function' && el.classList.contains('fragment')) focarCamada(el);
-        if (modo === 'leitura') { const els = (comPassos().find(p => p.els.includes(el)) || { els: [el] }).els; els.forEach(e => { e.classList.remove('coment-pisca'); void e.offsetWidth; e.classList.add('coment-pisca'); }); setTimeout(() => els.forEach(e => e.classList.remove('coment-pisca')), 1800); }
+        if (modo === 'leitura') piscarCamada(comPassos().find(p => p.els.includes(el)) || { els: [el] });
       } else window.scrollTo({ top: 0, behavior: 'smooth' });
       if (window.innerWidth < 1500) abrirSumario(false);
       comAtualizar();
+    }
+
+    // modo leitura: a camada escolhida (texto, fórmulas e sobreposições) pisca por um momento
+    function piscarCamada(p) {
+      const els = p.els.filter(e => !e.classList.contains('marca'));
+      clearTimeout(piscarCamada.t);
+      document.querySelectorAll('.apostila .coment-pisca').forEach(e => e.classList.remove('coment-pisca'));
+      els.forEach(e => { void e.offsetWidth; if (temConteudo([e])) e.classList.add('coment-pisca'); });
+      PISCA_SOBRE = new Set(sobrePasso(p)); desenharMarcas(); PISCA_SOBRE = null;
+      piscarCamada.t = setTimeout(() => document.querySelectorAll('.apostila .coment-pisca').forEach(e => e.classList.remove('coment-pisca')), 1800);
+    }
+
+    // --- botões de camada nos três modos ---
+    // apresentação: mostram a camada seguinte/anterior; edição: levam o ponto de inserção para a âncora
+    // seguinte/anterior; leitura: escolhem a camada seguinte/anterior, que pisca (e recebe o comentário)
+    function navCamada(dir) {
+      const modo = modoAtual();
+      if (modo === 'aula') { if (dir > 0) prox(); else ant(); return; }
+      const a = comAtual(), ps = a ? a.ps : comPassos(), n = ps.length, k = a ? a.k : 0;
+      if (modo === 'leitura') {
+        const nk = Math.max(0, Math.min(n, k + dir)); if (nk === k) return;
+        COM.sel = nk ? elDoIndice(nk, ps) : null;
+        if (nk) irCamada(COM.sel); else { window.scrollTo({ top: 0, behavior: 'smooth' }); comAtualizar(); }
+        return;
+      }
+      // edição
+      let t;
+      if (dir > 0) t = k + 1;
+      else { const f = ED.range && camadaNoCursor(ED.range), noInicio = !!f && k > 0 && ps[k - 1].els.includes(f) && !FERR.tipo; t = noInicio || FERR.tipo ? k - 1 : k; }
+      if (t < 1 || t > n) return;
+      const cab = ps[t - 1].els[0], anc = cab.querySelector(':scope > .ancora-camada');
+      if (FERR.tipo) { FERR.camada = cab; FERR.sel = []; FERR.pendente = null; if (FERR.tipo === 'desenho') DS.bloco = blocoDaFerr(); mostrarFerr(); }
+      const sec = cab.closest('section.pagina'); if (sec) sec.focus({ preventScroll: true });
+      if (anc) cursorDepois(anc); else cursorEm(cab);
+      lerCursor(); desenharMarcas();
+      const r = cab.getBoundingClientRect();
+      if (r.top < 110 || r.bottom > innerHeight - 140) window.scrollTo({ top: r.top + window.scrollY - innerHeight / 3, behavior: 'smooth' });
+      comAtualizar();
+    }
+    ['ant', 'prox'].forEach((id, i) => { $(id).addEventListener('mousedown', e => e.preventDefault()); $(id).onclick = () => navCamada(i ? 1 : -1); });
+    function titulosPassos() {
+      const modo = modoAtual();
+      $('ant').title = modo === 'edicao' ? 'Ir para a âncora anterior' : modo === 'leitura' ? 'Camada anterior (destaca no texto)' : 'Camada anterior (←)';
+      $('prox').title = modo === 'edicao' ? 'Ir para a próxima âncora' : modo === 'leitura' ? 'Próxima camada (destaca no texto)' : 'Próxima camada (→)';
     }
 
     // --- marquinhas na margem das camadas comentadas ---

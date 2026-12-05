@@ -9,6 +9,9 @@
   uma marquinha na margem.
 - Botão de enviar comentários no alto, à direita (como o de salvar), enquanto houver comentários seus:
   laranja com o número enquanto houver algo não enviado, apagado depois. Botão de apagar na caixa do comentário.
+- Botões de camada (◀ n/N ▶) nos três modos: na edição, levam o ponto de inserção à âncora seguinte
+  ou anterior; na leitura, escolhem a camada, que pisca no texto junto com as sobreposições dela, e
+  os comentários funcionam como na apresentação.
 - Enter depois do ◼ (Q.E.D.) cria um parágrafo comum abaixo, em vez de mais uma linha de equação.
 - Âncoras: as de camadas seguidas no HTML mas em linhas diferentes (como a do ◼ do Q.E.D. e a da
   última camada da linha de cima) não formam mais grupo; e as âncoras de meio de linha não aumentam
