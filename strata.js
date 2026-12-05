@@ -1694,6 +1694,11 @@
     function textoMarca(texto, cor) {
       if (!texto.trim()) return null;
       let modelo = TEXTOS.get(texto);
+      // fórmulas antes de o MathJax ficar pronto: desenha de novo quando ele ficar
+      if (!modelo && texto.includes('$') && !(window.MathJax && MathJax.tex2svgPromise)) {
+        if (!textoMarca.espera && window.MathJax && MathJax.startup && MathJax.startup.promise) textoMarca.espera = MathJax.startup.promise.then(() => desenharMarcas());
+        return null;
+      }
       if (!modelo) {
         TEXTOS.set(texto, 'pendente');
         const partes = texto.split(/(\$[^$]+\$)/);
