@@ -161,7 +161,10 @@ salva como `novo_documento.html`.
   editor: combo de mídia → Código (código à esquerda, prévia à direita);
   dois cliques no bloco reabrem o código; as alças da seleção mudam a largura
   (`style="width: 60%"`); uma barra roxa na lateral mostra quantas camadas o
-  código criou. Exemplo: a 2ª página do Exemplo 3.
+  código criou. Um bloco novo entra como camada (o que o código desenha fora
+  de `.fragment`, como os eixos, aparece nela, antes das camadas do código);
+  para ele aparecer junto com a página, remova a âncora. Exemplo: a 2ª
+  página do Exemplo 3.
 - **Links internos**: `<a href="#id">` para títulos; para itens numerados, `a.ref` (acima).
 - **Cores do texto**: `rotulo` (laranja), `cor-azul`, `cor-vermelho`,
   `cor-verde`, `cor-roxo`. Cor de uma fórmula:

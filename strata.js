@@ -4998,7 +4998,7 @@
       if (b && !b.isConnected) b = null;
       if (!b) {
         const r = COD.r; fecharCodigo(true); if (!r || !r.startContainer.isConnected) return;
-        b = document.createElement('div'); b.className = 'codigo'; b.setAttribute('contenteditable', 'false');
+        b = document.createElement('div'); b.className = 'codigo fragment'; b.setAttribute('contenteditable', 'false');   // bloco novo entra como camada: o que o código desenha fora de .fragment aparece nela
         b.append(document.createElement('template'));
         if (!inserirBloco(b, r)) return;
         const nx = b.nextElementSibling; if (nx) { b.closest('section.pagina').focus({ preventScroll: true }); cursorEm(nx); }

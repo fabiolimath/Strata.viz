@@ -894,8 +894,8 @@ body.editando .apostila .video iframe { pointer-events: none; }
 .apostila div.codigo { display: flow-root; width: 100%; max-width: 100%; margin: .6em auto; text-align: center; box-sizing: border-box; }
 /* a largura vem das alças (style="width: 60%"); o SVG com width 100% acompanha */
 body.editando .apostila div.codigo { position: relative; }
-body.editando .apostila .codigo-saida[data-camadas]::before { content: ''; position: absolute; left: -14px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: #8e3fd0; }
-body.editando .apostila .codigo-saida[data-camadas]::after { content: attr(data-camadas); position: absolute; left: -15px; top: -1.3em; transform: translateX(-50%); font: 600 11px system-ui, sans-serif; color: #8e3fd0; }
+body.editando .apostila .codigo-saida[data-camadas]::before { content: ''; position: absolute; left: -7px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: #8e3fd0; }
+body.editando .apostila .codigo-saida[data-camadas]::after { content: attr(data-camadas); position: absolute; left: -5.5px; top: -1.3em; transform: translateX(-50%); font: 600 11px system-ui, sans-serif; color: #8e3fd0; }
 body.editando.ancoras-recolhidas .apostila .codigo-saida[data-camadas]::before, body.editando.ancoras-recolhidas .apostila .codigo-saida[data-camadas]::after { display: none; }
 .apostila div.codigo > template { display: none; }
 .apostila .codigo-saida svg, #pc-previa svg { max-width: 100%; height: auto; }
