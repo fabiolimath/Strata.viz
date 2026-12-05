@@ -123,7 +123,7 @@ body.editando .apostila div.linha-objeto > div.ambiente { flex: 1 1 auto; min-wi
 /* caixa: os pontos antes e depois ficam logo fora das bordas (o vão compensa a margem negativa) */
 body.editando .apostila div.linha-objeto:has(> div.ambiente) { margin: .5em -4px .8em; gap: 4px; clear: both; }
 body.editando .apostila div.linha-objeto > div.video { flex: none; }
-body.editando .apostila div.linha-objeto > div.codigo { flex: 1 1 auto; min-width: 0; }
+body.editando .apostila div.linha-objeto > div.codigo { flex: none; }
 body.editando .apostila div.linha-objeto > .ancora-camada, body.editando .apostila div.linha-objeto > .marca, body.editando .apostila div.linha-objeto > span.fragment { flex: none; margin-top: .3em; }
 #painel-tabela { width: min(360px, calc(100vw - 32px)); }
 #painel-tabela input[type=number] { width: 64px; font: inherit; padding: 4px 6px; border: 1px solid #bbb; border-radius: 4px; }
@@ -890,7 +890,12 @@ body.editando .apostila .video iframe { pointer-events: none; }
 #barra #barra-tabela .tab-cores .pt-pos svg { width: 20px; height: 20px; stroke-width: 1.8; }
 
 /* ---------- bloco de código (div.codigo): o desenho fica na div.codigo-saida, refeita a cada abertura ---------- */
-.apostila div.codigo { margin: .6em 0; text-align: center; }
+.apostila div.codigo { width: 100%; max-width: 100%; margin: .6em auto; text-align: center; box-sizing: border-box; }
+/* a largura vem das alças (style="width: 60%"); o SVG com width 100% acompanha */
+body.editando .apostila div.codigo { position: relative; }
+body.editando .apostila .codigo-saida[data-camadas]::before { content: ''; position: absolute; left: -14px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: #8e3fd0; }
+body.editando .apostila .codigo-saida[data-camadas]::after { content: attr(data-camadas); position: absolute; left: -15px; top: -1.3em; transform: translateX(-50%); font: 600 11px system-ui, sans-serif; color: #8e3fd0; }
+body.editando.ancoras-recolhidas .apostila .codigo-saida[data-camadas]::before, body.editando.ancoras-recolhidas .apostila .codigo-saida[data-camadas]::after { display: none; }
 .apostila div.codigo > template { display: none; }
 .apostila .codigo-saida svg, #pc-previa svg { max-width: 100%; height: auto; }
 body.editando .apostila div.codigo { outline: 1px dashed #c8c8c8; outline-offset: 3px; border-radius: 4px; cursor: pointer; }

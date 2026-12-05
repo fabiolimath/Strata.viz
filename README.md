@@ -159,7 +159,9 @@ salva como `novo_documento.html`.
   `fragment` criados ali (como `<g class="fragment">` num SVG) viram camadas.
   O SVG com `class="grafico"` usa as classes `eixo`, `alvo` e `soma`. No
   editor: combo de mídia → Código (código à esquerda, prévia à direita);
-  dois cliques no bloco reabrem o código. Exemplo: a 2ª página do Exemplo 3.
+  dois cliques no bloco reabrem o código; as alças da seleção mudam a largura
+  (`style="width: 60%"`); uma barra roxa na lateral mostra quantas camadas o
+  código criou. Exemplo: a 2ª página do Exemplo 3.
 - **Links internos**: `<a href="#id">` para títulos; para itens numerados, `a.ref` (acima).
 - **Cores do texto**: `rotulo` (laranja), `cor-azul`, `cor-vermelho`,
   `cor-verde`, `cor-roxo`. Cor de uma fórmula:

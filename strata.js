@@ -180,7 +180,7 @@
   <div class="linha"><b id="pc-titulo">Inserir bloco de código</b><span class="pmc-dica" style="margin-left:auto">HTML, SVG e &lt;script&gt;; no script, <code>saida</code> é o lugar do bloco</span></div>
   <div class="pc-lados"><textarea id="pc-codigo" spellcheck="false" wrap="off" aria-label="Código"></textarea><div id="pc-previa" aria-label="Prévia"></div></div>
   <div id="pc-erro"></div>
-  <div class="pmc-dica">Grupos e elementos com a classe <code>fragment</code> viram camadas. O código vai para o arquivo; o desenho é refeito a cada abertura. Na edição, dois cliques no bloco abrem este quadro.</div>
+  <div class="pmc-dica">Grupos e elementos com a classe <code>fragment</code> viram camadas. O código vai para o arquivo; o desenho é refeito a cada abertura.</div>
   <div class="linha" style="justify-content:flex-end"><button type="button" id="pc-previa-b" title="Rodar o código de novo na prévia">Atualizar prévia</button><button type="button" id="pc-cancelar">Cancelar</button><button type="button" id="pc-ok" style="background:#2a6;color:#fff;border-color:#2a6">Inserir</button></div>
 </div>
 <div id="painel-simbolos" class="painel-mini" hidden="" role="dialog" aria-label="Símbolos">
@@ -303,6 +303,8 @@
     try {
       pend.forEach(([m, n]) => { Strata.saida = s; m.replaceWith(n); });   // um <script> inline posto na página roda na hora
     } finally { window.removeEventListener('error', pegar); }
+    // quantas camadas o código criou: na edição, uma barra roxa na lateral do bloco, como a de um grupo de âncoras
+    const nc = s.querySelectorAll('.fragment').length; if (nc) s.dataset.camadas = nc;
     return erro;
   }
 
