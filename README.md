@@ -15,20 +15,52 @@ trocados pela coluna de ícones à direita da tela (de cima para baixo: leitura,
 apresentação, edição), sem recarregar:
 
 - **Leitura** (padrão): páginas A4 em rolagem, tudo visível. O zoom do
-  navegador funciona normalmente.
+  navegador funciona normalmente. As setas `←` `→` (ou os botões ◀ ▶ embaixo
+  à direita) escolhem a camada, que pisca no texto; clicar no conteúdo escolhe
+  a camada dele.
 - **Apresentação** (`?aula` no endereço): as camadas aparecem uma a uma, como
   uma explicação no quadro. `→`, Espaço, PageDown avançam; `←`, PageUp voltam
   (funciona com passador de slides).
 - **Edição** (`?editar`, ou Ctrl+\\): edita o texto no próprio navegador. O
-  disquete (ou Ctrl+S) grava o arquivo.
+  disquete (ou Ctrl+S) grava o arquivo. Alt+`←` `→` andam de âncora em âncora.
+
+A camada atual passa de um modo para o outro. Nos três modos, o botão de
+comentário ao lado do contador de camadas abre a caixa de **comentários da
+camada**, e o botão do canto superior esquerdo abre o **Painel de navegação**
+(Sumário, Comentários e Páginas).
 
 No canto superior direito ficam o botão de **tema** (o ícone mostra o tema
 atual, sol no claro e lua no escuro; na 1ª vez segue o sistema; vale só na tela
-de quem lê, o arquivo não muda) e o **menu** ☰, no canto. No modo edição, o
-botão **Novo documento** aparece à esquerda do tema. O menu tem, em todos os modos, **Salvar para usar offline**
-e o link para o site; na edição, também **Adicionar macros LaTeX** e a opção
-**Enter cria camada** (cada Enter no texto começa uma camada nova; preferência
-de quem edita, guardada no navegador) e **Plano de fundo…** (veja abaixo).
+de quem lê, o arquivo não muda) e o **menu** ☰. No modo edição, o botão
+**Novo documento** aparece à esquerda do tema. Enquanto houver comentários
+seus, aparece ali também o botão de enviar (laranja, com o número, enquanto
+houver algo não enviado). O menu tem:
+
+- em todos os modos: **Enviar comentários…**, **Importar comentários…**,
+  **Exportar para usar offline**, **Exportar PDF…**, **Quebra de página
+  automática no PDF** e **Sobre o Strata.viz**;
+- na versão do autor (veja abaixo): **Plano de fundo…**, **Exportar versão
+  para leitores…** e **Exportar para usar offline (leitores)**;
+- na leitura e na apresentação: **Destacar a camada ao clicar** (ligada, a
+  camada escolhida com um clique pisca);
+- na edição: **Adicionar macros LaTeX…** e **Enter cria camada** (cada Enter no
+  texto começa uma camada nova). As opções marcáveis são preferências guardadas
+  no navegador; o arquivo não muda.
+
+### Versão do autor e versão para leitores
+
+O arquivo de sempre é a **versão do autor**: os três modos, o lápis de edição e,
+no menu ☰, **Exportar versão para leitores…**, que grava uma cópia com
+`<html data-strata="leitor">`. Essa **versão para leitores** (para publicar, por
+exemplo num AVA) só tem a leitura e a apresentação: sem lápis, sem Ctrl+\\ e
+sem `?editar` e sem Plano de fundo (Importar comentários continua, para leitores
+trocarem comentários entre si). No alto, ao lado do Painel, mostra o link Strata.viz. O menu dela tem
+**Abrir no editor (nova aba)**, que abre o mesmo endereço com `?autor&editar`
+numa aba nova (fora da página do AVA, se o documento estiver dentro dela) com o
+editor completo. A marca não é uma trava: `?autor` na URL, ou tirar o atributo,
+volta à versão do autor. No menu, a versão do autor tem **Exportar para usar
+offline (autor)** e **(leitores)**; a de leitores, só **Exportar para usar
+offline**, que salva a versão para leitores.
 
 Exemplo: [`exemplos/exemplo3.html`](exemplos/exemplo3.html) (um exemplo
 resolvido de EDOs de 2ª ordem: camadas, marcações sobre termos já escritos,
@@ -165,7 +197,7 @@ salva como `novo_documento.html`.
   camada (o de antes da 1ª camada, no `<main>`) e todos o veem. Na apresentação e na leitura, o
   comentário é do leitor: fica só no navegador, preso à versão do documento, e sai
   pelo menu ☰ → **Enviar comentários…** num arquivo pequeno, que abre no navegador
-  e que o autor abre com **Importar comentários…**. Ao salvar, o `<main>` recebe
+  e que o autor (ou outro leitor) abre com **Importar comentários…**. Ao salvar, o `<main>` recebe
   `data-versao`, uma assinatura do conteúdo (os comentários do documento não
   contam); comentários de outra versão aparecem à parte. Camadas comentadas ganham
   uma marquinha na margem. O PDF sai sem comentários.
@@ -253,7 +285,7 @@ MathJax (como o `fol.js` do site, que traz as macros do
   no PDF** ligada (menu ☰; preferência guardada no navegador), o PDF fica em
   folhas A4 e o que passa do fim continua na folha seguinte, com as margens.
   O Ctrl+P do navegador segue a mesma opção.
-- Menu ☰ → Plano de fundo… (edição): uma imagem que cobre a tela, parada atrás
+- Menu ☰ → Plano de fundo… (em qualquer modo, só na versão do autor; fora da edição, acende o disquete): uma imagem que cobre a tela, parada atrás
   do papel enquanto ele rola; não entra no PDF. Vai no arquivo, num
   `<style id="strata-fundo">` do `<head>` que define `--strata-fundo`
   (imagens acima de ~700 KB são reduzidas para 2560 px de largura, em JPEG).
@@ -270,11 +302,11 @@ MathJax (como o `fol.js` do site, que traz as macros do
 
 ## Sem internet
 
-- Menu ☰ → **Salvar para usar offline**: baixa o documento aberto num arquivo
-  único, com o `strata.js`, o `strata.css` e o MathJax completo
+- Menu ☰ → **Exportar para usar offline (autor)** ou **(leitores)**: baixa o
+  documento aberto (como versão do autor ou para leitores) num arquivo único, com o `strata.js`, o `strata.css` e o MathJax completo
   (`tex-svg-full.js`) dentro (`<style id="strata-css">`,
   `<script id="strata-js">`, `<script id="strata-mathjax">`). Abre sem internet
-  e pode ser editado e salvo de novo.
+  e (na versão do autor) pode ser editado e salvo de novo.
 - [`strata-offline.zip`](https://fabiolimath.github.io/Strata.viz/strata-offline.zip)
   (montado pelo workflow do Pages): uma pasta com o `strata.js`, o `strata.css`,
   o `mathjax/tex-svg-full.js` e o exemplo apontando para eles. Documentos novos

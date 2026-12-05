@@ -296,7 +296,7 @@ body.coment-aberto .apostila { padding-bottom: 260px; }
 #sumario a.nivel-3 { padding-left: 22px; font-size: .92em; color: #555; }
 #sumario a.atual { background: #ffe2c4; color: #000; }
 @media (min-width: 1500px) { body.sumario-aberto .apostila { padding-left: 300px; } }
-@media print { #b-sumario, #sumario { display: none !important; } }
+@media print { #b-sumario, #sumario, #b-strata-leitor { display: none !important; } }
 
 /* ---------- modo edição ---------- */
 #barra { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 60;
@@ -336,6 +336,13 @@ body.editando .apostila mjx-container.busca-eq-atual > svg { background-image: l
 #barra #b-camada { color: #ff8000; }
 #barra #b-camada.ligada { background: #ffe2c4; border-color: #ff8000; }
 /* nome do editor, com link para o site */
+#b-strata-leitor { position: fixed; top: 10px; left: 58px; height: 34px; z-index: 66; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; line-height: 34px; }
+#b-strata-leitor:hover { text-decoration: underline; }
+#b-strata-leitor { padding: 0 7px; margin-left: -7px; border-radius: 6px; background: rgba(255, 255, 255, .88); }   /* o texto da página passa por baixo sem se misturar */
+#b-strata-leitor, #barra #b-strata { display: inline-flex; align-items: center; gap: 5px; }
+.ic-strata { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+#marcas-coment .marca-coment.atual { opacity: 1; background: #ff8000; color: #fff; box-shadow: 0 0 0 2px #ffb46b; }
+#marcas-coment .marca-coment.atual svg { fill: #ff8000; stroke: #fff; }
 #barra #b-strata { align-self: center; margin-left: 6px; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; }
 #barra .b-eq { font-family: ui-monospace, Consolas, monospace; font-weight: 600; min-width: 38px; }
 #barra .b-cor { width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
@@ -542,6 +549,9 @@ body.editando .apostila mjx-container.eq-sel > svg { background: #b4d7ff; border
 .menu-strata { position: relative; display: inline-flex; }
 #modos #menu-strata { left: auto; right: 0; }
 body:not(.editando) #menu-strata .so-edicao { display: none; }
+/* versão para leitores: sem edição, sem Novo, sem Salvar; itens só do autor somem */
+body.strata-leitor #m-edicao, body.strata-leitor #b-novo, body.strata-leitor #b-salvar, body.strata-leitor .so-autor { display: none !important; }
+body:not(.strata-leitor) .so-leitor { display: none !important; }
 body.editando #menu-strata .fora-edicao, body.aula #menu-strata .fora-edicao { display: none; }
 body:has(#menu-strata:not([hidden])) #b-sumario { z-index: 59; }   /* o menu aberto fica por cima do botão Sumário */
 #menu-strata { position: absolute; top: calc(100% + 6px); left: 0; z-index: 90; min-width: 190px; display: flex; flex-direction: column;
@@ -628,6 +638,9 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #aviso { background: #eceae6; color: #1b1b1b; }
   html.strata-escuro   html.strata-escuro #barra #b-camada { color: #ff9a3c; }
   html.strata-escuro #barra #b-strata { color: #ff9a3c; }
+  html.strata-escuro #b-strata-leitor { color: #ff9a3c; background: rgba(26, 28, 33, .88); }
+  html.strata-escuro #marcas-coment .marca-coment.atual { background: #ff9a3c; color: #1a1c21; }
+  html.strata-escuro #marcas-coment .marca-coment.atual svg { fill: #ff9a3c; stroke: #1a1c21; }
   html.strata-escuro #barra #barra-tabela, html.strata-escuro #barra .barra-ferr { background: #22252b; border-color: var(--ui-borda); color: var(--ui-texto); }
   html.strata-escuro #barra #barra-tabela .tab-cores .pt-pos { border-color: var(--ui-borda) !important; background: var(--ui-fundo); }
   html.strata-escuro #barra #barra-tabela .tab-cores .pt-pos.ativo { border-color: #ff9a3c !important; background: var(--ui-ativo); color: #ffc48a; }
