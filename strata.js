@@ -132,7 +132,7 @@
   <button type="button" id="b-menos-recuo" class="b-icone" title="Diminuir recuo (no parágrafo sem recuo, tira o recuo da primeira linha)" aria-label="Diminuir recuo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 10h9M11 14h9M4 18h16"/><path d="M7.5 8.5L4.5 11.5l3 3"/></svg></button>
   <button type="button" id="b-mais-recuo" class="b-icone" title="Aumentar recuo (no parágrafo sem recuo da primeira linha, devolve esse recuo primeiro)" aria-label="Aumentar recuo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 10h9M11 14h9M4 18h16"/><path d="M4.5 8.5l3 3-3 3"/></svg></button>
   <span class="combo grupo" id="c-pagina"><button type="button" id="b-paginas" class="b-icone" title="Página" aria-label="Página"></button><button type="button" class="combo-seta" title="Página: escolher" aria-label="Página: escolher">▾</button>
-    <span class="combo-menu" hidden=""><button type="button" id="b-pagina" title="Nova página, depois da página atual" aria-label="Nova página depois"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><path d="M12 11v6M9 14h6"></path></svg></span>Nova página depois</button><button type="button" id="b-pagina-antes" title="Nova página, antes da página atual" aria-label="Nova página antes"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h7l4 4v11H9z"></path><path d="M16 7v4h4"></path><path d="M4 2h7v3"></path><path d="M4 2v9h3" stroke-dasharray="2 1.5"></path><path d="M14.5 13v6M11.5 16h6"></path></svg></span>Nova página antes</button><button type="button" id="b-pagina-dup" title="Duplicar a página atual (a cópia vem logo depois dela)" aria-label="Duplicar página"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8l4 4v11H8z"></path><path d="M16 7v4h4"></path><path d="M4 18V2h8l2 2"></path><path d="M11 14h6M11 17.5h6"></path></svg></span>Duplicar página</button></span></span>
+    <span class="combo-menu" hidden=""><button type="button" id="b-pagina" title="Nova página, depois da página atual" aria-label="Nova página depois"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><path d="M12 11v6M9 14h6"></path></svg></span>Nova página depois</button><button type="button" id="b-pagina-antes" title="Nova página, antes da página atual" aria-label="Nova página antes"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h7l4 4v11H9z"></path><path d="M16 7v4h4"></path><path d="M4 2h7v3"></path><path d="M4 2v9h3" stroke-dasharray="2 1.5"></path><path d="M14.5 13v6M11.5 16h6"></path></svg></span>Nova página antes</button><button type="button" id="b-pagina-dup" title="Duplicar a página atual (a cópia vem logo depois dela)" aria-label="Duplicar página"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8l4 4v11H8z"></path><path d="M16 7v4h4"></path><path d="M4 18V2h8l2 2"></path><path d="M11 14h6M11 17.5h6"></path></svg></span>Duplicar página</button><button type="button" id="b-pagina-quebra" title="Quebra de página: o que vem depois do parágrafo do cursor vai para uma página nova (Delete no fim da página, ou Backspace no começo da seguinte, junta as duas)" aria-label="Quebra de página"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6h12V3M6 21v-6h12v6"/><path d="M3 12h3M9 12h2M13 12h2M18 12h3"/></svg></span>Quebra de página</button></span></span>
   <button type="button" id="b-busca" class="b-icone" title="Localizar e substituir (Ctrl+H), também no LaTeX das fórmulas" aria-label="Localizar e substituir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg></button>
   <span class="sep"></span>
   <button type="button" id="b-link" class="b-icone" title="Inserir ou editar link (Ctrl+K)" aria-label="Link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
@@ -1380,6 +1380,71 @@
     }
     $('b-pagina').onclick = () => novaPagina(false);
     $('b-pagina-antes').onclick = () => novaPagina(true);
+    // quebra de página: o que vem depois do bloco do cursor (ou o próprio bloco, com o cursor no começo dele)
+    // vai para uma página nova, logo depois. As páginas crescem com o conteúdo; a quebra é o fim de cada uma
+    const NAO_CONTEUDO = '.rodape, .notas-rodape, svg.tinta, .tinta-html, .ancora-camada, .marca';
+    function temAlgo(frag) {
+      frag.querySelectorAll(NAO_CONTEUDO).forEach(e => e.remove());
+      // (as caixas cortadas pela faixa vêm junto, vazias: valem só pelo que têm dentro)
+      return !!frag.textContent.replace(/[\s\u200B]/g, '') || !!frag.querySelector('mjx-container, img, hr, iframe, video, div.codigo');
+    }
+    function depoisDaQuebra(sec) {   // fim do trabalho com páginas: números, notas, camadas, desenhos
+      numerarPaginas(); sincronizarNotas(); numerar(); contarCamadas(); iconesCamada(); sujo(true); desenharMarcas(); montarSumario();
+    }
+    function quebrarPagina() {
+      const s = getSelection(), r = s.rangeCount ? s.getRangeAt(0) : null;
+      const n = r && noDe(r.startContainer), sec = n && n.closest && n.closest('section.pagina');
+      if (!sec || n.closest('.rodape, .notas-rodape')) return avisar('Clique no texto, onde a página deve quebrar');
+      let topo = n; while (topo.parentElement !== sec) topo = topo.parentElement;
+      const antes = document.createRange(); antes.selectNodeContents(topo); antes.setEnd(r.startContainer, r.startOffset);
+      const noComeco = !temAlgo(antes.cloneContents());
+      const ok = e => !e.matches('.rodape, .notas-rodape, svg.tinta, .tinta-html');
+      const mover = [];
+      for (let e = noComeco ? topo : topo.nextElementSibling; e; e = e.nextElementSibling) if (ok(e)) mover.push(e);
+      if (noComeco && ![...sec.children].slice(0, [...sec.children].indexOf(topo)).some(e => ok(e) && temAlgo((() => { const f = document.createDocumentFragment(); f.append(e.cloneNode(true)); return f; })()))) return avisar('A página já começa aqui');
+      const nova = document.createElement('section'); nova.className = 'pagina'; nova.setAttribute('contenteditable', 'true');
+      if (mover.length) nova.append(...mover); else { const p = document.createElement('p'); p.innerHTML = '<br>'; nova.append(p); }
+      const rd = document.createElement('div'); rd.className = 'rodape'; rd.setAttribute('contenteditable', 'false'); nova.append(rd);
+      sec.after(nova);
+      depoisDaQuebra();
+      const b = pontaDaPagina(nova, false);
+      nova.focus({ preventScroll: true }); if (b) { const it = itensDoBloco(b); if (!it.length) cursorEm(b); else porCursor(it, 0); }
+      nova.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    $('b-pagina-quebra').onclick = quebrarPagina;
+    // juntar páginas (desfaz a quebra): Delete no fim de uma página ou Backspace no começo da seguinte
+    function juntarPaginas(a, b) {
+      const pe = a.querySelector(':scope > .notas-rodape') || a.querySelector(':scope > .rodape');
+      const ok = e => !e.matches('.rodape, .notas-rodape, svg.tinta, .tinta-html');
+      const vem = [...b.children].filter(ok);
+      const ultimo = [...a.children].filter(ok).pop();
+      if (pe) pe.before(...vem); else a.append(...vem);
+      b.querySelectorAll(':scope > .notas-rodape .nota-rodape').forEach(x => { let c = a.querySelector(':scope > .notas-rodape'); if (!c) { c = document.createElement('div'); c.className = 'notas-rodape'; a.querySelector(':scope > .rodape').before(c); } c.append(x); });
+      b.remove();
+      return ultimo;
+    }
+    addEventListener('keydown', ev => {
+      if ((ev.key !== 'Backspace' && ev.key !== 'Delete') || ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) return;
+      if (!document.body.classList.contains('editando') || document.body.classList.contains('escolhendo') || FERR.tipo) return;
+      const s = getSelection(); if (!s.rangeCount || !s.isCollapsed) return;
+      const r = s.getRangeAt(0), n = noDe(r.startContainer), sec = n && n.closest && n.closest('section.pagina');
+      if (!sec || n.closest('td, th, caption, .rodape, .notas-rodape, aside.nota')) return;
+      const pags = [...document.querySelectorAll('section.pagina')], i = pags.indexOf(sec), tras = ev.key === 'Backspace';
+      const viz = pags[i + (tras ? -1 : 1)]; if (!viz) return;
+      const resto = document.createRange(); resto.selectNodeContents(sec);
+      if (tras) resto.setEnd(r.startContainer, r.startOffset); else resto.setStart(r.startContainer, r.startOffset);
+      if (temAlgo(resto.cloneContents())) return;   // o cursor não está na ponta da página
+      if (paginaVazia(sec) || paginaVazia(viz)) return;   // página vazia: sai sozinha (abaixo)
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      const [a, b] = tras ? [viz, sec] : [sec, viz];
+      const primeiro = pontaDaPagina(b, false);
+      juntarPaginas(a, b);
+      depoisDaQuebra();
+      // o cursor fica onde estava: no fim da página de cima (Delete) ou no começo do que subiu (Backspace)
+      a.focus({ preventScroll: true });
+      if (tras && primeiro && primeiro.isConnected) { const it = itensDoBloco(primeiro); if (!it.length) cursorEm(primeiro); else porCursor(it, 0); }
+      else if (!tras) { const f = document.createRange(); f.setStart(r.startContainer, r.startOffset); f.collapse(true); s.removeAllRanges(); s.addRange(f); }
+    }, true);
     // duplicar a página atual: a cópia vem logo depois; marcações, labels e notas ganham nomes novos
     // (senão a cópia e o original se misturariam)
     $('b-pagina-dup').onclick = () => {

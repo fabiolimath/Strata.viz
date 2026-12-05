@@ -2,6 +2,9 @@
 
 ## Próxima versão
 
+- Quebra de página: no combo de páginas, Quebra de página leva o que vem depois do parágrafo do cursor
+  (ou o próprio parágrafo, com o cursor no começo dele) para uma página nova. Na edição, o fim de cada
+  página mostra a quebra; Delete no fim da página, ou Backspace no começo da seguinte, junta as duas.
 - Marcações: o botão Risco virou um combo com Risco com seta para cima e Risco com seta para baixo
   (como o `\cancelto`): o risco cruza o termo e segue em seta, proporcional ao termo, com um texto na
   ponta, menor que o texto normal, como o `\scriptsize` (0 por padrão; fórmulas entre `$...$`).
