@@ -2,6 +2,11 @@
 
 ## Próxima versão
 
+- Barra de edição em telas pequenas: quando não cabe numa linha, os grupos de botões (entre os
+  separadores) se contraem um a um até caber, cada um num só botão com um botão estreito ao lado
+  para expandir. Os três primeiros grupos ficam com o botão da esquerda, o de inserir com o da
+  direita; olho e camada não se contraem; o nome Strata.viz vira só um botão estreito laranja. O grupo
+  expandido à mão tem a vez: os outros se contraem para dar lugar a ele.
 - Camadas do bloco de código: pairar na barra roxa abre um balão com uma âncora por camada criada
   pelo código (sem arrastar); clicar seleciona a camada (destacada no gráfico, as outras apagadas),
   que vale para ◀ ▶, comentários e as ferramentas. Desenhos sobre o bloco entram numa camada do

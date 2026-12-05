@@ -334,6 +334,15 @@ body.editando .apostila mjx-container.busca-eq-atual > svg { background-image: l
 #barra button { font: inherit; border: 1px solid #ccc; background: #fff; border-radius: 5px; padding: 5px 10px; cursor: pointer; }
 #barra button:hover { background: #eef; }
 #barra .sep { width: 1px; height: 22px; background: #ccc; margin: 0 4px; }
+/* telas pequenas: grupos contraídos num botão, com um botão estreito para expandir (ou contrair) */
+#barra .oculto-contr { display: none !important; }
+#barra .b-expande { width: 14px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; color: #666; }
+#barra .b-expande[hidden] { display: none; }
+#barra .b-expande svg { width: 10px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#barra.compacta { gap: 3px; }
+#barra.compacta .sep { margin: 0 2px; }
+#barra #b-strata.contraido { display: none; }
+#barra .b-expande.b-expande-strata { color: #ff8000; border-color: #ffb46b; }
 /* camada de conteúdo: o ícone tem a cor da âncora de camada */
 #barra #b-camada { color: #ff8000; }
 #barra #b-camada.ligada { background: #ffe2c4; border-color: #ff8000; }
@@ -637,6 +646,7 @@ html.strata-escuro #b-tema .sol { display: none; }
     background: var(--ui-ativo); border-color: #ff9a3c; color: #ffc48a; }
   html.strata-escuro body.com-pendente #modos #b-enviar-com { background: #ff9a3c !important; border-color: #ff9a3c !important; color: #1a1c21; }
   html.strata-escuro #modos #b-salvar, html.strata-escuro #ee-aplicar, html.strata-escuro #pm-ok { background: #2a6 !important; border-color: #2a6 !important; color: #fff; }
+  html.strata-escuro #barra .b-expande.b-expande-strata { color: #ff9a3c; border-color: #ff9a3c; }
   html.strata-escuro #aviso { background: #eceae6; color: #1b1b1b; }
   html.strata-escuro   html.strata-escuro #barra #b-camada { color: #ff9a3c; }
   html.strata-escuro #barra #b-strata { color: #ff9a3c; }
