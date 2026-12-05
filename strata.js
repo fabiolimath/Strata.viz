@@ -94,6 +94,7 @@
   // ---------- 3. interface ----------
   const UI_ANTES = String.raw`
 <button id="b-sumario" type="button" title="Painel de navegação: sumário, comentários e páginas" aria-label="Painel de navegação"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9.5 4v16"></path><path d="M5.3 8.2h2M5.3 11.2h2M5.3 14.2h2"></path></svg></button>
+<a id="b-strata-leitor" class="so-leitor" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener" title="Feito com o Strata.viz (abre o site numa nova aba)">Strata.viz</a>
 <nav id="sumario" aria-label="Painel de navegação">
   <div id="pn-abas" role="tablist"><button type="button" role="tab" data-aba="sumario" aria-selected="true">Sumário</button><button type="button" role="tab" data-aba="comentarios" aria-selected="false">Comentários<span id="pn-n-coment"></span></button><button type="button" role="tab" data-aba="paginas" aria-selected="false">Páginas</button></div>
   <div class="pn-aba" data-aba="sumario"><ol id="sum-lista"></ol></div>
@@ -101,7 +102,6 @@
   <div class="pn-aba" data-aba="paginas" hidden><label class="pn-mini-op"><input type="checkbox" id="pn-miniaturas"> Miniaturas</label><ol id="pn-paginas"></ol></div>
 </nav>
 <div id="modos">
-  <a id="b-strata-leitor" class="so-leitor" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener" title="Feito com o Strata.viz (abre o site numa nova aba)">Strata.viz</a>
   <button type="button" id="b-enviar-com" title="Há comentários seus ainda não enviados: clique para enviar ao professor ou autor" aria-label="Enviar comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"></path><path d="M21 3l-7 18-4-7-7-4z"></path></svg><span class="be-n"></span></button>
   <button type="button" id="b-salvar" title="Salvar (Ctrl+S): há alterações não salvas" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M8 3v5h7V3"></path><rect x="7" y="13" width="10" height="6" rx="1"></rect></svg></button>
   <button type="button" id="b-novo" title="Novo documento: abre, numa nova aba, uma página em branco com o mesmo editor" aria-label="Novo documento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8l5 5v6"></path><path d="M13 3v5h5"></path><path d="M5 3v18h8"></path><path d="M18 16v6M15 19h6"></path></svg></button>
@@ -5433,10 +5433,18 @@
       if (el !== mainEl()) {
         const alvo = el.closest('.fragment') || el, r = alvo.getBoundingClientRect();
         const topo = document.body.classList.contains('editando') ? 140 : 90;
-        // só rola se a camada não estiver inteira à vista (acima da caixa de comentários)
         const cx = $('caixa-coment'), baixo = innerHeight - (!cx.hidden ? cx.offsetHeight : comCaixa ? 170 : 0) - 8;
-        const fora = r.top < topo || r.top > baixo - 40 || (r.bottom > baixo && r.height <= baixo - topo);
-        if (fora) window.scrollTo({ top: r.top + window.scrollY - Math.max(topo, innerHeight / 3), behavior: 'smooth' });
+        if (comCaixa) {
+          // comentário (painel ou marquinha): só rola se a camada não estiver inteira à vista, acima da caixa
+          const fora = r.top < topo || r.top > baixo - 40 || (r.bottom > baixo && r.height <= baixo - topo);
+          if (fora) window.scrollTo({ top: r.top + window.scrollY - Math.max(topo, innerHeight / 3), behavior: 'smooth' });
+        } else {
+          // setas/botões de camada: como na apresentação, rola só o necessário para a camada (a camada toda) aparecer
+          const p = comPassos().find(q => q.els.includes(el)), rs = (p ? p.els : [alvo]).flatMap(e => [...e.getClientRects()]).filter(q => q.width || q.height);
+          const t = rs.length ? Math.min(...rs.map(q => q.top)) : r.top, bo = rs.length ? Math.max(...rs.map(q => q.bottom)) : r.bottom;
+          const d = t < topo ? t - topo : bo > baixo ? Math.min(bo - baixo + 16, t - topo) : 0;
+          if (d) window.scrollBy({ top: d, behavior: 'smooth' });
+        }
         if (modo === 'edicao' && typeof focarCamada === 'function' && el.classList.contains('fragment')) focarCamada(el);
         if (modo === 'leitura') piscarCamada(comPassos().find(p => p.els.includes(el)) || { els: [el] });
       } else window.scrollTo({ top: 0, behavior: 'smooth' });
