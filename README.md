@@ -163,7 +163,13 @@ salva como `novo_documento.html`.
   (`style="width: 60%"`); uma barra roxa na lateral mostra quantas camadas o
   código criou. Um bloco novo entra como camada (o que o código desenha fora
   de `.fragment`, como os eixos, aparece nela, antes das camadas do código);
-  para ele aparecer junto com a página, remova a âncora. Exemplo: a 2ª
+  para ele aparecer junto com a página, remova a âncora. Pairar na barra
+  roxa abre um balão com uma âncora por camada do código: clicar seleciona a
+  camada (para os botões ◀ ▶, os comentários e as ferramentas). Desenhos e
+  marcações dessas camadas ficam guardados no bloco, fora do `<template>`,
+  como `span.marca` com `data-camada-codigo="N"` (N = camada do código; se o
+  código passar a criar menos camadas, vão para a última). As camadas do
+  código não se arrastam nem se juntam: mudam no código. Exemplo: a 2ª
   página do Exemplo 3.
 - **Links internos**: `<a href="#id">` para títulos; para itens numerados, `a.ref` (acima).
 - **Cores do texto**: `rotulo` (laranja), `cor-azul`, `cor-vermelho`,
