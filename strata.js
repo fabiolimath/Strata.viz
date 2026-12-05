@@ -101,12 +101,13 @@
   <div class="pn-aba" data-aba="paginas" hidden><label class="pn-mini-op"><input type="checkbox" id="pn-miniaturas"> Miniaturas</label><ol id="pn-paginas"></ol></div>
 </nav>
 <div id="modos">
+  <a id="b-strata-leitor" class="so-leitor" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener" title="Feito com o Strata.viz (abre o site numa nova aba)">Strata.viz</a>
   <button type="button" id="b-enviar-com" title="Há comentários seus ainda não enviados: clique para enviar ao professor ou autor" aria-label="Enviar comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"></path><path d="M21 3l-7 18-4-7-7-4z"></path></svg><span class="be-n"></span></button>
   <button type="button" id="b-salvar" title="Salvar (Ctrl+S): há alterações não salvas" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M8 3v5h7V3"></path><rect x="7" y="13" width="10" height="6" rx="1"></rect></svg></button>
   <button type="button" id="b-novo" title="Novo documento: abre, numa nova aba, uma página em branco com o mesmo editor" aria-label="Novo documento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8l5 5v6"></path><path d="M13 3v5h5"></path><path d="M5 3v18h8"></path><path d="M18 16v6M15 19h6"></path></svg></button>
   <button type="button" id="b-tema" title="Tema claro (clique para o escuro; só nesta tela, o arquivo não muda)" aria-label="Tema claro ou escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></button>
   <span class="menu-strata"><button type="button" id="b-menu" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"></path></svg></button>
-    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-autor" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-autor" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitemcheckbox" id="mi-destacar" class="fora-edicao" aria-checked="true" title="No modo leitura, clicar no texto escolhe a camada dele; com esta opção ligada, a camada pisca (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Destacar a camada ao clicar</button><button type="button" role="menuitem" id="mi-enviar" title="Baixa um arquivo com os seus comentários das camadas, para mandar ao professor ou autor"><span class="mi-check" aria-hidden="true"></span>Enviar comentários…</button><button type="button" role="menuitem" id="mi-importar" class="so-autor" title="Abre arquivos de comentários enviados por leitores (podem ser vários de uma vez)"><span class="mi-check" aria-hidden="true"></span>Importar comentários…</button><button type="button" role="menuitem" id="mi-editor" class="so-leitor" title="Abre este documento numa aba nova, com o editor completo (versão do autor). Esta aba continua como está."><span class="mi-check" aria-hidden="true"></span>Abrir no editor (nova aba)</button><button type="button" role="menuitem" id="mi-leitores" class="so-autor" title="Salva uma cópia para publicar: só com os modos leitura e apresentação, sem o lápis de edição; os comentários dos leitores vão no Enviar"><span class="mi-check" aria-hidden="true"></span>Salvar versão para leitores…</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span><span class="mi-txt">Salvar para usar offline</span></button><button type="button" role="menuitem" id="mi-offline-leitor" class="so-autor" title="Baixa a versão para leitores num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Salvar para usar offline (leitores)</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
+    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-autor" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-autor" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitemcheckbox" id="mi-destacar" class="fora-edicao" aria-checked="true" title="No modo leitura, clicar no texto escolhe a camada dele; com esta opção ligada, a camada pisca (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Destacar a camada ao clicar</button><button type="button" role="menuitem" id="mi-enviar" title="Baixa um arquivo com os seus comentários das camadas, para mandar ao professor ou autor"><span class="mi-check" aria-hidden="true"></span>Enviar comentários…</button><button type="button" role="menuitem" id="mi-importar" class="so-autor" title="Abre arquivos de comentários enviados por leitores (podem ser vários de uma vez)"><span class="mi-check" aria-hidden="true"></span>Importar comentários…</button><button type="button" role="menuitem" id="mi-editor" class="so-leitor" title="Abre este documento numa aba nova, com o editor completo (versão do autor). Esta aba continua como está."><span class="mi-check" aria-hidden="true"></span>Abrir no editor (nova aba)</button><button type="button" role="menuitem" id="mi-leitores" class="so-autor" title="Grava uma cópia para publicar: só com os modos leitura e apresentação, sem o lápis de edição; os comentários dos leitores vão no Enviar"><span class="mi-check" aria-hidden="true"></span>Exportar versão para leitores…</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span><span class="mi-txt">Exportar para usar offline</span></button><button type="button" role="menuitem" id="mi-offline-leitor" class="so-autor" title="Baixa a versão para leitores num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Exportar para usar offline (leitores)</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
   <span id="modos-v">
   <button type="button" id="m-leitura" data-modo="leitura" title="Modo leitura" aria-label="Modo leitura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.5 4.3 12 6c3.5-1.7 6.5-1.7 9-.5V19c-2.5-1.2-5.5-1.2-9 .5-3.5-1.7-6.5-1.7-9-.5z"></path><path d="M12 6v13.5"></path></svg></button>
   <button type="button" id="m-aula" data-modo="aula" title="Modo apresentação (camadas). Clique de novo para voltar ao modo anterior" aria-label="Modo apresentação"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M12 16v3M8 21l4-2 4 2"></path><path d="M10 7.8v4.4l3.8-2.2z"></path></svg></button>
@@ -1525,7 +1526,7 @@
     }
     $('mi-offline').onclick = () => salvarOffline(false);
     $('mi-offline-leitor').onclick = () => salvarOffline(true);
-    if (!LEITOR) $('mi-offline').querySelector('.mi-txt').textContent = 'Salvar para usar offline (autor)';
+    if (!LEITOR) $('mi-offline').querySelector('.mi-txt').textContent = 'Exportar para usar offline (autor)';
     $('mi-editor').onclick = () => window.open(location.pathname + '?autor&editar' + location.hash, '_blank');
     // versão para leitores: o mesmo documento, marcado para abrir sem o editor
     $('mi-leitores').onclick = async () => {
@@ -5355,17 +5356,24 @@
         : 'Só você vê: fica neste navegador. Para mandar ao professor, use o botão laranja de enviar, no alto à direita.';
       ta.hidden = lendo;
       $('cc-apagar').hidden = lendo || !ta.value;
-      posCaixa();
+      posCaixa(); marcaAtual();
     }
-    // a caixa tem a largura da página e fica encostada embaixo; o contador sobe se ficar por cima dela
+    // a caixa tem a largura da página e fica encostada embaixo; se o contador ficaria por cima, ela encolhe (ou ele sobe)
     function posCaixa() {
       const cx = $('caixa-coment'), ps = $('passos');
       if (cx.hidden) { ps.style.removeProperty('bottom'); return; }
       const secs = [...document.querySelectorAll('.apostila section.pagina')];
       const sec = secs.find(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }) || secs[0];
-      if (sec) { const r = sec.getBoundingClientRect(); cx.style.left = Math.max(0, r.left) + 'px'; cx.style.width = Math.min(r.width, innerWidth) + 'px'; }
       ps.style.removeProperty('bottom');
-      const a = cx.getBoundingClientRect(), b = ps.getBoundingClientRect();
+      const b = ps.getBoundingClientRect();
+      if (sec) {
+        const r = sec.getBoundingClientRect(), esq = Math.max(0, r.left);
+        let dir = Math.min(r.right, innerWidth);
+        // se o contador ficaria por cima, a caixa encolhe até ele (o contador só sobe se a caixa ficasse estreita demais)
+        if (b.width && b.left < dir && b.left - 8 - esq >= 360) dir = b.left - 8;
+        cx.style.left = esq + 'px'; cx.style.width = (dir - esq) + 'px';
+      }
+      const a = cx.getBoundingClientRect();
       if (b.width && b.left < a.right && b.right > a.left) ps.style.bottom = (innerHeight - a.top + 8) + 'px';
     }
     window.addEventListener('resize', () => { if (COM.aberto) posCaixa(); });
@@ -5373,7 +5381,7 @@
     // abre a caixa numa camada (painel e marquinhas); na leitura, só para ver
     function abrirEm(el) {
       if (modoAtual() === 'leitura') COM.sel = el;
-      irCamada(el);
+      irCamada(el, true);
       if (COM.aberto) { COM.el = null; comAtualizar(); } else abrirCaixa(true);
     }
     function abrirCaixa(sim) {
@@ -5383,7 +5391,7 @@
       document.body.classList.toggle('coment-aberto', sim);
       $('b-coment').classList.toggle('ativo', sim); $('b-coment').setAttribute('aria-pressed', String(sim));
       COM.el = null;
-      if (!sim) posCaixa();
+      if (!sim) { posCaixa(); marcaAtual(); }
       if (sim) { comAtualizar(); $('cc-texto').focus({ preventScroll: true }); }
     }
     $('b-coment').addEventListener('mousedown', e => e.preventDefault());   // na edição, não tira o cursor do texto
@@ -5418,14 +5426,17 @@
     }
 
     // --- ir até uma camada ---
-    function irCamada(el) {
+    function irCamada(el, comCaixa) {
       if (!el || !el.isConnected) return;
       const modo = modoAtual();
       if (modo === 'aula') mostrarK(Math.max(0, indiceDe(el, AULA.passos)));
       if (el !== mainEl()) {
         const alvo = el.closest('.fragment') || el, r = alvo.getBoundingClientRect();
         const topo = document.body.classList.contains('editando') ? 140 : 90;
-        window.scrollTo({ top: r.top + window.scrollY - Math.max(topo, innerHeight / 3), behavior: 'smooth' });
+        // só rola se a camada não estiver inteira à vista (acima da caixa de comentários)
+        const cx = $('caixa-coment'), baixo = innerHeight - (!cx.hidden ? cx.offsetHeight : comCaixa ? 170 : 0) - 8;
+        const fora = r.top < topo || r.top > baixo - 40 || (r.bottom > baixo && r.height <= baixo - topo);
+        if (fora) window.scrollTo({ top: r.top + window.scrollY - Math.max(topo, innerHeight / 3), behavior: 'smooth' });
         if (modo === 'edicao' && typeof focarCamada === 'function' && el.classList.contains('fragment')) focarCamada(el);
         if (modo === 'leitura') piscarCamada(comPassos().find(p => p.els.includes(el)) || { els: [el] });
       } else window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5535,6 +5546,7 @@
         b.innerHTML = ICONE + (g.length > 1 ? '<span class="mc-n">' + g.length + '</span>' : '');
         b.style.left = (rs.left + window.scrollX + 6) + 'px';
         b.style.top = g[0].y + 'px';
+        b._els = g.map(it => it.el);
         b.addEventListener('mousedown', e => e.preventDefault());
         if (g.length === 1) {
           b.title = 'Camada ' + g[0].k + '\n' + resumo(g[0]).join('\n');
@@ -5562,6 +5574,12 @@
         }
         caixa.append(b);
       });
+      marcaAtual();
+    }
+    // enquanto a caixa mostra um comentário, a marquinha dele fica destacada
+    function marcaAtual() {
+      const a = COM.aberto && comAtual(), el = a && a.k ? a.el : null;
+      document.querySelectorAll('#marcas-coment .marca-coment').forEach(b => b.classList.toggle('atual', !!el && b._els.includes(el)));
     }
     const desenharMarcasBase = desenharMarcas;
     desenharMarcas = function (...a) { const r = desenharMarcasBase.apply(this, a); clearTimeout(COM.tm); COM.tm = setTimeout(comMarcas, 60); return r; };

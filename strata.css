@@ -336,6 +336,10 @@ body.editando .apostila mjx-container.busca-eq-atual > svg { background-image: l
 #barra #b-camada { color: #ff8000; }
 #barra #b-camada.ligada { background: #ffe2c4; border-color: #ff8000; }
 /* nome do editor, com link para o site */
+#modos #b-strata-leitor { margin-right: 4px; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; }
+#modos #b-strata-leitor:hover { text-decoration: underline; }
+#marcas-coment .marca-coment.atual { opacity: 1; background: #ff8000; color: #fff; box-shadow: 0 0 0 2px #ffb46b; }
+#marcas-coment .marca-coment.atual svg { fill: #ff8000; stroke: #fff; }
 #barra #b-strata { align-self: center; margin-left: 6px; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; }
 #barra .b-eq { font-family: ui-monospace, Consolas, monospace; font-weight: 600; min-width: 38px; }
 #barra .b-cor { width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
@@ -631,6 +635,9 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #aviso { background: #eceae6; color: #1b1b1b; }
   html.strata-escuro   html.strata-escuro #barra #b-camada { color: #ff9a3c; }
   html.strata-escuro #barra #b-strata { color: #ff9a3c; }
+  html.strata-escuro #modos #b-strata-leitor { color: #ff9a3c; }
+  html.strata-escuro #marcas-coment .marca-coment.atual { background: #ff9a3c; color: #1a1c21; }
+  html.strata-escuro #marcas-coment .marca-coment.atual svg { fill: #ff9a3c; stroke: #1a1c21; }
   html.strata-escuro #barra #barra-tabela, html.strata-escuro #barra .barra-ferr { background: #22252b; border-color: var(--ui-borda); color: var(--ui-texto); }
   html.strata-escuro #barra #barra-tabela .tab-cores .pt-pos { border-color: var(--ui-borda) !important; background: var(--ui-fundo); }
   html.strata-escuro #barra #barra-tabela .tab-cores .pt-pos.ativo { border-color: #ff9a3c !important; background: var(--ui-ativo); color: #ffc48a; }

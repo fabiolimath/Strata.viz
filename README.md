@@ -25,7 +25,7 @@ apresentação, edição), sem recarregar:
 No canto superior direito ficam o botão de **tema** (o ícone mostra o tema
 atual, sol no claro e lua no escuro; na 1ª vez segue o sistema; vale só na tela
 de quem lê, o arquivo não muda) e o **menu** ☰, no canto. No modo edição, o
-botão **Novo documento** aparece à esquerda do tema. O menu tem, em todos os modos, **Salvar para usar offline**
+botão **Novo documento** aparece à esquerda do tema. O menu tem, em todos os modos, **Exportar para usar offline**
 e o link para o site; na edição, também **Adicionar macros LaTeX** e a opção
 **Enter cria camada** (cada Enter no texto começa uma camada nova; preferência
 de quem edita, guardada no navegador). **Plano de fundo…** fica no menu nos três modos
@@ -34,15 +34,15 @@ de quem edita, guardada no navegador). **Plano de fundo…** fica no menu nos tr
 ### Versão do autor e versão para leitores
 
 O arquivo de sempre é a **versão do autor**: os três modos, o lápis de edição e,
-no menu ☰, **Salvar versão para leitores…**, que grava uma cópia com
+no menu ☰, **Exportar versão para leitores…**, que grava uma cópia com
 `<html data-strata="leitor">`. Essa **versão para leitores** (para publicar, por
 exemplo num AVA) só tem a leitura e a apresentação: sem lápis, sem Ctrl+\\ e
 sem `?editar`, sem Plano de fundo e sem Importar comentários. O menu dela tem
 **Abrir no editor (nova aba)**, que abre o mesmo endereço com `?autor&editar`
 numa aba nova (fora da página do AVA, se o documento estiver dentro dela) com o
 editor completo. A marca não é uma trava: `?autor` na URL, ou tirar o atributo,
-volta à versão do autor. No menu, a versão do autor tem **Salvar para usar
-offline (autor)** e **(leitores)**; a de leitores, só **Salvar para usar
+volta à versão do autor. No menu, a versão do autor tem **Exportar para usar
+offline (autor)** e **(leitores)**; a de leitores, só **Exportar para usar
 offline**, que salva a versão para leitores.
 
 Exemplo: [`exemplos/exemplo3.html`](exemplos/exemplo3.html) (um exemplo
@@ -285,7 +285,7 @@ MathJax (como o `fol.js` do site, que traz as macros do
 
 ## Sem internet
 
-- Menu ☰ → **Salvar para usar offline (autor)** ou **(leitores)**: baixa o
+- Menu ☰ → **Exportar para usar offline (autor)** ou **(leitores)**: baixa o
   documento aberto (como versão do autor ou para leitores) num arquivo único, com o `strata.js`, o `strata.css` e o MathJax completo
   (`tex-svg-full.js`) dentro (`<style id="strata-css">`,
   `<script id="strata-js">`, `<script id="strata-mathjax">`). Abre sem internet
