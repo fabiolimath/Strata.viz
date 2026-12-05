@@ -28,7 +28,22 @@ de quem lê, o arquivo não muda) e o **menu** ☰, no canto. No modo edição, 
 botão **Novo documento** aparece à esquerda do tema. O menu tem, em todos os modos, **Salvar para usar offline**
 e o link para o site; na edição, também **Adicionar macros LaTeX** e a opção
 **Enter cria camada** (cada Enter no texto começa uma camada nova; preferência
-de quem edita, guardada no navegador) e **Plano de fundo…** (veja abaixo).
+de quem edita, guardada no navegador). **Plano de fundo…** fica no menu nos três modos
+(veja abaixo).
+
+### Versão do autor e versão para leitores
+
+O arquivo de sempre é a **versão do autor**: os três modos, o lápis de edição e,
+no menu ☰, **Salvar versão para leitores…**, que grava uma cópia com
+`<html data-strata="leitor">`. Essa **versão para leitores** (para publicar, por
+exemplo num AVA) só tem a leitura e a apresentação: sem lápis, sem Ctrl+\\ e
+sem `?editar`, sem Plano de fundo e sem Importar comentários. O menu dela tem
+**Abrir no editor (nova aba)**, que abre o mesmo endereço com `?autor&editar`
+numa aba nova (fora da página do AVA, se o documento estiver dentro dela) com o
+editor completo. A marca não é uma trava: `?autor` na URL, ou tirar o atributo,
+volta à versão do autor. No menu, a versão do autor tem **Salvar para usar
+offline (autor)** e **(leitores)**; a de leitores, só **Salvar para usar
+offline**, que salva a versão para leitores.
 
 Exemplo: [`exemplos/exemplo3.html`](exemplos/exemplo3.html) (um exemplo
 resolvido de EDOs de 2ª ordem: camadas, marcações sobre termos já escritos,
@@ -253,7 +268,7 @@ MathJax (como o `fol.js` do site, que traz as macros do
   no PDF** ligada (menu ☰; preferência guardada no navegador), o PDF fica em
   folhas A4 e o que passa do fim continua na folha seguinte, com as margens.
   O Ctrl+P do navegador segue a mesma opção.
-- Menu ☰ → Plano de fundo… (edição): uma imagem que cobre a tela, parada atrás
+- Menu ☰ → Plano de fundo… (em qualquer modo, só na versão do autor; fora da edição, acende o disquete): uma imagem que cobre a tela, parada atrás
   do papel enquanto ele rola; não entra no PDF. Vai no arquivo, num
   `<style id="strata-fundo">` do `<head>` que define `--strata-fundo`
   (imagens acima de ~700 KB são reduzidas para 2560 px de largura, em JPEG).
@@ -270,11 +285,11 @@ MathJax (como o `fol.js` do site, que traz as macros do
 
 ## Sem internet
 
-- Menu ☰ → **Salvar para usar offline**: baixa o documento aberto num arquivo
-  único, com o `strata.js`, o `strata.css` e o MathJax completo
+- Menu ☰ → **Salvar para usar offline (autor)** ou **(leitores)**: baixa o
+  documento aberto (como versão do autor ou para leitores) num arquivo único, com o `strata.js`, o `strata.css` e o MathJax completo
   (`tex-svg-full.js`) dentro (`<style id="strata-css">`,
   `<script id="strata-js">`, `<script id="strata-mathjax">`). Abre sem internet
-  e pode ser editado e salvo de novo.
+  e (na versão do autor) pode ser editado e salvo de novo.
 - [`strata-offline.zip`](https://fabiolimath.github.io/Strata.viz/strata-offline.zip)
   (montado pelo workflow do Pages): uma pasta com o `strata.js`, o `strata.css`,
   o `mathjax/tex-svg-full.js` e o exemplo apontando para eles. Documentos novos

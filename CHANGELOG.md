@@ -2,6 +2,12 @@
 
 ## Próxima versão
 
+- Versão para leitores: menu ☰ → Salvar versão para leitores… grava uma cópia com
+  `<html data-strata="leitor">`, só com leitura e apresentação (sem lápis, Ctrl+\\, `?editar`, Plano de
+  fundo e Importar). O menu dela abre o editor completo numa aba nova (`?autor&editar`). Salvar para
+  usar offline vira duas opções na versão do autor (autor e leitores) e uma na de leitores.
+- Plano de fundo… e Remover plano de fundo ficam no menu também na leitura e na apresentação (versão
+  do autor); a mudança acende o disquete.
 - Comentários das camadas: botão ao lado do contador e caixa na base da tela, que acompanha a
   camada. Na edição, comentário do documento (`data-comentario`, gravado no arquivo); na
   apresentação, comentário do leitor (só no navegador), que sai num arquivo pelo menu ☰ → Enviar

@@ -97,7 +97,7 @@
 <nav id="sumario" aria-label="Painel de navegação">
   <div id="pn-abas" role="tablist"><button type="button" role="tab" data-aba="sumario" aria-selected="true">Sumário</button><button type="button" role="tab" data-aba="comentarios" aria-selected="false">Comentários<span id="pn-n-coment"></span></button><button type="button" role="tab" data-aba="paginas" aria-selected="false">Páginas</button></div>
   <div class="pn-aba" data-aba="sumario"><ol id="sum-lista"></ol></div>
-  <div class="pn-aba" data-aba="comentarios" hidden><div class="pn-acoes"><button type="button" id="pn-importar" title="Abre arquivos de comentários enviados por leitores e mostra os comentários aqui">Importar…</button><select id="pn-filtro" title="Quais comentários mostrar" aria-label="Mostrar"><option value="">Todos</option><option value="meu">Meus</option><option value="doc">Do documento</option><option value="imp">Importados</option></select></div><div id="pn-coment"></div></div>
+  <div class="pn-aba" data-aba="comentarios" hidden><div class="pn-acoes"><button type="button" id="pn-importar" class="so-autor" title="Abre arquivos de comentários enviados por leitores e mostra os comentários aqui">Importar…</button><select id="pn-filtro" title="Quais comentários mostrar" aria-label="Mostrar"><option value="">Todos</option><option value="meu">Meus</option><option value="doc">Do documento</option><option value="imp">Importados</option></select></div><div id="pn-coment"></div></div>
   <div class="pn-aba" data-aba="paginas" hidden><label class="pn-mini-op"><input type="checkbox" id="pn-miniaturas"> Miniaturas</label><ol id="pn-paginas"></ol></div>
 </nav>
 <div id="modos">
@@ -106,7 +106,7 @@
   <button type="button" id="b-novo" title="Novo documento: abre, numa nova aba, uma página em branco com o mesmo editor" aria-label="Novo documento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8l5 5v6"></path><path d="M13 3v5h5"></path><path d="M5 3v18h8"></path><path d="M18 16v6M15 19h6"></path></svg></button>
   <button type="button" id="b-tema" title="Tema claro (clique para o escuro; só nesta tela, o arquivo não muda)" aria-label="Tema claro ou escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></button>
   <span class="menu-strata"><button type="button" id="b-menu" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"></path></svg></button>
-    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-edicao" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-edicao" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitemcheckbox" id="mi-destacar" class="fora-edicao" aria-checked="true" title="No modo leitura, clicar no texto escolhe a camada dele; com esta opção ligada, a camada pisca (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Destacar a camada ao clicar</button><button type="button" role="menuitem" id="mi-enviar" title="Baixa um arquivo com os seus comentários das camadas, para mandar ao professor ou autor"><span class="mi-check" aria-hidden="true"></span>Enviar comentários…</button><button type="button" role="menuitem" id="mi-importar" title="Abre arquivos de comentários enviados por leitores (podem ser vários de uma vez)"><span class="mi-check" aria-hidden="true"></span>Importar comentários…</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Salvar para usar offline</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
+    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-autor" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-autor" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitemcheckbox" id="mi-destacar" class="fora-edicao" aria-checked="true" title="No modo leitura, clicar no texto escolhe a camada dele; com esta opção ligada, a camada pisca (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Destacar a camada ao clicar</button><button type="button" role="menuitem" id="mi-enviar" title="Baixa um arquivo com os seus comentários das camadas, para mandar ao professor ou autor"><span class="mi-check" aria-hidden="true"></span>Enviar comentários…</button><button type="button" role="menuitem" id="mi-importar" class="so-autor" title="Abre arquivos de comentários enviados por leitores (podem ser vários de uma vez)"><span class="mi-check" aria-hidden="true"></span>Importar comentários…</button><button type="button" role="menuitem" id="mi-editor" class="so-leitor" title="Abre este documento numa aba nova, com o editor completo (versão do autor). Esta aba continua como está."><span class="mi-check" aria-hidden="true"></span>Abrir no editor (nova aba)</button><button type="button" role="menuitem" id="mi-leitores" class="so-autor" title="Salva uma cópia para publicar: só com os modos leitura e apresentação, sem o lápis de edição; os comentários dos leitores vão no Enviar"><span class="mi-check" aria-hidden="true"></span>Salvar versão para leitores…</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span><span class="mi-txt">Salvar para usar offline</span></button><button type="button" role="menuitem" id="mi-offline-leitor" class="so-autor" title="Baixa a versão para leitores num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Salvar para usar offline (leitores)</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
   <span id="modos-v">
   <button type="button" id="m-leitura" data-modo="leitura" title="Modo leitura" aria-label="Modo leitura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.5 4.3 12 6c3.5-1.7 6.5-1.7 9-.5V19c-2.5-1.2-5.5-1.2-9 .5-3.5-1.7-6.5-1.7-9-.5z"></path><path d="M12 6v13.5"></path></svg></button>
   <button type="button" id="m-aula" data-modo="aula" title="Modo apresentação (camadas). Clique de novo para voltar ao modo anterior" aria-label="Modo apresentação"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M12 16v3M8 21l4-2 4 2"></path><path d="M10 7.8v4.4l3.8-2.2z"></path></svg></button>
@@ -279,6 +279,10 @@
   function iniciar() {
     if (!document.querySelector('main.apostila')) { console.warn('[strata] a página não tem <main class="apostila">'); return; }
     porInterface();
+    // versão para leitores (<html data-strata="leitor">): só leitura e apresentação, sem o lápis.
+    // ?autor abre o mesmo arquivo com o editor completo (menu ☰ → Abrir no editor)
+    const LEITOR = document.documentElement.dataset.strata === 'leitor' && !new URLSearchParams(location.search).has('autor');
+    document.body.classList.toggle('strata-leitor', LEITOR);
     // versão do documento: os comentários dos leitores valem para a versão em que foram escritos
     const mainIni = document.querySelector('main.apostila');
     var VERSAO_INICIAL = mainIni.dataset.versao || versaoDe(mainIni);
@@ -286,7 +290,7 @@
     mathjaxCarregado.catch(() => console.warn('[strata] MathJax não carregou (sem internet?)'));
 
     // Novo documento (?novo): a mesma ferramenta, com uma única página em branco
-    if (new URLSearchParams(location.search).has('novo')) {
+    if (!LEITOR && new URLSearchParams(location.search).has('novo')) {
       document.querySelector('main.apostila').innerHTML = '<section class="pagina"><p><br></p><div class="rodape">1</div></section>';
       document.title = 'Novo documento';
       // o arquivo novo vai ser salvo em outra pasta: os endereços do Strata viram absolutos
@@ -400,6 +404,7 @@
       if (typeof lerCursor === 'function') lerCursor();
     }
     function mudarModo(novo, inicio) {
+      if (novo === 'edicao' && LEITOR) return;   // a versão para leitores não edita
       const antes = modoAtual();
       if (novo === antes && !inicio) return;
       if (!inicio) MODO_ANT = antes;
@@ -426,7 +431,8 @@
         else if (ref) mostrarAte(ref, !!cursor); else { AULA.k = 0; atualizarContador(); }
       }
       document.querySelectorAll('#modos [data-modo]').forEach(b => b.classList.toggle('ativo', b.dataset.modo === novo));
-      try { history.replaceState(null, '', location.pathname + (novo === 'aula' ? '?aula' : novo === 'edicao' ? '?editar' : '') + location.hash); } catch (e) {}
+      const qs = [new URLSearchParams(location.search).has('autor') && 'autor', novo === 'aula' && 'aula', novo === 'edicao' && 'editar'].filter(Boolean).join('&');   // ?autor continua no endereço
+      try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {}
       desenharMarcas();
       restaurar(a);
       if (ultimaVista && ultimaVista.isConnected) cursorNoFimDe(ultimaVista);
@@ -1364,8 +1370,11 @@
     };
 
     // salvar: devolve as fórmulas para LaTeX e grava o HTML
-    function gerarHTML() {
+    // leitor: true grava a versão para leitores; false, a do autor; sem opção, como o arquivo está
+    function gerarHTML(op) {
       const doc = document.documentElement.cloneNode(true);
+      if (op && op.leitor === true) doc.setAttribute('data-strata', 'leitor');
+      else if (op && op.leitor === false && doc.getAttribute('data-strata') === 'leitor') doc.removeAttribute('data-strata');
       doc.querySelectorAll('mjx-container').forEach(c => {
         const t = c.dataset.tex; if (t == null) { c.remove(); return; }
         c.replaceWith(document.createTextNode(c.dataset.display === '1' ? '\\[ ' + t.trim() + ' \\]' : '\\(' + t + '\\)'));
@@ -1490,9 +1499,12 @@
     // O <script>/<link> do Strata viram <script id="strata-js">/<style id="strata-css"> com o código,
     // e entra o MathJax completo (tex-svg-full.js, que não busca extensões na internet).
     const emLinha = t => t.replace(/<\/(script|style)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
-    async function salvarOffline() {
-      const nome = (new URLSearchParams(location.search).has('novo') ? 'novo_documento' : (decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '') || 'documento')).replace(/-offline$/, '') + '-offline.html';
-      const html = gerarHTML();
+    const nomeBase = () => (new URLSearchParams(location.search).has('novo') ? 'novo_documento' : (decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '') || 'documento')).replace(/-offline$/, '').replace(/-leitor$/, '');
+    async function salvarOffline(leitor) {
+      // na versão para leitores, a cópia offline também é para leitores
+      if (LEITOR) leitor = true;
+      const nome = nomeBase() + (leitor ? '-leitor' : '') + '-offline.html';
+      const html = gerarHTML({ leitor: !!leitor });
       if (document.getElementById('strata-js')) { baixar(html, nome); avisar('Baixado ✓'); return; }   // já é offline
       avisar('Preparando a cópia offline…');
       let js, css, mj;
@@ -1511,12 +1523,26 @@
       baixar('<!doctype html>\n' + d.documentElement.outerHTML.replace(/^(<html[^>]*>)<head>/, '$1\n<head>') + '\n', nome);
       avisar('Baixado ✓');
     }
-    $('mi-offline').onclick = salvarOffline;
+    $('mi-offline').onclick = () => salvarOffline(false);
+    $('mi-offline-leitor').onclick = () => salvarOffline(true);
+    if (!LEITOR) $('mi-offline').querySelector('.mi-txt').textContent = 'Salvar para usar offline (autor)';
+    $('mi-editor').onclick = () => window.open(location.pathname + '?autor&editar' + location.hash, '_blank');
+    // versão para leitores: o mesmo documento, marcado para abrir sem o editor
+    $('mi-leitores').onclick = async () => {
+      const html = gerarHTML({ leitor: true }), nome = nomeBase() + '-leitor.html';
+      const emIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+      try {
+        if (window.showSaveFilePicker && !emIframe) {
+          const h = await showSaveFilePicker({ suggestedName: nome, types: [{ description: 'Página HTML', accept: { 'text/html': ['.html'] } }] });
+          const w = await h.createWritable(); await w.write(html); await w.close(); avisar('Versão para leitores salva ✓');
+        } else { baixar(html, nome); avisar('Versão para leitores baixada ✓'); }
+      } catch (e) { if (e.name !== 'AbortError') { baixar(html, nome); avisar('Versão para leitores baixada ✓'); } }
+    };
     $('b-salvar').onclick = salvar;
     $('b-novo').onclick = () => window.open(location.pathname + '?novo', '_blank');
     $('b-salvar').addEventListener('mousedown', e => e.preventDefault());
     document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && (ED.sujo || document.body.classList.contains('editando'))) { e.preventDefault(); salvar(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !LEITOR && (ED.sujo || document.body.classList.contains('editando'))) { e.preventDefault(); salvar(); }
     });
     window.addEventListener('beforeunload', e => { if (ED.sujo) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -4310,7 +4336,7 @@
       const mod = (ev.ctrlKey || ev.metaKey) && !altgr, ed = document.body.classList.contains('editando');
       const tecla = l => ev.code === 'Key' + l || ev.key.toLowerCase() === l.toLowerCase();
       let f = null;
-      if (mod && !ev.altKey && (ev.key === '\\' || ev.code === 'Backslash' || ev.code === 'IntlBackslash')) f = () => $('m-edicao').click();
+      if (mod && !ev.altKey && !LEITOR && (ev.key === '\\' || ev.code === 'Backslash' || ev.code === 'IntlBackslash')) f = () => $('m-edicao').click();
       else if (ed && mod && !alt && !ev.shiftKey && tecla('Q')) f = () => $('b-olho').click();
       else if (ed && alt && !mod && !ev.shiftKey && (tecla('X') || ev.key === '≈')) f = () => $('b-inline').click();
       else if (ed && alt && !mod && !ev.shiftKey && (tecla('C') || ev.key === 'ç' || ev.key === 'Ç' || ev.key === '₢')) f = () => $('b-camada').click();
@@ -5763,7 +5789,7 @@
     (() => { let a = null; try { a = localStorage.getItem('strata-painel-aba'); } catch (e) {} if (a && a !== 'sumario') mostrarAba(a); })();
 
     if (MODO_AULA) mudarModo('aula', true);
-    else if (new URLSearchParams(location.search).has('editar') || new URLSearchParams(location.search).has('novo')) mudarModo('edicao', true);
+    else if (!LEITOR && (new URLSearchParams(location.search).has('editar') || new URLSearchParams(location.search).has('novo'))) mudarModo('edicao', true);
     else mudarModo('leitura', true);
 
     mathjaxCarregado.then(() => MathJax.startup.promise).then(() => MathJax.typesetPromise()).then(guardarTex).then(montarSumario).then(() => desenharMarcas()).then(() => setTimeout(oferecerRascunho, 300));
