@@ -2,6 +2,10 @@
 
 ## Próxima versão
 
+- Site e README no estado atual: nova seção Comentários das camadas, versão do autor e versão para
+  leitores em "Começar e publicar", menu e atalhos atualizados; animação nova do modo leitura (setas
+  pelas camadas, clique no texto, comentário) e capturas refeitas da apresentação, das camadas e do
+  tema escuro.
 - Versão para leitores: menu ☰ → Exportar versão para leitores… grava uma cópia com
   `<html data-strata="leitor">`, só com leitura e apresentação (sem lápis, Ctrl+\\, `?editar` e Plano de
   fundo; Importar comentários continua, para leitores trocarem comentários entre si). O menu dela abre o editor completo numa aba nova (`?autor&editar`). Salvar para

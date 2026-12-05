@@ -119,7 +119,7 @@
 </header>
 
 <nav class="indice" aria-label="Nesta página"><div class="larg">
-  <a href="#modos">Os três modos</a><a href="#camadas">Camadas</a><a href="#tipos">Sobreposições</a><a href="#editor">Editor visual</a><a href="#macros">Macros LaTeX</a><a href="#comecar">Começar</a>
+  <a href="#modos">Os três modos</a><a href="#camadas">Camadas</a><a href="#tipos">Sobreposições</a><a href="#comentarios">Comentários</a><a href="#editor">Editor visual</a><a href="#macros">Macros LaTeX</a><a href="#comecar">Começar e publicar</a>
 </div></nav>
 
 <main>
@@ -133,15 +133,15 @@
       <div class="slide-texto">
         <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.5 4.3 12 6c3.5-1.7 6.5-1.7 9-.5V19c-2.5-1.2-5.5-1.2-9 .5-3.5-1.7-6.5-1.7-9-.5z"/><path d="M12 6v13.5"/></svg></div>
         <h3>Leitura</h3>
-        <p>O modo padrão. Páginas A4 em rolagem contínua, com tudo visível. É o texto que fica para quem lê depois, com sumário lateral e zoom normal do navegador.</p>
+        <p>O modo padrão. Páginas A4 em rolagem contínua, com tudo visível. É o texto que fica para quem lê depois, com zoom normal do navegador e um painel lateral de navegação (sumário, comentários e páginas). As setas <kbd>←</kbd> <kbd>→</kbd> ou os botões de camada, embaixo à direita, percorrem as camadas: cada uma pisca no texto e a página rola só o necessário. Um clique no texto escolhe a camada dele, e o botão de comentário abre a caixa de comentários daquela camada.</p>
       </div>
-      <figure><a href="img/leitura.webp"><img src="img/leitura.webp" alt="Página do exemplo no modo leitura, com o texto e as fórmulas completos" loading="lazy"></a></figure>
+      <figure><a href="img/leitura.webp"><img src="img/leitura.webp" alt="Animação do modo leitura: as setas percorrem as camadas, que piscam no texto enquanto a página rola; um clique em Regra do Produto escolhe a camada dela, que recebe um comentário; a marquinha aparece na margem e o painel lista o comentário" loading="lazy"></a></figure>
     </div>
     <div class="slide" id="modo-apresentacao" role="group" aria-roledescription="slide" aria-label="Apresentação">
       <div class="slide-texto">
         <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v3M8 21l4-2 4 2"/><path d="M10 7.8v4.4l3.8-2.2z"/></svg></div>
         <h3>Apresentação</h3>
-        <p>As camadas aparecem uma a uma, como numa explicação feita no quadro. Avance com <kbd>→</kbd>, Espaço ou o passador de slides; volte com <kbd>←</kbd>. A página rola sozinha.</p>
+        <p>As camadas aparecem uma a uma, como numa explicação feita no quadro. Avance com <kbd>→</kbd>, Espaço ou o passador de slides; volte com <kbd>←</kbd>. A página rola sozinha. O contador embaixo à direita mostra em que camada você está, e o botão ao lado dele abre um comentário sobre ela.</p>
       </div>
       <figure><a href="img/apresentacao.webp"><img src="img/apresentacao.webp" alt="Animação do modo apresentação: as 28 camadas do exemplo aparecendo uma a uma, com texto, fórmulas e destaques coloridos sobre termos já escritos" loading="lazy"></a></figure>
     </div>
@@ -149,7 +149,7 @@
       <div class="slide-texto">
         <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div>
         <h3>Edição</h3>
-        <p>Você edita direto na página, como num processador de texto, com fórmulas em LaTeX. Cada camada tem uma âncora: uma linha laranja fina, na margem ou sob o primeiro caractere da camada, que não ocupa lugar no texto. Aqui, uma camada nova com uma fórmula (<kbd>Alt</kbd>+<kbd>X</kbd>) e, depois, uma marcação sobre um termo dela.</p>
+        <p>Você edita direto na página, como num processador de texto, com fórmulas em LaTeX. Cada camada tem uma âncora: uma linha laranja fina, na margem ou sob o primeiro caractere da camada, que não ocupa lugar no texto. <kbd>Alt</kbd>+<kbd>←</kbd> <kbd>→</kbd> andam de âncora em âncora, e a camada atual é a mesma ao trocar de modo. Aqui, uma camada nova com uma fórmula (<kbd>Alt</kbd>+<kbd>X</kbd>) e, depois, uma marcação sobre um termo dela.</p>
       </div>
       <figure><a href="img/edicao.webp"><img src="img/edicao.webp" alt="Animação do modo edição: uma camada nova começa no fim de uma linha, recebe o texto e uma fórmula digitada em LaTeX, e depois a ferramenta de marcação destaca um termo da fórmula" loading="lazy"></a></figure>
     </div>
@@ -159,7 +159,7 @@
   <div class="duas" style="margin-top:28px">
     <div>
       <h3>Tema escuro e menu</h3>
-      <p class="lead" style="margin:0">No canto superior direito, o botão do tema mostra o tema atual (sol no claro, lua no escuro) e, clicado, troca para o outro: o papel, o texto, as fórmulas e as cores das marcações se adaptam. Na primeira vez, o Strata segue o tema do sistema; depois, a escolha fica lembrada no navegador, só na sua tela, e o arquivo não muda. Ao lado fica o menu <b>☰</b>, com Salvar para usar offline e o link para esta página; no modo edição, ele também tem Adicionar macros LaTeX a opção <b>Enter cria camada</b> (ligada, cada Enter no texto começa uma camada nova) e <b>Plano de fundo…</b>, uma imagem parada atrás do papel enquanto ele rola, que não vai para o PDF, e o botão de <b>Novo documento</b> aparece à esquerda do tema.</p>
+      <p class="lead" style="margin:0">No canto superior direito, o botão do tema mostra o tema atual (sol no claro, lua no escuro) e, clicado, troca para o outro: o papel, o texto, as fórmulas e as cores das marcações se adaptam. Na primeira vez, o Strata segue o tema do sistema; depois, a escolha fica lembrada no navegador, só na sua tela, e o arquivo não muda. Ao lado fica o menu <b>☰</b>: enviar e importar comentários, exportar para usar offline, exportar PDF e o link para esta página. Na versão do autor, ele também tem <b>Plano de fundo…</b> (uma imagem parada atrás do papel enquanto ele rola, que não vai para o PDF) e <b>Exportar versão para leitores…</b>; no modo edição, <b>Adicionar macros LaTeX…</b> e a opção <b>Enter cria camada</b>, e o botão de <b>Novo documento</b> aparece à esquerda do tema.</p>
     </div>
     <figure><a href="img/escuro.webp"><img src="img/escuro.webp" alt="O exemplo no modo apresentação com o tema escuro: papel cinza-escuro, texto claro e destaques coloridos" loading="lazy"></a></figure>
   </div>
@@ -207,6 +207,20 @@
   <p class="lead" style="margin-top:14px">As marcações usam seis cores (amarelo, verde, laranja, azul, rosa e vermelho), e a anotação de texto usa as cores do texto.</p>
 </section>
 
+<section id="comentarios" class="larg">
+  <h2>Comentários das camadas</h2>
+  <p class="lead">Cada camada pode receber comentários, como uma dúvida anotada ao lado de uma linha da conta. O botão de comentário, ao lado do contador de camadas, abre uma caixa na base da tela para a camada atual, e ela acompanha as setas.</p>
+  <div class="duas">
+    <ol class="passos">
+      <li><b>De quem lê</b>: na leitura e na apresentação, o comentário fica só no navegador de quem escreveu, preso à versão do documento. O botão laranja no alto, à direita, aparece com o número de comentários ainda não enviados e manda todos num arquivo pequeno (ou copia o texto), para o professor ou para um colega.</li>
+      <li><b>Importar</b>: quem recebe o arquivo abre pelo menu <b>☰</b> → <b>Importar comentários…</b> (podem ser vários de uma vez), e os comentários aparecem nas camadas com o nome de quem escreveu.</li>
+      <li><b>Do documento</b>: no modo edição, o comentário é do autor e fica gravado no arquivo, para todos verem, como uma nota sobre aquela camada.</li>
+      <li><b>Onde ver</b>: as camadas comentadas ganham uma marquinha na margem (destacada enquanto o comentário está aberto), e a aba Comentários do painel lista todos, com um filtro. Clicar num deles abre a caixa; a página só rola se a camada não estiver à vista. O PDF sai sem comentários.</li>
+    </ol>
+    <figure><a href="img/comentarios.webp"><img src="img/comentarios.webp" alt="Modo apresentação com a caixa de comentários aberta na base da tela, para a camada 17, com a pergunta Por que aplicar a regra do produto aqui?; a marquinha da camada destacada na margem e o botão laranja de enviar com o número 2" loading="lazy"></a><figcaption>Um comentário de leitor na apresentação: a caixa da camada, a marquinha destacada e o botão de enviar.</figcaption></figure>
+  </div>
+</section>
+
 <section id="editor" class="larg">
   <h2>O básico do editor visual</h2>
   <p class="lead">Clique no lápis (ou <kbd>Ctrl</kbd>+<kbd>\</kbd>) e escreva. Não é preciso mexer em código.</p>
@@ -225,7 +239,8 @@
   </div>
   <h3 style="margin-top:28px">Atalhos</h3>
   <table class="atalhos">
-    <tr><td><kbd>→</kbd> <kbd>Espaço</kbd> <kbd>PageDown</kbd> / <kbd>←</kbd> <kbd>PageUp</kbd></td><td>Próxima / camada anterior, no modo apresentação</td></tr>
+    <tr><td><kbd>→</kbd> <kbd>Espaço</kbd> <kbd>PageDown</kbd> / <kbd>←</kbd> <kbd>PageUp</kbd></td><td>Próxima / camada anterior, na apresentação (na leitura, <kbd>→</kbd> e <kbd>←</kbd>)</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>→</kbd> / <kbd>Alt</kbd>+<kbd>←</kbd></td><td>Próxima / âncora anterior, no modo edição</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>\</kbd></td><td>Entra e sai do modo edição</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>X</kbd></td><td>Fórmula na linha</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>C</kbd></td><td>Camada no ponto do cursor</td></tr>
@@ -261,12 +276,12 @@
 </section>
 
 <section id="comecar" class="larg">
-  <h2>Começar</h2>
+  <h2>Começar e publicar</h2>
   <div class="duas">
     <ol class="passos">
       <li>Abra o <a href="exemplos/exemplo3.html">exemplo</a>, entre no modo edição (lápis) e clique em <b>Novo documento</b>, no canto superior direito. Abre uma página em branco, já no modo edição, com as mesmas macros do exemplo (o bloco do Preambulo).</li>
       <li>Escreva o texto e salve com <kbd>Ctrl</kbd>+<kbd>S</kbd>. No Chrome e no Edge, escolha onde gravar; nos outros navegadores, o arquivo é baixado.</li>
-      <li>Para continuar depois, abra o arquivo no navegador (dois cliques) e clique no lápis. Para publicar, ponha o arquivo em qualquer site ou plataforma que aceite HTML, inclusive dentro de um iframe.</li>
+      <li>Para continuar depois, abra o arquivo no navegador (dois cliques) e clique no lápis. Para publicar, use o menu <b>☰</b> → <b>Exportar versão para leitores…</b> e ponha essa cópia em qualquer site ou plataforma que aceite HTML, inclusive dentro de um iframe, como num ambiente virtual de aprendizagem.</li>
     </ol>
     <div class="cartao">
       <h3>O que fica no arquivo</h3>
@@ -274,10 +289,12 @@
       <p style="margin:0">A estrutura do HTML está descrita no <a href="https://github.com/fabiolimath/Strata.viz#readme">README</a>, para quem quiser escrever à mão.</p>
     </div>
   </div>
+  <h3 style="margin-top:28px">Versão do autor e versão para leitores</h3>
+  <p class="lead">O arquivo em que você escreve é a versão do autor, com os três modos e o lápis. A versão para leitores é uma cópia só com a leitura e a apresentação: sem lápis e sem as opções de autor, com o link Strata.viz ao lado do painel e com os comentários funcionando igual. No menu dela, <b>Abrir no editor (nova aba)</b> abre o mesmo documento com o editor completo numa aba nova, fora da página do ambiente virtual. Não é uma trava, só uma interface mais simples para quem lê: <code>?autor</code> no endereço volta à versão do autor.</p>
   <h3 style="margin-top:28px">Sem internet</h3>
   <p class="lead">O editor e o MathJax vêm da internet. Para trabalhar sem ela, há dois caminhos:</p>
   <ul class="lead">
-    <li><b>Um documento só</b>: no menu <b>☰</b> de qualquer documento, <b>Salvar para usar offline</b> baixa um arquivo único, com o Strata e o MathJax dentro (cerca de 2,5 MB). Abre sem internet, nos três modos, e pode ser editado e salvo de novo.</li>
+    <li><b>Um documento só</b>: no menu <b>☰</b> de qualquer documento, <b>Exportar para usar offline</b> baixa um arquivo único, com o Strata e o MathJax dentro (cerca de 2,5 MB), que abre sem internet. Na versão do autor há duas opções: <b>(autor)</b>, que pode ser editado e salvo de novo, e <b>(leitores)</b>, a versão para leitores.</li>
     <li><b>Uma pasta para escrever</b>: o <a href="strata-offline.zip">pacote offline</a> (.zip) traz o <code>strata.js</code>, o <code>strata.css</code>, o MathJax e o exemplo. Os documentos novos, salvos na mesma pasta, usam esses arquivos.</li>
   </ul>
 </section>

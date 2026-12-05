@@ -15,21 +15,37 @@ trocados pela coluna de ícones à direita da tela (de cima para baixo: leitura,
 apresentação, edição), sem recarregar:
 
 - **Leitura** (padrão): páginas A4 em rolagem, tudo visível. O zoom do
-  navegador funciona normalmente.
+  navegador funciona normalmente. As setas `←` `→` (ou os botões ◀ ▶ embaixo
+  à direita) escolhem a camada, que pisca no texto; clicar no conteúdo escolhe
+  a camada dele.
 - **Apresentação** (`?aula` no endereço): as camadas aparecem uma a uma, como
   uma explicação no quadro. `→`, Espaço, PageDown avançam; `←`, PageUp voltam
   (funciona com passador de slides).
 - **Edição** (`?editar`, ou Ctrl+\\): edita o texto no próprio navegador. O
-  disquete (ou Ctrl+S) grava o arquivo.
+  disquete (ou Ctrl+S) grava o arquivo. Alt+`←` `→` andam de âncora em âncora.
+
+A camada atual passa de um modo para o outro. Nos três modos, o botão de
+comentário ao lado do contador de camadas abre a caixa de **comentários da
+camada**, e o botão do canto superior esquerdo abre o **Painel de navegação**
+(Sumário, Comentários e Páginas).
 
 No canto superior direito ficam o botão de **tema** (o ícone mostra o tema
 atual, sol no claro e lua no escuro; na 1ª vez segue o sistema; vale só na tela
-de quem lê, o arquivo não muda) e o **menu** ☰, no canto. No modo edição, o
-botão **Novo documento** aparece à esquerda do tema. O menu tem, em todos os modos, **Exportar para usar offline**
-e o link para o site; na edição, também **Adicionar macros LaTeX** e a opção
-**Enter cria camada** (cada Enter no texto começa uma camada nova; preferência
-de quem edita, guardada no navegador). **Plano de fundo…** fica no menu nos três modos
-(veja abaixo).
+de quem lê, o arquivo não muda) e o **menu** ☰. No modo edição, o botão
+**Novo documento** aparece à esquerda do tema. Enquanto houver comentários
+seus, aparece ali também o botão de enviar (laranja, com o número, enquanto
+houver algo não enviado). O menu tem:
+
+- em todos os modos: **Enviar comentários…**, **Importar comentários…**,
+  **Exportar para usar offline**, **Exportar PDF…**, **Quebra de página
+  automática no PDF** e **Sobre o Strata.viz**;
+- na versão do autor (veja abaixo): **Plano de fundo…**, **Exportar versão
+  para leitores…** e **Exportar para usar offline (leitores)**;
+- na leitura e na apresentação: **Destacar a camada ao clicar** (ligada, a
+  camada escolhida com um clique pisca);
+- na edição: **Adicionar macros LaTeX…** e **Enter cria camada** (cada Enter no
+  texto começa uma camada nova). As opções marcáveis são preferências guardadas
+  no navegador; o arquivo não muda.
 
 ### Versão do autor e versão para leitores
 
