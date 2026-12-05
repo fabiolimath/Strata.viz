@@ -97,7 +97,7 @@
 <nav id="sumario" aria-label="Painel de navegação">
   <div id="pn-abas" role="tablist"><button type="button" role="tab" data-aba="sumario" aria-selected="true">Sumário</button><button type="button" role="tab" data-aba="comentarios" aria-selected="false">Comentários<span id="pn-n-coment"></span></button><button type="button" role="tab" data-aba="paginas" aria-selected="false">Páginas</button></div>
   <div class="pn-aba" data-aba="sumario"><ol id="sum-lista"></ol></div>
-  <div class="pn-aba" data-aba="comentarios" hidden><div class="pn-acoes"><button type="button" id="pn-enviar" title="Baixa um arquivo com os seus comentários, para mandar ao professor ou autor">Enviar…</button><button type="button" id="pn-importar" title="Abre arquivos de comentários enviados por leitores e mostra os comentários aqui">Importar…</button><select id="pn-filtro" title="Quais comentários mostrar" aria-label="Mostrar"><option value="">Todos</option><option value="meu">Meus</option><option value="doc">Do documento</option><option value="imp">Importados</option></select></div><div id="pn-coment"></div></div>
+  <div class="pn-aba" data-aba="comentarios" hidden><div class="pn-acoes"><button type="button" id="pn-importar" title="Abre arquivos de comentários enviados por leitores e mostra os comentários aqui">Importar…</button><select id="pn-filtro" title="Quais comentários mostrar" aria-label="Mostrar"><option value="">Todos</option><option value="meu">Meus</option><option value="doc">Do documento</option><option value="imp">Importados</option></select></div><div id="pn-coment"></div></div>
   <div class="pn-aba" data-aba="paginas" hidden><label class="pn-mini-op"><input type="checkbox" id="pn-miniaturas"> Miniaturas</label><ol id="pn-paginas"></ol></div>
 </nav>
 <div id="modos">
@@ -5626,14 +5626,17 @@
     };
     $('pe-fechar').onclick = fecharEnviar;
     $('pe-nome').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); $('pe-baixar').click(); } else if (e.key === 'Escape') { e.preventDefault(); fecharEnviar(); } });
-    [$('mi-enviar'), $('pn-enviar'), $('b-enviar-com')].forEach(b => { b.onclick = abrirEnviar; });
+    [$('mi-enviar'), $('b-enviar-com')].forEach(b => { b.onclick = abrirEnviar; });
     // comentários ainda não enviados: o botão de enviar aparece no canto (como o de salvar)
     const assinaturaMeus = it => JSON.stringify(it.map(x => [x.k, x.texto]));
     function atualizarPendente() {
       const it = itensMeus(), e = lerLS(COM.chave, { versoes: {} }).enviado;
       const pend = it.length > 0 && !(e && e.versao === COM.versao && e.ass === assinaturaMeus(it));
+      // o botão fica enquanto houver comentários seus; laranja enquanto houver algo não enviado, apagado depois
+      document.body.classList.toggle('com-meus', it.length > 0);
       document.body.classList.toggle('com-pendente', pend);
       $('b-enviar-com').querySelector('.be-n').textContent = pend ? it.length : '';
+      $('b-enviar-com').title = pend ? 'Há comentários seus ainda não enviados: clique para enviar ao professor ou autor' : 'Seus comentários já foram enviados (ou copiados). Clique para enviar de novo';
     }
     function marcarEnviado() {
       const g = lerLS(COM.chave, { versoes: {} }); g.enviado = { versao: COM.versao, ass: assinaturaMeus(itensMeus()) }; gravarLS(COM.chave, g);

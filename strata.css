@@ -168,9 +168,10 @@ body.editando .apostila .duas-colunas { outline: 1px dashed #ffb366; outline-off
 #modos #b-salvar { display: none; background: #2a6; border-color: #2a6; color: #fff; }
 #modos #b-salvar:hover { background: #239a58; }
 body.sujo #modos #b-salvar { display: inline-flex; }
-#modos #b-enviar-com { display: none; position: relative; background: #ff8000; border-color: #ff8000; color: #fff; }
-#modos #b-enviar-com:hover { background: #e67300; }
-body.com-pendente #modos #b-enviar-com { display: inline-flex; }
+#modos #b-enviar-com { display: none; position: relative; color: #999; }
+body.com-meus #modos #b-enviar-com { display: inline-flex; }
+body.com-pendente #modos #b-enviar-com { background: #ff8000; border-color: #ff8000; color: #fff; }
+body.com-pendente #modos #b-enviar-com:hover { background: #e67300; }
 #modos #b-enviar-com .be-n { position: absolute; right: -5px; top: -6px; min-width: 15px; height: 15px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; background: #fff; color: #c25e00; border: 1px solid #ff8000; font: 700 10px/13px system-ui, sans-serif; }
 #modos #b-enviar-com .be-n:empty { display: none; }
 #modos .sep { width: 1px; height: 24px; background: #ccc; margin: 0 2px; display: none; }
@@ -624,7 +625,7 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #painel-marca button.ativo, html.strata-escuro #painel-desenho button.ativo, html.strata-escuro #barra .barra-ferr button.ativo, html.strata-escuro #editor-eq .ee-cor.ativo,
   html.strata-escuro #barra .combo-menu button.ativo, html.strata-escuro #barra .combo-menu button.ativo-fmt {
     background: var(--ui-ativo); border-color: #ff9a3c; color: #ffc48a; }
-  html.strata-escuro #modos #b-enviar-com { background: #ff9a3c !important; border-color: #ff9a3c !important; color: #1a1c21; }
+  html.strata-escuro body.com-pendente #modos #b-enviar-com { background: #ff9a3c !important; border-color: #ff9a3c !important; color: #1a1c21; }
   html.strata-escuro #modos #b-salvar, html.strata-escuro #ee-aplicar, html.strata-escuro #pm-ok { background: #2a6 !important; border-color: #2a6 !important; color: #fff; }
   html.strata-escuro #aviso { background: #eceae6; color: #1b1b1b; }
   html.strata-escuro   html.strata-escuro #barra #b-camada { color: #ff9a3c; }
