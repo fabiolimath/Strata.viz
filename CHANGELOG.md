@@ -2,6 +2,10 @@
 
 ## Próxima versão
 
+- Camadas do bloco de código: pairar na barra roxa abre um balão com uma âncora por camada criada
+  pelo código (sem arrastar); clicar seleciona a camada (destacada no gráfico, as outras apagadas),
+  que vale para ◀ ▶, comentários e as ferramentas. Desenhos sobre o bloco entram numa camada do
+  código e ficam guardados no bloco (`span.marca[data-camada-codigo]`).
 - Bloco de código (`div.codigo` com um `<template>`): HTML, SVG e JavaScript que desenham na página a
   cada abertura; o que o código cria não é gravado, e os elementos com a classe `fragment` viram
   camadas. No editor, combo de mídia → Código, com prévia; dois cliques no bloco reabrem o código.
