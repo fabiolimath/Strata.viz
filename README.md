@@ -120,7 +120,9 @@ salva como `novo_documento.html`.
     (uma camada só com sobreposições é um `<span class="fragment">` vazio); cada termo só
     aparece quando ele já está visível.
   - Tipos: `destaque`, `risca`, `circula`, `caixa`, `seta`, `liga` (seta do 1º
-    termo ao 2º), `check` e `texto` (`data-texto="..."`, fórmulas entre `$...$`).
+    termo ao 2º), `check`, `texto` (`data-texto="..."`, fórmulas entre `$...$`) e
+    `cancela-cima` / `cancela-baixo` (risco prolongado em seta, como o `\cancelto`, com
+    `data-texto` na ponta; sem `data-texto`, 0).
   - Cores: `amarelo`, `verde`, `laranja`, `azul`, `rosa`, `vermelho` (no
     `texto`: `preto`, `azul`, `laranja`, `vermelho`, `verde`, `roxo`).
 - **Desenho**: sobreposição da camada, como as marcações, com um traço por elemento:
@@ -128,7 +130,9 @@ salva como `novo_documento.html`.
   `ferramenta cor espessura [giro]: x,y x,y ...`, separados por `;`. O giro (graus,
   em torno do centro) só aparece em `ret` e `elipse`, guardados pelos dois cantos; nos
   outros, os pontos já ficam girados. Ferramentas:
-  `livre`, `marca` (marca-texto), `linha`, `seta`, `ret`, `elipse`; cores:
+  `livre`, `marca` (marca-texto), `linha`, `seta`, `ret`, `elipse`, `texto` (um ponto: o
+  começo do texto, na altura do meio dele; o texto vai em `data-texto`, fórmulas entre `$...$`,
+  e a espessura dá o tamanho); cores:
   `preto`, `azul`, `laranja`, `vermelho`, `verde`, `roxo`, `amarelo`. x conta da
   esquerda da página e y do alto do bloco em que a camada começa, em px de uma
   página de 860 px: o desenho acompanha esse bloco quando o texto de cima muda.
