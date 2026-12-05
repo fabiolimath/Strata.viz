@@ -575,6 +575,17 @@
         }
         t.before(d); d.append(t); mudou = true;
       });
+      // caixa de ambiente cujo primeiro bloco é uma camada: a caixa entra com essa camada (senão ficaria vazia,
+      // à mostra desde o início); a camada passa a ser a linha da caixa, com as sobreposições dela
+      document.querySelectorAll('section.pagina ' + LINHA_OBJ + ':not(.fragment) > div.ambiente').forEach(a => {
+        const L = a.parentElement; if (L.parentElement.closest('.fragment')) return;
+        const b0 = [...a.children].find(e => !e.matches('.ancora-camada, .marca')); if (!b0 || !b0.classList.contains('fragment')) return;
+        L.classList.add('fragment'); if (b0.dataset.junto) L.dataset.junto = b0.dataset.junto;
+        b0.classList.remove('fragment', 'visivel', 'camada-foco'); delete b0.dataset.junto; if (!b0.classList.length) b0.removeAttribute('class');
+        b0.querySelectorAll(':scope > .ancora-camada').forEach(x => x.remove());
+        [...b0.querySelectorAll('.marca')].filter(m => !m.parentElement.closest('.fragment') || m.parentElement.closest('.fragment') === L).forEach(m => moverSobre(m, L));
+        mudou = true;
+      });
       return mudou;
     }
 

@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- Correção: a caixa de um ambiente criado em volta de uma camada aparecia vazia desde o início; agora a caixa
+  entra com a camada do seu primeiro parágrafo (documentos antigos se ajustam ao abrir a edição).
 - Quebra de página: no combo de páginas, Quebra de página leva o que vem depois do parágrafo do cursor
   (ou o próprio parágrafo, com o cursor no começo dele) para uma página nova. Na edição, o fim de cada
   página mostra a quebra; Delete no fim da página, ou Backspace no começo da seguinte, junta as duas.
