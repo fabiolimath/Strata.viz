@@ -711,7 +711,7 @@ html.strata-escuro #painel-marca [data-tipo="risca"], html.strata-escuro #painel
   html.strata-escuro ::highlight(busca-atual) { background-color: #8a4a00; }
   html.strata-escuro #balao-ancoras { background: var(--ui-fundo); border-color: #6b4a8e; }
   html.strata-escuro #balao-ancoras button { background: #3a2a1a; }
-  html.strata-escuro #balao-ancoras button:hover, html.strata-escuro #balao-ancoras button.pairada { background: #5a3a18; }
+  html.strata-escuro #balao-ancoras button:hover, html.strata-escuro #balao-ancoras button.pairada { background: #a85a12; color: #fff; }
   html.strata-escuro #balao-ancoras button.sel { background: #ff8000; color: #fff; }
   html.strata-escuro #balao-ancoras .vao.cursor { background: var(--ui-texto); }
 }
@@ -906,7 +906,7 @@ body.editando .apostila .codigo-saida .fragment.camada-foco, body.editando .apos
 #balao-ancoras button.do-codigo:hover, #balao-ancoras button.do-codigo.pairada { background: #c8efe9; }
 #balao-ancoras button.do-codigo.sel { background: #0f8f82; color: #fff; }
 html.strata-escuro #balao-ancoras button.do-codigo { border-color: #35c9b8; color: #35c9b8; }
-html.strata-escuro #balao-ancoras button.do-codigo:hover, html.strata-escuro #balao-ancoras button.do-codigo.pairada { background: #14433e; }
+html.strata-escuro #balao-ancoras button.do-codigo:hover, html.strata-escuro #balao-ancoras button.do-codigo.pairada { background: #1f7f74; color: #fff; }
 html.strata-escuro #balao-ancoras button.do-codigo.sel { background: #35c9b8; color: #10201e; }
 html.strata-escuro #balao-ancoras button.do-codigo:not(.sel):not(:hover):not(.pairada):not(.da-ferr) { background: #12302d; }
 #balao-ancoras button.do-codigo.da-ferr { background: #9cc3ff; border-color: #2f6fe0; color: #1d4fae; }
