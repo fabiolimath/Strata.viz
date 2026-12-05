@@ -3,10 +3,11 @@
 ## Próxima versão
 
 - Versão para leitores: menu ☰ → Exportar versão para leitores… grava uma cópia com
-  `<html data-strata="leitor">`, só com leitura e apresentação (sem lápis, Ctrl+\\, `?editar`, Plano de
-  fundo e Importar). O menu dela abre o editor completo numa aba nova (`?autor&editar`). Salvar para
+  `<html data-strata="leitor">`, só com leitura e apresentação (sem lápis, Ctrl+\\, `?editar` e Plano de
+  fundo; Importar comentários continua, para leitores trocarem comentários entre si). O menu dela abre o editor completo numa aba nova (`?autor&editar`). Salvar para
   usar offline vira Exportar para usar offline, com duas opções na versão do autor (autor e leitores) e
-  uma na de leitores. A versão para leitores mostra "Strata.viz" (link para o site) no alto, ao lado do botão do Painel.
+  uma na de leitores. A versão para leitores mostra o ícone de camadas e "Strata.viz" (link para o site) no alto, ao lado do botão do Painel; o
+  link da barra de edição também ganhou o ícone.
 - Plano de fundo… e Remover plano de fundo ficam no menu também na leitura e na apresentação (versão
   do autor); a mudança acende o disquete.
 - Comentários: clicar num comentário (painel ou marquinha) só rola a página se a camada não estiver à

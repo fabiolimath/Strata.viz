@@ -37,7 +37,8 @@ O arquivo de sempre é a **versão do autor**: os três modos, o lápis de ediç
 no menu ☰, **Exportar versão para leitores…**, que grava uma cópia com
 `<html data-strata="leitor">`. Essa **versão para leitores** (para publicar, por
 exemplo num AVA) só tem a leitura e a apresentação: sem lápis, sem Ctrl+\\ e
-sem `?editar`, sem Plano de fundo e sem Importar comentários. O menu dela tem
+sem `?editar` e sem Plano de fundo (Importar comentários continua, para leitores
+trocarem comentários entre si). No alto, ao lado do Painel, mostra o link Strata.viz. O menu dela tem
 **Abrir no editor (nova aba)**, que abre o mesmo endereço com `?autor&editar`
 numa aba nova (fora da página do AVA, se o documento estiver dentro dela) com o
 editor completo. A marca não é uma trava: `?autor` na URL, ou tirar o atributo,
@@ -180,7 +181,7 @@ salva como `novo_documento.html`.
   camada (o de antes da 1ª camada, no `<main>`) e todos o veem. Na apresentação e na leitura, o
   comentário é do leitor: fica só no navegador, preso à versão do documento, e sai
   pelo menu ☰ → **Enviar comentários…** num arquivo pequeno, que abre no navegador
-  e que o autor abre com **Importar comentários…**. Ao salvar, o `<main>` recebe
+  e que o autor (ou outro leitor) abre com **Importar comentários…**. Ao salvar, o `<main>` recebe
   `data-versao`, uma assinatura do conteúdo (os comentários do documento não
   contam); comentários de outra versão aparecem à parte. Camadas comentadas ganham
   uma marquinha na margem. O PDF sai sem comentários.

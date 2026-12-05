@@ -338,6 +338,8 @@ body.editando .apostila mjx-container.busca-eq-atual > svg { background-image: l
 /* nome do editor, com link para o site */
 #b-strata-leitor { position: fixed; top: 10px; left: 58px; height: 34px; z-index: 66; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; line-height: 34px; }
 #b-strata-leitor:hover { text-decoration: underline; }
+#b-strata-leitor, #barra #b-strata { display: inline-flex; align-items: center; gap: 5px; }
+.ic-strata { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 #marcas-coment .marca-coment.atual { opacity: 1; background: #ff8000; color: #fff; box-shadow: 0 0 0 2px #ffb46b; }
 #marcas-coment .marca-coment.atual svg { fill: #ff8000; stroke: #fff; }
 #barra #b-strata { align-self: center; margin-left: 6px; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; }
