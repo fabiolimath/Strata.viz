@@ -8,6 +8,10 @@
   rótulos mais curtos, a ponta cortada esmaece (no celular, desliza com o dedo), a seção visível fica
   em laranja e o Manual vira um botão à direita. Correção: a página principal passava da largura da
   tela no celular (390 px).
+- Âncora pulsando: com Marcação ou Desenho ligados, a âncora da camada em que
+  as sobreposições entram ganha um anel azul e um halo suave que pulsa (também no balão das âncoras e na
+  camada do bloco de código), com o olho aberto ou fechado, no tema claro e no escuro. Pairar sobre
+  uma sobreposição faz a âncora da camada dela pulsar do mesmo jeito, na cor da âncora.
 - Correção: com o olho fechado, o Ctrl+X numa marcação ou num desenho volta a acender todas as âncoras
   até o clique na camada de destino (a regra que as mostrava perdia, no CSS, para a que as esconde).
 - Texto escrito no lugar: a marcação Texto, o Risco com seta e o Texto do desenho não pedem mais o
