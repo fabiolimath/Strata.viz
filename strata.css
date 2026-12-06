@@ -185,8 +185,6 @@ body.sujo #modos .sep { display: block; }
 /* modos: coluna flutuante à direita, sempre no mesmo lugar (leitura, apresentação, edição) */
 #modos-v { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; }
 #modos-v button { box-shadow: 0 1px 6px rgba(0,0,0,.12); }
-/* Novo documento só na edição, à esquerda do tema: surge sem mover o tema e o ☰ (o canto) */
-body:not(.editando) #modos #b-novo { display: none; }
 /* avisos e dicas: balão abaixo da barra */
 #aviso { position: fixed; z-index: 90; top: calc(var(--barra, 48px) + 10px); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 32px); box-sizing: border-box;
   background: #2b2b2b; color: #fff; font: 13px/1.4 system-ui, sans-serif; padding: 6px 12px; border-radius: 8px; box-shadow: 0 3px 12px rgba(0,0,0,.25); pointer-events: none; text-align: center; }
@@ -566,7 +564,7 @@ body.editando .apostila mjx-container.eq-sel > svg { background: #b4d7ff; border
 #modos #menu-strata { left: auto; right: 0; }
 body:not(.editando) #menu-strata .so-edicao { display: none; }
 /* versão para leitores: sem edição, sem Novo, sem Salvar; itens só do autor somem */
-body.strata-leitor #m-edicao, body.strata-leitor #b-novo, body.strata-leitor #b-salvar, body.strata-leitor .so-autor { display: none !important; }
+body.strata-leitor #m-edicao, body.strata-leitor #b-salvar, body.strata-leitor .so-autor { display: none !important; }
 body:not(.strata-leitor) .so-leitor { display: none !important; }
 body.editando #menu-strata .fora-edicao, body.aula #menu-strata .fora-edicao { display: none; }
 body:has(#menu-strata:not([hidden])) #b-sumario { z-index: 59; }   /* o menu aberto fica por cima do botão Sumário */
@@ -581,6 +579,15 @@ html.strata-medir-pdf .apostila section.pagina { width: 860px !important; max-wi
 .menu-strata #menu-strata button { display: block; height: auto; min-width: 0; width: 100%; text-align: left; font: inherit; padding: 7px 10px; border: 0; border-radius: 5px; background: none; color: #333; cursor: pointer; white-space: nowrap; }
 .menu-strata #menu-strata button:hover { background: #ffe2c4; color: #000; }
 #menu-strata .mi-check { display: inline-block; width: 22px; vertical-align: -2px; }
+/* submenus (Novo documento ▸, Exportar ▸): abrem à esquerda do menu, ao pairar ou com um clique */
+#menu-strata .mi-sub { position: relative; display: block; }
+#menu-strata .mi-sub-menu { display: none; position: absolute; top: -5px; right: 100%; z-index: 91; min-width: 190px; flex-direction: column;
+  background: #fff; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); padding: 4px; }
+#menu-strata .mi-sub.aberto > .mi-sub-menu { display: flex; }
+@media (hover: hover) { #menu-strata .mi-sub:hover > .mi-sub-menu { display: flex; } }
+#menu-strata .mi-sub.aberto > .mi-sub-b, #menu-strata .mi-sub:hover > .mi-sub-b { background: #ffe2c4; color: #000; }
+#menu-strata .mi-seta { font-size: 11px; color: #888; }
+#menu-strata .mi-sep { display: block; height: 1px; margin: 4px 6px; background: #ddd; }
 #menu-strata [role="menuitemcheckbox"] .mi-check::before { content: ""; display: block; box-sizing: border-box; width: 14px; height: 14px;
   border: 1.5px solid #888; border-radius: 3px; background: #fff; }
 #menu-strata [aria-checked="true"] .mi-check::before { content: "✓"; border-color: #ff8000; background: #ff8000; color: #fff;
@@ -690,7 +697,7 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #passos #b-coment.tem { background: #ff9a3c; border-color: #ff9a3c; color: #1a1c21; }
   html.strata-escuro #marcas-coment .marca-coment { color: #ff9a3c; }
   html.strata-escuro #marcas-coment .marca-coment svg { fill: var(--ui-ativo); }
-  html.strata-escuro #barra .combo-menu, html.strata-escuro #menu-strata, html.strata-escuro .painel-mini,
+  html.strata-escuro #barra .combo-menu, html.strata-escuro #menu-strata, html.strata-escuro #menu-strata .mi-sub-menu, html.strata-escuro .painel-mini,
   html.strata-escuro #editor-eq, html.strata-escuro #painel-marca, html.strata-escuro #painel-desenho {
     background: var(--ui-fundo); border-color: var(--ui-borda); color: var(--ui-texto); }
   html.strata-escuro #barra #c-estilo .combo-menu .ci, html.strata-escuro #barra #c-estilo .combo-menu button { color: var(--ui-texto); }
@@ -699,6 +706,8 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro #menu-strata a:hover { background: var(--ui-ativo); color: #fff; }
   html.strata-escuro .menu-strata #menu-strata button { color: var(--ui-texto); }
   html.strata-escuro .menu-strata #menu-strata button:hover { background: var(--ui-ativo); color: #fff; }
+  html.strata-escuro #menu-strata .mi-sub.aberto > .mi-sub-b, html.strata-escuro #menu-strata .mi-sub:hover > .mi-sub-b { background: var(--ui-ativo); color: #fff; }
+  html.strata-escuro #menu-strata .mi-sep { background: var(--ui-borda, #555); }
   html.strata-escuro .apostila img { background: #fff; }   /* imagem com fundo transparente continua legível */
   html.strata-escuro #pi-zona { border-color: var(--ui-borda, #555); color: var(--ui-suave); }
   html.strata-escuro #pi-zona:focus { background: rgba(34,170,102,.12); border-color: #2a6; }

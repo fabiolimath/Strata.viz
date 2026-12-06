@@ -66,6 +66,10 @@ que você escrever precisa ser algo que o próprio editor produziria:
 
 ## Como trabalhar
 
+0. Se o material já está em **Markdown**, o próprio editor o importa (menu ☰ →
+   Novo documento ▸ Importar Markdown…, com uma camada por bloco). Para um
+   ponto de partida, isso basta; depois, ajuste as camadas e o que o aviso da
+   importação disser que ficou sem equivalente.
 1. **Entenda o material** e escreva o texto para ser lido sem ninguém
    explicando: frases completas, exemplos resolvidos passo a passo.
 2. **Planeje as camadas** (a ordem em que as coisas aparecem na apresentação)
@@ -81,7 +85,7 @@ que você escrever precisa ser algo que o próprio editor produziria:
    edição e grava com Ctrl+S. A saída é o HTML como o editor o escreve; entregue
    essa versão (confira o diff se algo mudou além de espaços e atributos).
 6. Para publicar, a **versão para leitores** é a mesma página com
-   `<html lang="pt-BR" data-strata="leitor">` (o menu ☰ → Exportar versão para
+   `<html lang="pt-BR" data-strata="leitor">` (o menu ☰ → Exportar ▸ Versão para
    leitores… faz isso).
 
 ## Camadas

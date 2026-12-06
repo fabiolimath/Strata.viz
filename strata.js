@@ -104,10 +104,9 @@
 <div id="modos">
   <button type="button" id="b-enviar-com" title="Há comentários seus ainda não enviados: clique para enviar ao professor ou autor" aria-label="Enviar comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"></path><path d="M21 3l-7 18-4-7-7-4z"></path></svg><span class="be-n"></span></button>
   <button type="button" id="b-salvar" title="Salvar (Ctrl+S): há alterações não salvas" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M8 3v5h7V3"></path><rect x="7" y="13" width="10" height="6" rx="1"></rect></svg></button>
-  <button type="button" id="b-novo" title="Novo documento: abre, numa nova aba, uma página em branco com o mesmo editor" aria-label="Novo documento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8l5 5v6"></path><path d="M13 3v5h5"></path><path d="M5 3v18h8"></path><path d="M18 16v6M15 19h6"></path></svg></button>
   <button type="button" id="b-tema" title="Tema claro (clique para o escuro; só nesta tela, o arquivo não muda)" aria-label="Tema claro ou escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></button>
   <span class="menu-strata"><button type="button" id="b-menu" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"></path></svg></button>
-    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-autor" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-autor" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitemcheckbox" id="mi-destacar" class="fora-edicao" aria-checked="true" title="No modo leitura, clicar no texto escolhe a camada dele; com esta opção ligada, a camada pisca (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Destacar a camada ao clicar</button><button type="button" role="menuitem" id="mi-enviar" title="Baixa um arquivo com os seus comentários das camadas, para mandar ao professor ou autor"><span class="mi-check" aria-hidden="true"></span>Enviar comentários…</button><button type="button" role="menuitem" id="mi-importar" title="Abre arquivos de comentários enviados por outras pessoas (podem ser vários de uma vez)"><span class="mi-check" aria-hidden="true"></span>Importar comentários…</button><button type="button" role="menuitem" id="mi-editor" class="so-leitor" title="Abre este documento numa aba nova, com o editor completo (versão do autor). Esta aba continua como está."><span class="mi-check" aria-hidden="true"></span>Abrir no editor (nova aba)</button><button type="button" role="menuitem" id="mi-leitores" class="so-autor" title="Grava uma cópia para publicar: só com os modos leitura e apresentação, sem o lápis de edição; os comentários dos leitores vão no Enviar"><span class="mi-check" aria-hidden="true"></span>Exportar versão para leitores…</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span><span class="mi-txt">Exportar para usar offline</span></button><button type="button" role="menuitem" id="mi-offline-leitor" class="so-autor" title="Baixa a versão para leitores num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Exportar para usar offline (leitores)</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
+    <span id="menu-strata" role="menu" hidden><span class="mi-sub so-autor" id="ms-novo"><button type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" class="mi-sub-b"><span class="mi-check mi-seta" aria-hidden="true">◂</span>Novo documento</button><span class="mi-sub-menu" role="menu"><button type="button" role="menuitem" id="mi-novo" title="Abre, numa nova aba, uma página em branco com o mesmo editor"><span class="mi-check" aria-hidden="true"></span>Documento em branco</button><button type="button" role="menuitem" id="mi-salvar-como" title="Grava este documento num arquivo novo, escolhendo o nome e a pasta (mesmo sem alterações)"><span class="mi-check" aria-hidden="true"></span>Salvar como…</button><button type="button" role="menuitem" id="mi-importar-md" title="Abre um arquivo .md (Markdown) e cria, numa nova aba, um documento com uma camada por parágrafo"><span class="mi-check" aria-hidden="true"></span>Importar Markdown…</button><input type="file" id="mi-importar-md-arquivo" accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain" hidden><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/#agentes" target="_blank" rel="noopener" title="Como pedir a um agente de IA (Claude, ChatGPT...) que escreva ou converta documentos do Strata"><span class="mi-check" aria-hidden="true"></span>Skill para agentes de IA</a></span></span><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-autor" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-autor" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitemcheckbox" id="mi-destacar" class="fora-edicao" aria-checked="true" title="No modo leitura, clicar no texto escolhe a camada dele; com esta opção ligada, a camada pisca (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Destacar a camada ao clicar</button><button type="button" role="menuitem" id="mi-enviar" title="Baixa um arquivo com os seus comentários das camadas, para mandar ao professor ou autor"><span class="mi-check" aria-hidden="true"></span>Enviar comentários…</button><button type="button" role="menuitem" id="mi-importar" title="Abre arquivos de comentários enviados por outras pessoas (podem ser vários de uma vez)"><span class="mi-check" aria-hidden="true"></span>Importar comentários…</button><button type="button" role="menuitem" id="mi-editor" class="so-leitor" title="Abre este documento numa aba nova, com o editor completo (versão do autor). Esta aba continua como está."><span class="mi-check" aria-hidden="true"></span>Abrir no editor (nova aba)</button><span class="mi-sub" id="ms-exportar"><button type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" class="mi-sub-b"><span class="mi-check mi-seta" aria-hidden="true">◂</span>Exportar</button><span class="mi-sub-menu" role="menu"><button type="button" role="menuitem" id="mi-leitores" class="so-autor" title="Grava uma cópia para publicar: só com os modos leitura e apresentação, sem o lápis de edição; os comentários dos leitores vão no Enviar"><span class="mi-check" aria-hidden="true"></span>Versão para leitores…</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span><span class="mi-txt">Para usar offline</span></button><button type="button" role="menuitem" id="mi-offline-leitor" class="so-autor" title="Baixa a versão para leitores num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Para usar offline (leitores)</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>PDF…</button><span class="mi-sep" role="separator"></span><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button></span></span><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
   <span id="modos-v">
   <button type="button" id="m-leitura" data-modo="leitura" title="Modo leitura" aria-label="Modo leitura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.5 4.3 12 6c3.5-1.7 6.5-1.7 9-.5V19c-2.5-1.2-5.5-1.2-9 .5-3.5-1.7-6.5-1.7-9-.5z"></path><path d="M12 6v13.5"></path></svg></button>
   <button type="button" id="m-aula" data-modo="aula" title="Modo apresentação (camadas). Clique de novo para voltar ao modo anterior" aria-label="Modo apresentação"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M12 16v3M8 21l4-2 4 2"></path><path d="M10 7.8v4.4l3.8-2.2z"></path></svg></button>
@@ -308,6 +307,258 @@
     return erro;
   }
 
+  // ---------- importar Markdown ----------
+  // Converte um texto em Markdown no conteúdo de um <main class="apostila">, só com o que o
+  // editor cria: títulos h1-h4, parágrafos, listas, citação, pré-formatado, tabelas, imagens
+  // por link, links, negrito, itálico, notas de rodapé e fórmulas ($...$, $$...$$, \(...\),
+  // \[...\], \begin{...}). Cada bloco (parágrafo, título, item de lista, equação, tabela...)
+  // é uma camada. Uma linha só com --- (ou *** ou ___) quebra a página. O que não tem
+  // equivalente entra como texto e vai para a lista de avisos.
+  function mdParaStrata(md) {
+    const avisos = new Set();
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escA = t => esc(t).replace(/"/g, '&quot;');
+    md = md.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').replace(/\t/g, '    ');
+    let titulo = '';
+    const fm = md.match(/^---[ \t]*\n([\s\S]*?)\n(?:---|\.\.\.)[ \t]*(?:\n|$)/);   // cabeçalho YAML
+    if (fm) { const t = fm[1].match(/^title:\s*(.+)$/m); if (t) titulo = t[1].trim().replace(/^(["'])(.*)\1$/, '$2'); md = md.slice(fm[0].length); }
+    // definições de links ([id]: url) e de notas ([^id]: texto), fora dos blocos de código
+    const refs = {}, notas = {}, linhas = [];
+    {
+      const L = md.split('\n'); let cerca = null;
+      for (let i = 0; i < L.length; i++) {
+        const l = L[i], f = l.match(/^ {0,3}(`{3,}|~{3,})/);
+        if (cerca) { if (f && f[1][0] === cerca[0] && f[1].length >= cerca.length && !l.trim().slice(f[1].length).trim()) cerca = null; linhas.push(l); continue; }
+        if (f) { cerca = f[1]; linhas.push(l); continue; }
+        let m = l.match(/^ {0,3}\[\^([^\]]+)\]:\s?(.*)$/);
+        if (m) {
+          let t = m[2];
+          while (i + 1 < L.length && /^ {4}\S/.test(L[i + 1])) t += '\n' + L[++i].trim();
+          notas[m[1]] = t.trim(); continue;
+        }
+        m = l.match(/^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)>?(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*$/);
+        if (m) { refs[m[1].toLowerCase()] = m[2]; continue; }
+        linhas.push(l);
+      }
+    }
+    // ---- trechos (dentro de um bloco) ----
+    const PH = [], ph = h => '\uE000' + (PH.push(h) - 1) + '\uE001';
+    const desfazer = t => { while (/\uE000/.test(t)) t = t.replace(/\uE000(\d+)\uE001/g, (_, i) => PH[+i]); return t; };
+    const ordemNotas = [];
+    function link(u, html) {
+      if (/^(https?:|mailto:)/i.test(u)) return '<a href="' + escA(u) + '" target="_blank" rel="noopener">' + html + '</a>';
+      avisos.add(u[0] === '#' ? 'links para outras partes do texto: entraram como texto (use Ctrl+K para refazê-los)' : 'links para arquivos (caminho relativo): entraram como texto');
+      return html;
+    }
+    function imagem(src, alt) {
+      if (/^(https?:|data:image\/)/i.test(src)) return '<img src="' + escA(src) + '" alt="' + escA(alt) + '">';
+      avisos.add('imagens com caminho no computador (' + src + '...): não entram; ficou [imagem: ...] no lugar, para trocar pelo botão Imagem');
+      return esc('[imagem: ' + (alt || src) + ']');
+    }
+    const texDisplay = t => t.trim()
+      .replace(/\\(begin|end)\{(align|alignat|flalign)\*?\}/g, '\\$1{aligned}')
+      .replace(/\\(begin|end)\{gather\*?\}/g, '\\$1{gathered}')
+      .replace(/\\(begin|end)\{(equation|displaymath)\*?\}/g, '');
+    function trecho(s) {
+      // 1. código e fórmulas: nada dentro deles é Markdown
+      s = s.replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (_, c, t) => { avisos.add('código no meio da linha (`...`): entrou como texto normal'); return ph(esc(t.trim())); });
+      s = s.replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => ph('\\[ ' + esc(texDisplay(t)) + ' \\]'))
+        .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => ph('\\(' + esc(t) + '\\)'))
+        .replace(/(^|[^\\])\$\$([\s\S]+?)\$\$/g, (_, a, t) => a + ph('\\[ ' + esc(texDisplay(t)) + ' \\]'))
+        .replace(/(^|[^\\$])\$(?=\S)((?:\\.|[^$\\])*?\S)\$(?!\d)/g, (_, a, t) => a + ph('\\(' + esc(t) + '\\)'));
+      // 2. links, imagens e chamadas de nota
+      s = s.replace(/<((?:https?:|mailto:)[^>\s]+)>/gi, (_, u) => ph(link(u, esc(u.replace(/^mailto:/i, '')))));
+      s = s.replace(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g, (_, alt, src) => ph(imagem(src, alt)));
+      s = s.replace(/\[\^([^\]]+)\]/g, (m, id) => {
+        if (notas[id] == null) return m;
+        if (!ordemNotas.includes(id)) ordemNotas.push(id);
+        return ph('<sup class="ref-nota" data-nota="nr-' + (ordemNotas.indexOf(id) + 1) + '">' + (ordemNotas.indexOf(id) + 1) + '</sup>');
+      });
+      s = s.replace(/\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*<?([^)\s>]*)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g, (_, t, u) => ph(link(u, trecho(t))));
+      s = s.replace(/\[([^\]]+)\](?:\[([^\]]*)\])?/g, (m, t, r) => { const u = refs[(r || t).toLowerCase()]; return u ? ph(link(u, trecho(t))) : m; });
+      // 3. HTML no meio do texto: <br> vale; comentários somem; o resto entra como texto
+      s = s.replace(/<!--[\s\S]*?-->/g, '').replace(/<br\s*\/?>/gi, () => ph('<br>'));
+      if (/<\/?[a-z][\w-]*(\s[^>]*)?>/i.test(s)) avisos.add('HTML escrito no Markdown: entrou como texto');
+      // 4. caracteres escapados (\* \_ \$ ...)
+      s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|~$<>])/g, (_, c) => ph(esc(c)));
+      s = esc(s);
+      // 5. negrito e itálico (riscado não existe no Strata)
+      s = s.replace(/(\*\*\*|___)(?=\S)([\s\S]*?\S)\1/g, '<b><i>$2</i></b>')
+        .replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '<b>$1</b>')
+        .replace(/(^|[^\w])__(?=\S)([\s\S]*?\S)__(?!\w)/g, '$1<b>$2</b>')
+        .replace(/\*(?=[^\s*])([\s\S]*?[^\s*])\*/g, '<i>$1</i>')
+        .replace(/(^|[^\w])_(?=[^\s_])([\s\S]*?[^\s_])_(?!\w)/g, '$1<i>$2</i>')
+        .replace(/~~(?=\S)([\s\S]*?\S)~~/g, (_, t) => { avisos.add('texto riscado (~~...~~): entrou sem o risco'); return t; });
+      // 6. quebra de linha forçada (dois espaços ou \ no fim); as outras viram espaço
+      s = s.replace(/( {2,}|\\)\n/g, '<br>').replace(/\s*\n\s*/g, ' ');
+      return s.trim();
+    }
+    // ---- blocos ----
+    const RE = {
+      cerca: /^ {0,3}(`{3,}|~{3,})/,
+      titulo: /^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/,
+      regua: /^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$/,
+      item: /^( {0,3})([-*+]|(\d{1,9})[.)])([ \t]+|$)(.*)$/,
+      citacao: /^ {0,3}> ?/,
+      eq: /^ {0,3}(\$\$|\\\[|\\begin\{([a-zA-Z*]+)\})/,
+      sepTabela: /^ {0,3}\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/
+    };
+    const vazia = l => !l.trim();
+    function celulas(l) {   // divide a linha da tabela nos |, fora de fórmulas e de código
+      l = l.trim().replace(/^\|/, '');
+      const cs = []; let c = '', dol = false, cod = false;
+      for (let i = 0; i < l.length; i++) {
+        const ch = l[i];
+        if (ch === '\\' && i + 1 < l.length) { c += ch + l[++i]; continue; }
+        if (ch === '`') cod = !cod; else if (ch === '$' && !cod) dol = !dol;
+        if (ch === '|' && !dol && !cod) { cs.push(c); c = ''; } else c += ch;
+      }
+      if (c.trim()) cs.push(c);
+      return cs.map(x => x.trim().replace(/\\\|/g, '|'));
+    }
+    const comecaBloco = (L, i) => RE.cerca.test(L[i]) || RE.titulo.test(L[i]) || RE.regua.test(L[i]) || RE.citacao.test(L[i]) || RE.eq.test(L[i])
+      || (() => { const m = L[i].match(RE.item); return m && m[5].trim() && (!m[3] || m[3] === '1'); })()
+      || (L[i].includes('|') && i + 1 < L.length && RE.sepTabela.test(L[i + 1]) && L[i + 1].includes('-'));
+    function blocos(L) {
+      const out = []; let i = 0;
+      while (i < L.length) {
+        const l = L[i]; let m;
+        if (vazia(l)) { i++; continue; }
+        if ((m = l.match(RE.cerca))) {   // bloco de código: vira pré-formatado
+          const f = m[1], ind = l.match(/^ */)[0].length, cod = [];
+          for (i++; i < L.length; i++) { const g = L[i].match(RE.cerca); if (g && g[1][0] === f[0] && g[1].length >= f.length && !L[i].trim().slice(g[1].length).trim()) { i++; break; } cod.push(L[i].replace(new RegExp('^ {0,' + ind + '}'), '')); }
+          out.push({ t: 'pre', txt: cod.join('\n') }); continue;
+        }
+        if ((m = l.match(RE.eq))) {   // equação destacada
+          const fim = m[1] === '$$' ? '$$' : m[1] === '\\[' ? '\\]' : '\\end{' + m[2] + '}';
+          let tex = l.trim().slice(m[1] === '$$' || m[1] === '\\[' ? 2 : 0), depois = '';
+          const achar = t => { const k = t.indexOf(fim); return k < 0 ? null : [t.slice(0, k + (fim[1] === 'e' ? fim.length : 0)), t.slice(k + fim.length)]; };
+          let a = achar(tex);
+          if (!a) { const ls = [tex]; for (i++; i < L.length; i++) { a = achar(L[i]); if (a) { ls.push(a[0]); depois = a[1]; break; } ls.push(L[i]); } tex = ls.join('\n'); }
+          else { tex = a[0]; depois = a[1]; }
+          i++;
+          out.push({ t: 'eq', tex: texDisplay(tex) });
+          if (depois.trim()) out.push({ t: 'p', txt: depois.trim() });
+          continue;
+        }
+        if ((m = l.match(RE.titulo))) { out.push({ t: 'h', n: m[1].length, txt: m[2] || '' }); i++; continue; }
+        if (RE.regua.test(l)) { out.push({ t: 'pagina' }); i++; continue; }
+        if (RE.citacao.test(l)) {
+          const q = [];
+          while (i < L.length && !vazia(L[i]) && (RE.citacao.test(L[i]) || (q.length && !comecaBloco(L, i)))) q.push(L[i++].replace(RE.citacao, ''));
+          out.push({ t: 'citacao', filhos: blocos(q) }); continue;
+        }
+        if (l.includes('|') && i + 1 < L.length && RE.sepTabela.test(L[i + 1]) && L[i + 1].includes('-')) {
+          const cab = celulas(l), alin = celulas(L[i + 1]).map(c => /^:-+:$/.test(c) ? 'alinha-centro' : /^:/.test(c) ? 'alinha-esq' : /:$/.test(c) ? 'alinha-dir' : '');
+          const ls = [];
+          for (i += 2; i < L.length && !vazia(L[i]) && L[i].includes('|'); i++) ls.push(celulas(L[i]));
+          out.push({ t: 'tabela', cab, alin, linhas: ls }); continue;
+        }
+        if ((m = l.match(RE.item))) { const r = lista(L, i); out.push(r.bloco); i = r.i; continue; }
+        if (/^ {4}/.test(l)) {   // código recuado
+          const cod = [];
+          while (i < L.length && (/^ {4}/.test(L[i]) || (vazia(L[i]) && i + 1 < L.length && /^ {4}/.test(L[i + 1])))) cod.push(L[i++].slice(4));
+          out.push({ t: 'pre', txt: cod.join('\n') }); continue;
+        }
+        // parágrafo (ou título sublinhado com === / ---)
+        const p = [l]; i++;
+        while (i < L.length && !vazia(L[i])) {
+          if (/^ {0,3}=+\s*$/.test(L[i])) { out.push({ t: 'h', n: 1, txt: p.join('\n') }); p.length = 0; i++; break; }
+          if (/^ {0,3}-+\s*$/.test(L[i])) { out.push({ t: 'h', n: 2, txt: p.join('\n') }); p.length = 0; i++; break; }
+          if (comecaBloco(L, i)) break;
+          p.push(L[i++]);
+        }
+        if (p.length) out.push({ t: 'p', txt: p.join('\n') });
+      }
+      return out;
+    }
+    function lista(L, i) {
+      const m0 = L[i].match(RE.item), ord = !!m0[3], itens = [];
+      while (i < L.length) {
+        const m = L[i].match(RE.item);
+        if (!m || !!m[3] !== ord) break;
+        const dentro = Math.min(m[1].length + m[2].length + Math.max(1, Math.min(4, m[4].length)), m[1].length + m[2].length + 4);
+        const ls = [m[5]]; i++;
+        while (i < L.length) {
+          const l = L[i];
+          if (vazia(l)) {
+            let k = i + 1; while (k < L.length && vazia(L[k])) k++;
+            if (k < L.length && L[k].match(/^ */)[0].length >= dentro) { ls.push(''); i++; continue; }
+            break;
+          }
+          const ind = l.match(/^ */)[0].length;
+          if (ind >= dentro) { ls.push(l.slice(dentro)); i++; continue; }
+          if (RE.item.test(l) || comecaBloco(L, i) || vazia(ls[ls.length - 1])) break;
+          ls.push(l.trim()); i++;   // continuação preguiçosa do parágrafo
+        }
+        let tarefa = ls[0].match(/^\[([ xX])\]\s+/);
+        if (tarefa) { avisos.add('listas de tarefas ([ ] e [x]): as caixinhas viraram ☐ e ☑'); ls[0] = (tarefa[1] === ' ' ? '☐ ' : '☑ ') + ls[0].slice(tarefa[0].length); }
+        itens.push(blocos(ls));
+        // pula linhas vazias entre itens da mesma lista
+        let k = i; while (k < L.length && vazia(L[k])) k++;
+        if (k < L.length && RE.item.test(L[k]) && L[k].match(RE.item)[1].length <= m0[1].length + 3 && !!L[k].match(RE.item)[3] === ord) i = k;
+      }
+      return { bloco: { t: 'lista', ord, inicio: m0[3] ? +m0[3] : 1, itens }, i };
+    }
+    // ---- montagem: cada bloco é uma camada ----
+    const H = ['h1', 'h1', 'h2', 'h3', 'h4', 'h4', 'h4'];
+    function htmlLista(b) {
+      if (b.ord && b.inicio !== 1) avisos.add('lista numerada que não começa em 1: começou em 1');
+      const tag = b.ord ? 'ol' : 'ul';
+      // como o editor faz ao recuar um item (Tab): a sublista fica logo depois do item, dentro da lista
+      return '<' + tag + '>' + b.itens.map(filhos => {
+        const txt = [], subs = [];
+        filhos.forEach(f => {
+          if (f.t === 'lista') subs.push(htmlLista(f));
+          else if (f.t === 'eq') txt.push('\\[ ' + esc(f.tex) + ' \\]');
+          else if (f.t === 'pre') { txt.push(esc(f.txt).replace(/\n/g, '<br>')); avisos.add('bloco de código dentro de item de lista: entrou como texto do item'); }
+          else if (f.t === 'tabela' || f.t === 'citacao') { txt.push(trecho(f.t === 'tabela' ? [f.cab, ...f.linhas].map(l => l.join(' | ')).join('\n') : f.filhos.map(x => x.txt || '').join('\n'))); avisos.add('tabela ou citação dentro de item de lista: entrou como texto do item'); }
+          else txt.push(trecho(f.txt || ''));
+        });
+        return '<li class="fragment">' + (txt.join('<br>') || '<br>') + '</li>' + subs.join('');
+      }).join('') + '</' + tag + '>';
+    }
+    function htmlBloco(b) {
+      switch (b.t) {
+        case 'h': return '<' + H[b.n] + ' class="fragment">' + (trecho(b.txt) || '<br>') + '</' + H[b.n] + '>';
+        case 'p': {
+          const t = trecho(b.txt);
+          return t ? '<p class="fragment">' + t + '</p>' : '';
+        }
+        case 'eq': return '<div class="eq fragment">\\[ ' + esc(b.tex) + ' \\]</div>';
+        case 'pre': return '<pre class="fragment">' + esc(b.txt) + '</pre>';
+        case 'citacao': return b.filhos.map(f => f.t === 'p' || f.t === 'h' ? '<blockquote class="fragment">' + trecho(f.txt) + '</blockquote>' : htmlBloco(f)).join('\n');
+        case 'lista': return htmlLista(b);
+        case 'tabela': {
+          const n = Math.max(b.cab.length, ...b.linhas.map(l => l.length));
+          const cel = (tag, c, j) => '<' + tag + (b.alin[j] ? ' class="' + b.alin[j] + '"' : '') + '>' + (trecho(c || '') || '<br>') + '</' + tag + '>';
+          const linha = (tag, l) => '<tr>' + Array.from({ length: n }, (_, j) => cel(tag, l[j], j)).join('') + '</tr>';
+          return '<div class="linha-objeto fragment"><table class="tabela"><tbody>' + linha('th', b.cab) + b.linhas.map(l => linha('td', l)).join('') + '</tbody></table></div>';
+        }
+      }
+      return '';
+    }
+    const paginas = [[]];
+    blocos(linhas).forEach(b => {
+      if (b.t === 'pagina') { if (paginas[paginas.length - 1].length) paginas.push([]); return; }
+      if (b.t === 'h' && b.n === 1 && !titulo) titulo = b.txt.replace(/[*_`$\\]/g, '').trim();
+      const h = htmlBloco(b); if (h) paginas[paginas.length - 1].push(h);
+    });
+    if (!paginas[paginas.length - 1].length && paginas.length > 1) paginas.pop();
+    const usadas = new Set();
+    const html = paginas.map((pg, k) => {
+      let s = pg.map(h => desfazer(h)).join('\n');
+      if (!s) s = '<p><br></p>';
+      // notas de rodapé no pé da página da chamada
+      const ns = [...s.matchAll(/data-nota="nr-(\d+)"/g)].map(m => +m[1]).filter(n => !usadas.has(n));
+      ns.forEach(n => usadas.add(n));
+      const notasPg = ns.length ? '\n<div class="notas-rodape">' + ns.map(n => '<p class="nota-rodape" id="nr-' + n + '" data-n="' + n + '">' + desfazer(trecho(notas[ordemNotas[n - 1]])) + '</p>').join('') + '</div>' : '';
+      return '<section class="pagina">\n' + s + notasPg + '\n<div class="rodape">' + (k + 1) + '</div>\n</section>';
+    }).join('\n');
+    return { html: '\n' + html + '\n', titulo, avisos: [...avisos] };
+  }
+  Strata.markdown = mdParaStrata;
+
   let mathjaxCarregado;
   function carregarMathJax() {
     if (window.MathJax && window.MathJax.version) return Promise.resolve();
@@ -333,10 +584,24 @@
     mathjaxCarregado = carregarMathJax();
     mathjaxCarregado.catch(() => console.warn('[strata] MathJax não carregou (sem internet?)'));
 
+    let IMPORTADO = null;   // documento que veio de um .md (Importar Markdown)
+    // (o endereço perde o ?novo ao trocar de modo; o nome sugerido ao salvar usa este valor)
+    const NOVO = !LEITOR && new URLSearchParams(location.search).has('novo');
     // Novo documento (?novo): a mesma ferramenta, com uma única página em branco
     if (!LEITOR && new URLSearchParams(location.search).has('novo')) {
       document.querySelector('main.apostila').innerHTML = '<section class="pagina"><p><br></p><div class="rodape">1</div></section>';
       document.title = 'Novo documento';
+      // Importar Markdown (menu ☰ → Novo documento ▸): o .md foi lido na outra aba e passado por aqui
+      if (new URLSearchParams(location.search).has('md')) {
+        let dado = null;
+        try { dado = JSON.parse(localStorage.getItem('strata-importar-md')); localStorage.removeItem('strata-importar-md'); } catch (e) { /* sem acesso */ }
+        if (dado && typeof dado.texto === 'string') {
+          const r = mdParaStrata(dado.texto);
+          document.querySelector('main.apostila').innerHTML = r.html;
+          document.title = r.titulo || dado.nome.replace(/\.(md|markdown|mdown|txt)$/i, '');
+          IMPORTADO = { nome: dado.nome.replace(/\.(md|markdown|mdown|txt)$/i, '') || 'documento', avisos: r.avisos };
+        }
+      }
       // o arquivo novo vai ser salvo em outra pasta: os endereços do Strata viram absolutos
       // (no exemplo eles são relativos, ../strata.js, e não achariam nada a partir de Downloads)
       // (numa pasta do computador, como a do pacote offline, ficam relativos: o arquivo novo é salvo junto)
@@ -1596,7 +1861,7 @@
     async function salvar() {
       const html = gerarHTML(), versao = gerarHTML.versao;
       const salvo = () => comNovaVersao(versao);
-      const nome = new URLSearchParams(location.search).has('novo') ? 'novo_documento.html' : (decodeURIComponent(location.pathname.split('/').pop() || '') || 'apostila.html');
+      const nome = NOVO ? (IMPORTADO ? IMPORTADO.nome : 'novo_documento') + '.html' : (decodeURIComponent(location.pathname.split('/').pop() || '') || 'apostila.html');
       // Dentro de um iframe (por exemplo, no Moodle) o Chrome não deixa abrir o diálogo
       // "Salvar como"; nesse caso o arquivo vai direto para a pasta de downloads.
       const emIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -1619,7 +1884,7 @@
     // O <script>/<link> do Strata viram <script id="strata-js">/<style id="strata-css"> com o código,
     // e entra o MathJax completo (tex-svg-full.js, que não busca extensões na internet).
     const emLinha = t => t.replace(/<\/(script|style)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
-    const nomeBase = () => (new URLSearchParams(location.search).has('novo') ? 'novo_documento' : (decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '') || 'documento')).replace(/-offline$/, '').replace(/-leitor$/, '');
+    const nomeBase = () => (NOVO ? (IMPORTADO ? IMPORTADO.nome : 'novo_documento') : (decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '') || 'documento')).replace(/-offline$/, '').replace(/-leitor$/, '');
     async function salvarOffline(leitor) {
       // na versão para leitores, a cópia offline também é para leitores
       if (LEITOR) leitor = true;
@@ -1645,7 +1910,7 @@
     }
     $('mi-offline').onclick = () => salvarOffline(false);
     $('mi-offline-leitor').onclick = () => salvarOffline(true);
-    if (!LEITOR) $('mi-offline').querySelector('.mi-txt').textContent = 'Exportar para usar offline (autor)';
+    if (!LEITOR) $('mi-offline').querySelector('.mi-txt').textContent = 'Para usar offline (autor)';
     $('mi-editor').onclick = () => window.open(location.pathname + '?autor&editar' + location.hash, '_blank');
     // versão para leitores: o mesmo documento, marcado para abrir sem o editor
     $('mi-leitores').onclick = async () => {
@@ -1659,7 +1924,22 @@
       } catch (e) { if (e.name !== 'AbortError') { baixar(html, nome); avisar('Versão para leitores baixada ✓'); } }
     };
     $('b-salvar').onclick = salvar;
-    $('b-novo').onclick = () => window.open(location.pathname + '?novo', '_blank');
+    $('mi-novo').onclick = () => window.open(location.pathname + '?novo', '_blank');
+    // Salvar como: sempre pergunta o nome e a pasta (mesmo sem alterações); depois, Ctrl+S grava nesse arquivo
+    $('mi-salvar-como').onclick = async () => {
+      const antes = ED.handle; ED.handle = null;
+      await salvar();
+      if (!ED.handle) ED.handle = antes;   // cancelado (ou baixado): continua gravando onde gravava
+    };
+    // Importar Markdown: o .md vira um documento novo, numa nova aba (como o Novo documento)
+    $('mi-importar-md').onclick = () => { $('mi-importar-md-arquivo').value = ''; $('mi-importar-md-arquivo').click(); };
+    $('mi-importar-md-arquivo').onchange = async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const texto = await f.text();
+      try { localStorage.setItem('strata-importar-md', JSON.stringify({ nome: f.name, texto })); }
+      catch (err) { avisar('Não deu para importar: o arquivo é grande demais', 4000); return; }
+      window.open(location.pathname + '?novo&md', '_blank');
+    };
     $('b-salvar').addEventListener('mousedown', e => e.preventDefault());
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !LEITOR && (ED.sujo || document.body.classList.contains('editando'))) { e.preventDefault(); salvar(); }
@@ -5593,11 +5873,19 @@
       if (e.key === 'Escape') { e.stopPropagation(); fecharMacros(); }
       else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); aplicarMacros(); }
     });
-    const fecharMenu = () => { $('menu-strata').hidden = true; $('b-menu').setAttribute('aria-expanded', 'false'); };
+    const fecharSubs = () => document.querySelectorAll('#menu-strata .mi-sub').forEach(x => { x.classList.remove('aberto'); x.querySelector('.mi-sub-b').setAttribute('aria-expanded', 'false'); });
+    const fecharMenu = () => { $('menu-strata').hidden = true; $('b-menu').setAttribute('aria-expanded', 'false'); fecharSubs(); };
     $('b-menu').onclick = e => { e.stopPropagation(); const abrir = $('menu-strata').hidden; $('menu-strata').hidden = !abrir; $('b-menu').setAttribute('aria-expanded', String(abrir)); };
     document.addEventListener('click', e => { if (!e.target.closest('.menu-strata')) fecharMenu(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenu(); });
-    $('menu-strata').addEventListener('click', fecharMenu);
+    // submenus (Novo documento ▸, Exportar ▸): abrem ao pairar ou com um clique, à esquerda do menu
+    $('menu-strata').addEventListener('click', e => {
+      const sb = e.target.closest('.mi-sub-b');
+      if (!sb) return fecharMenu();
+      e.stopPropagation();
+      const sub = sb.parentElement, abrir = !sub.classList.contains('aberto');
+      fecharSubs(); sub.classList.toggle('aberto', abrir); sb.setAttribute('aria-expanded', String(abrir));
+    });
     ['b-tema', 'b-menu'].forEach(id => $(id).addEventListener('mousedown', e => e.preventDefault()));
 
     // ---------- comentários das camadas ----------
@@ -6249,6 +6537,13 @@
     if (MODO_AULA) mudarModo('aula', true);
     else if (!LEITOR && (new URLSearchParams(location.search).has('editar') || new URLSearchParams(location.search).has('novo'))) mudarModo('edicao', true);
     else mudarModo('leitura', true);
+    // documento importado de um .md: ainda não foi salvo; avisa o que não tinha equivalente no Strata
+    if (IMPORTADO) {
+      sujo(true);
+      const av = IMPORTADO.avisos;
+      setTimeout(() => avisar(av.length ? 'Markdown importado. Sem equivalente no Strata: ' + av.join('; ') + '.' : 'Markdown importado: uma camada por parágrafo. Salve para guardar o arquivo.', av.length ? 15000 : 5000), 600);
+      if (av.length) console.info('[strata] importar Markdown:\n- ' + av.join('\n- '));
+    }
 
     mathjaxCarregado.then(() => MathJax.startup.promise).then(() => MathJax.typesetPromise()).then(guardarTex).then(montarSumario).then(() => desenharMarcas()).then(() => setTimeout(oferecerRascunho, 300));
   }

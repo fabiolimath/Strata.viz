@@ -2,6 +2,17 @@
 
 ## Próxima versão
 
+- Menu ☰ com submenus. **Novo documento ▸** (o antigo botão Novo documento sai da barra):
+  Documento em branco, **Salvar como…** (grava num arquivo novo, mesmo sem alterações; depois o
+  Ctrl+S grava nele), **Importar Markdown…** e **Skill para agentes de IA** (link para a seção do
+  site). **Exportar ▸**: Versão para leitores, Para usar offline (autor e leitores), PDF e a opção
+  Quebra de página automática no PDF.
+- Importar Markdown: um `.md` vira, numa nova aba, um documento com os elementos do editor
+  (títulos, parágrafos, listas, citações, pré-formatado, tabelas, links, imagens por link, notas de
+  rodapé e fórmulas `$...$`/`$$...$$`), uma camada por bloco; `---` sozinho quebra a página. O que
+  não tem equivalente entra como texto, com um aviso.
+- Correção: o documento novo (e o importado) sugeria, ao salvar, o nome do documento de onde saiu.
+
 - Barra de edição em telas pequenas: quando não cabe numa linha, os grupos de botões (entre os
   separadores) se contraem um a um até caber, cada um num só botão com um botão estreito ao lado
   para expandir. Os três primeiros grupos ficam com o botão da esquerda, o de inserir com o da
