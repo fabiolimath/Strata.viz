@@ -66,6 +66,17 @@ Exemplo: [`exemplos/exemplo3.html`](exemplos/exemplo3.html) (um exemplo
 resolvido de EDOs de 2ª ordem: camadas, marcações sobre termos já escritos,
 linhas de igualdades e Q.E.D.).
 
+## Skill para agentes de IA
+
+[`skills/strata`](skills/strata/SKILL.md) é uma skill (formato Agent Skills) que
+ensina um agente de IA a escrever e converter documentos do Strata seguindo as
+convenções abaixo, com um script de conferência
+([`scripts/verificar.js`](skills/strata/scripts/verificar.js), Playwright) que
+aponta problemas e grava o documento pelo próprio editor. No Claude Code, copie
+a pasta para `~/.claude/skills/`; no Claude (app e web), carregue o
+[`strata-skill.zip`](https://fabiolimath.github.io/Strata.viz/strata-skill.zip),
+montado pelo workflow do Pages.
+
 ## Um documento
 
 ```html

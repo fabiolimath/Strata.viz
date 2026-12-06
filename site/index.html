@@ -119,7 +119,7 @@
 </header>
 
 <nav class="indice" aria-label="Nesta página"><div class="larg">
-  <a href="#modos">Os três modos</a><a href="#camadas">Camadas</a><a href="#comentarios">Comentários</a><a href="#versoes">Versões</a><a href="#tipos">Sobreposições</a><a href="#editor">Editor visual</a><a href="#macros">Macros LaTeX</a><a href="#comecar">Começar e publicar</a>
+  <a href="#modos">Os três modos</a><a href="#agentes">Para agentes de IA</a><a href="#camadas">Camadas</a><a href="#comentarios">Comentários</a><a href="#versoes">Versões</a><a href="#tipos">Sobreposições</a><a href="#editor">Editor visual</a><a href="#macros">Macros LaTeX</a><a href="#comecar">Começar e publicar</a>
 </div></nav>
 
 <main>
@@ -156,6 +156,25 @@
     </div>
   </div>
   <p class="nota">Não é uma sequência de slides. O documento é sempre o mesmo texto corrido: a apresentação só decide <b>quando</b> cada parte aparece. Por isso quem lê depois encontra exatamente o que foi apresentado, e não um resumo dos slides.</p>
+</section>
+
+<section id="agentes" class="larg">
+  <h2>Documentos escritos com agentes de IA</h2>
+  <p class="lead">O Strata traz uma <i>skill</i> para agentes de IA (Claude e outros que leem o formato Agent Skills): um guia que ensina o agente a escrever documentos do Strata, a converter um material que já existe (PDF, LaTeX, slides, notas escritas à mão) e a conferir o resultado. O documento que sai é o mesmo que o editor visual faz, para você continuar editando no lápis.</p>
+  <div class="duas">
+    <ol class="passos">
+      <li><b>O que ela ensina</b>: o esqueleto do documento, como planejar as camadas na ordem da explicação, quando usar marcações sobre termos já escritos (e não desenhos soltos), ambientes numerados, labels e referências, cores de fórmulas e o fim de demonstração ◼.</li>
+      <li><b>Só o que o editor cria</b>: a skill proíbe HTML e CSS feitos à mão fora das convenções do Strata. Se o material pede um recurso que o Strata não tem, o agente usa o mais próximo e avisa você.</li>
+      <li><b>Conferência automática</b>: um script (Playwright) abre o documento, conta páginas e camadas, aponta fórmulas com erro, marcações sem termo e referências quebradas e, por fim, grava o arquivo pelo próprio editor, para ele sair igual ao que o lápis salvaria.</li>
+    </ol>
+    <div class="cartao">
+      <h3>Instalar</h3>
+      <p>A skill é a pasta <a href="https://github.com/fabiolimath/Strata.viz/tree/main/skills/strata"><code>skills/strata</code></a> do repositório, com o <code>SKILL.md</code> e o script de conferência. No Claude Code, copie a pasta para as skills do projeto ou do usuário:</p>
+<pre class="codigo">git clone https://github.com/fabiolimath/Strata.viz
+cp -r Strata.viz/skills/strata ~/.claude/skills/</pre>
+      <p style="margin:12px 0 0">No Claude (app e web), carregue o <a href="strata-skill.zip">strata-skill.zip</a> na área de Skills das configurações. Depois, é só pedir: “transforme estas notas num documento do Strata”.</p>
+    </div>
+  </div>
 </section>
 
 <section id="camadas" class="larg">
