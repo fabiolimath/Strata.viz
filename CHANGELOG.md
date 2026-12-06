@@ -12,6 +12,9 @@
   rodapé e fórmulas `$...$`/`$$...$$`), uma camada por bloco; `---` sozinho quebra a página;
   `~~riscado~~` vira a marcação Riscado; HTML em bloco próprio vira bloco de código. O que não tem
   equivalente entra como texto, com um aviso.
+- Formato **Código** no combo de formatação (ao lado de negrito e itálico): `<code>`, código no meio
+  da linha em fonte de máquina de escrever; clique de novo para tirar. Colar da web mantém o `<code>`, e
+  o `` `...` `` do Markdown vira Código.
 - Marcações: Riscado (texto tachado) no combo do Risco, um risco horizontal no meio do termo.
 - Na edição, a barra lateral da citação fica cinza (laranja, parecia uma âncora de camada).
 - Correção: o documento novo (e o importado) sugeria, ao salvar, o nome do documento de onde saiu.

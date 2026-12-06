@@ -149,6 +149,7 @@ soltos (o desenho não acompanha o termo se o texto mudar).
   `div.eq`.
 - Fim de demonstração/resolução: `<span class="fragment fim-exemplo">◼</span>`
   no fim do último parágrafo.
+- Código no meio da linha (nomes de funções, comandos): `<code>...</code>`.
 - Cores do texto: `span.rotulo` (laranja), `cor-azul`, `cor-vermelho`,
   `cor-verde`, `cor-roxo`. Uma fórmula só muda de cor dentro de
   `<span class="eq-cor cor-azul">\(...\)</span>` (o `span.cor-*` em volta não

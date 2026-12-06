@@ -49,6 +49,9 @@ html.strata-escuro body.editando .apostila section.pagina:not(:last-of-type)::be
 .apostila h4 { font-size: 1em; font-weight: bold; margin: .9em 0 .35em; }
 .apostila h5 { font-size: .95em; font-weight: bold; font-style: italic; margin: .8em 0 .3em; }
 .apostila h6 { font-size: .9em; font-weight: normal; font-style: italic; margin: .7em 0 .3em; }
+/* código no meio da linha (formato Código; o `...` do Markdown) */
+.apostila code { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: .85em; color: var(--tinta);
+  background: rgba(127,127,127,.12); border-radius: 3px; padding: .05em .3em; }
 .apostila pre { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: .78em; line-height: 1.4; white-space: pre-wrap;
   color: var(--tinta); background: rgba(127,127,127,.1); border-radius: 4px; padding: .5em .8em; margin: .4em 0 .8em; }
 .apostila blockquote { margin: .4em 0 .8em 2em; padding: .1em 0 .1em .9em; border-left: 3px solid var(--laranja); font-style: italic; }

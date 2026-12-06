@@ -35,10 +35,11 @@ de quem lê, o arquivo não muda) e o **menu** ☰. Enquanto houver comentários
 seus, aparece ali também o botão de enviar (laranja, com o número, enquanto
 houver algo não enviado). O menu tem:
 
-- na versão do autor, **Salvar como…** (grava num arquivo novo, mesmo sem
-  alterações) e o submenu **Novo documento ▸**: **Documento em branco**,
+- na versão do autor, o submenu **Novo documento ▸**: **Documento em branco**,
   **Importar Markdown…** (veja abaixo) e **Skill para agentes de IA** (link
   para a seção do site sobre documentos escritos com agentes);
+- na versão do autor, **Salvar como…** (grava num arquivo novo, mesmo sem
+  alterações), logo abaixo de Exportar ▸;
 - em todos os modos: **Enviar comentários…**, **Importar comentários…**, o
   submenu **Exportar ▸** (**Para usar offline**, **PDF…** e a opção **Quebra
   de página automática no PDF**) e **Sobre o Strata.viz**;
@@ -130,7 +131,8 @@ quebra a página; o título do cabeçalho YAML (ou o 1º `#`) vira o título da 
 `~~riscado~~` → marcação `tachado` na camada do bloco; HTML em bloco próprio
 (começando numa linha com `<div`, `<svg`, `<table`, `<script`...) → bloco de
 código, e os elementos com `class="fragment"` dele viram camadas.
-O que o Strata não tem (código no meio da linha, HTML no meio de um parágrafo,
+`` `código` `` → formato Código (`<code>`).
+O que o Strata não tem (HTML no meio de um parágrafo,
 imagens com caminho no computador, listas de tarefas, links relativos) entra
 como texto, e um aviso diz o que foi.
 
@@ -354,7 +356,8 @@ MathJax (como o `fol.js` do site, que traz as macros do
   aparecem com o cursor nelas, ao pairar sobre uma sobreposição, na camada da
   ferramenta e, no Ctrl+X, todas. Ctrl+Z / Ctrl+Y desfazem e refazem.
 - Barra de texto: estilos (Parágrafo, Título 1, Subtítulo, Título 2–4,
-  Equação, Pré-formatado, Citação), negrito, itálico, cor, link (Ctrl+K),
+  Equação, Pré-formatado, Citação), negrito, itálico, código no meio da linha
+  (`<code>`, em fonte de máquina de escrever), cor, link (Ctrl+K),
   alinhamento, Q.E.D., listas, recuo, localizar e substituir (Ctrl+H).
 - Salvar: no Chrome/Edge, na 1ª vez pergunta onde salvar (escolha o próprio
   arquivo para sobrescrever); em outros navegadores, ou dentro de um iframe
