@@ -2,6 +2,9 @@
 
 ## Próxima versão
 
+- Âncora da camada da ferramenta pulsando: com Marcação ou Desenho ligados, a âncora da camada em que
+  as sobreposições entram ganha um anel azul e um halo que pulsa (também no balão das âncoras e na
+  camada do bloco de código), com o olho aberto ou fechado, no tema claro e no escuro.
 - Texto escrito no lugar: a marcação Texto, o Risco com seta e o Texto do desenho não pedem mais o
   texto na barra. Ao marcar o termo (ou clicar na página, no desenho), uma caixa aparece onde o texto
   fica, na cor e no tamanho dele; Enter ou clicar fora conclui, Esc desfaz. Clicar numa marcação com
