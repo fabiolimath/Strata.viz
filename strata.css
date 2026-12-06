@@ -527,21 +527,21 @@ body.editando .apostila .camada-foco > .ancora-camada, body.editando .apostila .
 body.editando .apostila .ancora-camada.na-selecao, body.editando .apostila .ancora-camada.da-ferr { --linha: #2f6fe0; }
 /* âncora da camada da ferramenta (editando uma sobreposição): anel azul e um halo pulsando em volta, sem mudar
    o tamanho da âncora (o texto não se move); vale com o olho aberto ou fechado */
-body.editando .apostila .ancora-camada.da-ferr { --pulso: 47, 111, 224; outline: none; animation: ancora-pulsa 1.1s ease-in-out infinite; }
+body.editando .apostila .ancora-camada.da-ferr { --pulso: 47, 111, 224; outline: none; animation: ancora-pulsa 1.7s ease-in-out infinite; }
 html.strata-escuro body.editando .apostila .ancora-camada.da-ferr { --linha: #5b93ff; --pulso: 110, 160, 255; }
-#balao-ancoras button.da-ferr { --pulso: 47, 111, 224; animation: ancora-pulsa 1.1s ease-in-out infinite; }
+#balao-ancoras button.da-ferr { --pulso: 47, 111, 224; animation: ancora-pulsa 1.7s ease-in-out infinite; }
 html.strata-escuro #balao-ancoras button.da-ferr { --pulso: 110, 160, 255; }
 @keyframes ancora-pulsa {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(var(--pulso), .9), 0 0 4px 3px rgba(var(--pulso), .35); }
-  50% { box-shadow: 0 0 0 4px rgba(var(--pulso), 1), 0 0 16px 9px rgba(var(--pulso), .55); }
+  0%, 100% { box-shadow: 0 0 0 2px rgba(var(--pulso), .85), 0 0 3px 2px rgba(var(--pulso), .25); }
+  50% { box-shadow: 0 0 0 3px rgba(var(--pulso), .95), 0 0 9px 4px rgba(var(--pulso), .38); }
 }
-body.editando .apostila .codigo-saida .fragment.da-ferr { animation: fragmento-pulsa 1.1s ease-in-out infinite; }
+body.editando .apostila .codigo-saida .fragment.da-ferr { animation: fragmento-pulsa 1.7s ease-in-out infinite; }
 @keyframes fragmento-pulsa {
   0%, 100% { filter: drop-shadow(0 0 2px #6f9fef) drop-shadow(0 0 3px #6f9fef); }
-  50% { filter: drop-shadow(0 0 4px #2f6fe0) drop-shadow(0 0 8px #6f9fef); }
+  50% { filter: drop-shadow(0 0 3px #2f6fe0) drop-shadow(0 0 5px #6f9fef); }
 }
 @media (prefers-reduced-motion: reduce) {
-  body.editando .apostila .ancora-camada.da-ferr, #balao-ancoras button.da-ferr, body.editando .apostila .codigo-saida .fragment.da-ferr { animation-duration: 2.4s; }
+  body.editando .apostila .ancora-camada.da-ferr, #balao-ancoras button.da-ferr, body.editando .apostila .codigo-saida .fragment.da-ferr { animation-duration: 3s; }
 }
 @media print { body .apostila .ancora-camada.da-ferr { animation: none; box-shadow: none; } }
 /* botão do olho */

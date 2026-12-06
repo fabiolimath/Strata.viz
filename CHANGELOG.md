@@ -3,7 +3,7 @@
 ## Próxima versão
 
 - Âncora da camada da ferramenta pulsando: com Marcação ou Desenho ligados, a âncora da camada em que
-  as sobreposições entram ganha um anel azul e um halo que pulsa (também no balão das âncoras e na
+  as sobreposições entram ganha um anel azul e um halo suave que pulsa (também no balão das âncoras e na
   camada do bloco de código), com o olho aberto ou fechado, no tema claro e no escuro.
 - Correção: com o olho fechado, o Ctrl+X numa marcação ou num desenho volta a acender todas as âncoras
   até o clique na camada de destino (a regra que as mostrava perdia, no CSS, para a que as esconde).
