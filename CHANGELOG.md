@@ -2,6 +2,12 @@
 
 ## Próxima versão
 
+- Site: **Manual de uso** (`site/manual.html`), com todas as opções, atalhos e gestos dos modos e do
+  editor (texto, fórmulas, camadas e âncoras, marcação e desenho, objetos, menu ☰), com link no topo
+  e na seção do editor da página principal. O índice das seções não mostra mais a barra de rolagem:
+  rótulos mais curtos, a ponta cortada esmaece (no celular, desliza com o dedo), a seção visível fica
+  em laranja e o Manual vira um botão à direita. Correção: a página principal passava da largura da
+  tela no celular (390 px).
 - Âncora pulsando: com Marcação ou Desenho ligados, a âncora da camada em que
   as sobreposições entram ganha um anel azul e um halo suave que pulsa (também no balão das âncoras e na
   camada do bloco de código), com o olho aberto ou fechado, no tema claro e no escuro. Pairar sobre

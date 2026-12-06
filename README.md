@@ -388,6 +388,6 @@ salvo ficam no [CHANGELOG](CHANGELOG.md).
 ## Publicação deste repositório
 
 `.github/workflows/pages.yml` publica no GitHub Pages, a cada push na `main`, o
-site do Strata (pasta `site/`: apresentação para quem usa), `strata.js`,
+site do Strata (pasta `site/`: apresentação para quem usa e o manual de uso, `manual.html`), `strata.js`,
 `strata.css` e os exemplos, em https://fabiolimath.github.io/Strata.viz/
 (Settings → Pages → Source: GitHub Actions).

@@ -36,9 +36,15 @@
   .bt.prim { background: var(--laranja); border-color: var(--laranja); color: #fff; }
   .bt:hover { filter: brightness(1.05); }
   nav.indice { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--fundo) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linha); }
-  nav.indice .larg { display: flex; gap: 22px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; font-size: 15px; white-space: nowrap; }
-  nav.indice a { color: var(--suave); text-decoration: none; }
-  nav.indice a:hover { color: var(--laranja); }
+  nav.indice .larg { display: flex; align-items: center; gap: 14px; padding-top: 8px; padding-bottom: 8px; }
+  nav.indice .lista { flex: 1; min-width: 0; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: 15px; padding: 4px 0; --fe: 0px; --fd: 0px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fe), #000 calc(100% - var(--fd)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fe), #000 calc(100% - var(--fd)), transparent); }
+  nav.indice .lista::-webkit-scrollbar { display: none; }
+  nav.indice .lista.corta-esq { --fe: 28px; }
+  nav.indice .lista.corta-dir { --fd: 28px; }
+  nav.indice .lista a { color: var(--suave); text-decoration: none; }
+  nav.indice .lista a:hover, nav.indice .lista a.ativo { color: var(--laranja); }
+  nav.indice .pilula { flex: none; font: 600 14px/1 system-ui, sans-serif; padding: 7px 13px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--laranja) 45%, transparent); background: var(--laranja-claro); color: var(--laranja); text-decoration: none; white-space: nowrap; }
+  nav.indice .pilula:hover { border-color: var(--laranja); }
   section { padding: 64px 0 8px; scroll-margin-top: 48px; }
   h2 { font: 400 32px/1.2 "Times New Roman", Times, serif; color: var(--laranja); margin: 0 0 12px; }
   h3 { font-size: 18px; margin: 0 0 6px; }
@@ -90,7 +96,7 @@
   pre.codigo { background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 14px/1.5 ui-monospace, Consolas, monospace; margin: 0; }
   footer { margin-top: 64px; padding: 28px 0 48px; border-top: 1px solid var(--linha); color: var(--suave); font-size: 15px; }
   @media (max-width: 820px) {
-    .duas, .duas-camadas, .slide { grid-template-columns: 1fr; }
+    .duas, .duas-camadas, .slide { grid-template-columns: minmax(0, 1fr); }
     .tipos { grid-template-columns: repeat(2, 1fr); }
     header { padding-top: 48px; }
   }
@@ -114,12 +120,14 @@
   <div class="botoes">
     <a class="bt prim" href="exemplos/exemplo3.html?aula">Ver o exemplo em apresentação</a>
     <a class="bt" href="exemplos/exemplo3.html">Abrir o exemplo para leitura</a>
+    <a class="bt" href="manual.html">Manual de uso</a>
     <a class="bt" href="https://github.com/fabiolimath/Strata.viz">Código no GitHub</a>
   </div>
 </header>
 
 <nav class="indice" aria-label="Nesta página"><div class="larg">
-  <a href="#modos">Os três modos</a><a href="#agentes">Para agentes de IA</a><a href="#camadas">Camadas</a><a href="#comentarios">Comentários</a><a href="#versoes">Versões</a><a href="#tipos">Sobreposições</a><a href="#editor">Editor visual</a><a href="#macros">Macros LaTeX</a><a href="#comecar">Começar e publicar</a>
+  <div class="lista"><a href="#modos">Modos</a><a href="#agentes">Agentes de IA</a><a href="#camadas">Camadas</a><a href="#comentarios">Comentários</a><a href="#versoes">Versões</a><a href="#tipos">Sobreposições</a><a href="#editor">Editor</a><a href="#macros">Macros</a><a href="#comecar">Começar</a></div>
+  <a class="pilula" href="manual.html" title="Todas as opções, atalhos e gestos do editor">Manual</a>
 </div></nav>
 
 <main>
@@ -256,6 +264,7 @@ cp -r Strata.viz/skills/strata ~/.claude/skills/</pre>
     <figure><a href="img/marcacao.webp"><img src="img/marcacao.webp" alt="Ferramenta de marcação ligada: a barra com os tipos e as cores abaixo da barra de cima, e uma marcação selecionada num termo da fórmula, com o × para apagar; as marcações de outras camadas ficam apagadas" loading="lazy"></a><figcaption>A ferramenta de marcação: a barra de opções e uma marcação selecionada, com o × para apagar.</figcaption></figure>
   </div>
   <h3 style="margin-top:28px">Atalhos</h3>
+  <p class="lead" style="margin-bottom:14px">Os principais. Todas as opções, atalhos e gestos (Alt+clique, Ctrl+clique, balão de âncoras, olho, texto no lugar, tabelas, código) estão no <a href="manual.html"><b>manual de uso</b></a>.</p>
   <table class="atalhos">
     <tr><td><kbd>→</kbd> <kbd>Espaço</kbd> <kbd>PageDown</kbd> / <kbd>←</kbd> <kbd>PageUp</kbd></td><td>Próxima / camada anterior, na apresentação (na leitura, <kbd>→</kbd> e <kbd>←</kbd>)</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>→</kbd> / <kbd>Alt</kbd>+<kbd>←</kbd></td><td>Próxima / âncora anterior, no modo edição</td></tr>
@@ -304,7 +313,7 @@ cp -r Strata.viz/skills/strata ~/.claude/skills/</pre>
     <div class="cartao">
       <h3>O que fica no arquivo</h3>
       <p>Só o seu conteúdo: texto, fórmulas em LaTeX e a marcação das camadas. O editor vem do Strata, então uma versão nova do editor vale para todos os documentos.</p>
-      <p style="margin:0">A estrutura do HTML está descrita no <a href="https://github.com/fabiolimath/Strata.viz#readme">README</a>, para quem quiser escrever à mão.</p>
+      <p style="margin:0">Para usar o editor, veja o <a href="manual.html">manual</a>. A estrutura do HTML está descrita no <a href="https://github.com/fabiolimath/Strata.viz#readme">README</a>, para quem quiser escrever à mão.</p>
     </div>
   </div>
   <div class="duas" style="margin-top:28px">
@@ -335,6 +344,27 @@ cp -r Strata.viz/skills/strata ~/.claude/skills/</pre>
   t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); ir(atual() + (e.key === 'ArrowRight' ? 1 : -1)); } });
   let q; t.addEventListener('scroll', () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => marcar(atual())); });
   marcar(0);
+}
+</script>
+<script>
+// índice: sem barra de rolagem; esmaece a ponta cortada e acompanha a seção visível
+{
+  const L = document.querySelector('nav.indice .lista'), links = [...L.querySelectorAll('a[href^="#"]')];
+  const pontas = () => { L.classList.toggle('corta-esq', L.scrollLeft > 2); L.classList.toggle('corta-dir', L.scrollLeft + L.clientWidth < L.scrollWidth - 2); };
+  L.addEventListener('scroll', pontas, { passive: true }); addEventListener('resize', pontas); pontas();
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let atual = null;
+  const marcar = () => {
+    const y = innerHeight * .3; let s = null;
+    for (const e of secs) if (e.getBoundingClientRect().top <= y) s = e;
+    if (s === atual) return; atual = s;
+    links.forEach(a => a.classList.toggle('ativo', !!s && a.getAttribute('href') === '#' + s.id));
+    const a = L.querySelector('a.ativo'); if (!a) return;
+    const l = a.offsetLeft - L.offsetLeft, r = l + a.offsetWidth;
+    if (l < L.scrollLeft + 28) L.scrollTo({ left: l - 28, behavior: 'smooth' });
+    else if (r > L.scrollLeft + L.clientWidth - 28) L.scrollTo({ left: r - L.clientWidth + 28, behavior: 'smooth' });
+  };
+  addEventListener('scroll', marcar, { passive: true }); marcar();
 }
 </script>
 </body>
