@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- Edição: o link Strata.viz saiu da barra e fica como no leitor, ao lado do botão do painel de
+  navegação, logo abaixo da barra.
 - Site: **Manual de uso** (`site/manual.html`), com todas as opções, atalhos e gestos dos modos e do
   editor (texto, fórmulas, camadas e âncoras, marcação e desenho, objetos, menu ☰), com link no topo
   e na seção do editor da página principal. O índice das seções não mostra mais a barra de rolagem:
@@ -40,7 +42,7 @@
 - Barra de edição em telas pequenas: quando não cabe numa linha, os grupos de botões (entre os
   separadores) se contraem um a um até caber, cada um num só botão com um botão estreito ao lado
   para expandir. Os três primeiros grupos ficam com o botão da esquerda, o de inserir com o da
-  direita; olho e camada não se contraem; o nome Strata.viz vira só um botão estreito laranja. O grupo
+  direita; olho e camada não se contraem. O grupo
   expandido à mão tem a vez: os outros se contraem para dar lugar a ele.
 - Correção: a caixa de um ambiente criado em volta de uma camada aparecia vazia desde o início; agora a caixa
   entra com a camada do seu primeiro parágrafo (documentos antigos se ajustam ao abrir a edição).
