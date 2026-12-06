@@ -2,8 +2,13 @@
 
 ## Próxima versão
 
-- Edição: o link Strata.viz saiu da barra e fica como no leitor, ao lado do botão do painel de
-  navegação, logo abaixo da barra.
+- Nomes das versões: a versão completa, em que se escreve, é o **Strata Studio**; a versão para
+  publicar, só com leitura e apresentação, é o **Strata Player** (Strata.viz segue como nome do
+  projeto). No menu do Studio, Exportar ▸ **Para Strata Player…**, **Para usar offline (Studio)** e
+  **Para usar offline (Player)**; no do Player, **Abrir no Strata Studio**. A cópia do Player é
+  gravada como `nome-player.html`. README, site, manual e skill usam os nomes novos.
+- Link Strata.viz: no Studio, saiu da barra e aparece nos três modos como no Player, ao lado do
+  botão do painel de navegação (na edição, logo abaixo da barra); nos dois, sem fundo.
 - Site: **Manual de uso** (`site/manual.html`), com todas as opções, atalhos e gestos dos modos e do
   editor (texto, fórmulas, camadas e âncoras, marcação e desenho, objetos, menu ☰), com link no topo
   e na seção do editor da página principal. O índice das seções não mostra mais a barra de rolagem:

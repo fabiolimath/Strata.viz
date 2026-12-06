@@ -27,7 +27,12 @@ apresentação, edição), sem recarregar:
 A camada atual passa de um modo para o outro. Nos três modos, o botão de
 comentário ao lado do contador de camadas abre a caixa de **comentários da
 camada**, e o botão do canto superior esquerdo abre o **Painel de navegação**
-(Sumário, Comentários e Páginas).
+(Sumário, Comentários e Páginas). Ao lado dele fica o link **Strata.viz**, para
+o site (na edição, logo abaixo da barra).
+
+O mesmo documento existe em duas versões (veja abaixo): o **Strata Studio**,
+com os três modos e o editor, em que se escreve; e o **Strata Player**, só com
+leitura e apresentação, para publicar. Strata.viz é o nome do projeto.
 
 No canto superior direito ficam o botão de **tema** (o ícone mostra o tema
 atual, sol no claro e lua no escuro; na 1ª vez segue o sistema; vale só na tela
@@ -35,36 +40,37 @@ de quem lê, o arquivo não muda) e o **menu** ☰. Enquanto houver comentários
 seus, aparece ali também o botão de enviar (laranja, com o número, enquanto
 houver algo não enviado). O menu tem:
 
-- na versão do autor, o submenu **Novo documento ▸**: **Documento em branco**,
+- no Studio, o submenu **Novo documento ▸**: **Documento em branco**,
   **Importar Markdown…** (veja abaixo) e **Skill para agentes de IA** (link
   para a seção do site sobre documentos escritos com agentes);
-- na versão do autor, **Salvar como…** (grava num arquivo novo, mesmo sem
+- no Studio, **Salvar como…** (grava num arquivo novo, mesmo sem
   alterações), logo abaixo de Exportar ▸;
 - em todos os modos: **Enviar comentários…**, **Importar comentários…**, o
   submenu **Exportar ▸** (**Para usar offline**, **PDF…** e a opção **Quebra
   de página automática no PDF**) e **Sobre o Strata.viz**;
-- na versão do autor (veja abaixo): **Plano de fundo…** e, em Exportar ▸,
-  **Versão para leitores…** e **Para usar offline (leitores)**;
+- no Studio (veja abaixo): **Plano de fundo…** e, em Exportar ▸,
+  **Para Strata Player…** e **Para usar offline (Player)**; ali, **Para usar
+  offline** se chama **Para usar offline (Studio)**;
+- no Player: **Abrir no Strata Studio**;
 - na leitura e na apresentação: **Destacar a camada ao clicar** (ligada, a
   camada escolhida com um clique pisca);
 - na edição: **Adicionar macros LaTeX…** e **Enter cria camada** (cada Enter no
   texto começa uma camada nova). As opções marcáveis são preferências guardadas
   no navegador; o arquivo não muda.
 
-### Versão do autor e versão para leitores
+### Strata Studio e Strata Player
 
-O arquivo de sempre é a **versão do autor**: os três modos, o lápis de edição e,
-no menu ☰, **Exportar ▸ Versão para leitores…**, que grava uma cópia com
-`<html data-strata="leitor">`. Essa **versão para leitores** (para publicar, por
-exemplo num AVA) só tem a leitura e a apresentação: sem lápis, sem Ctrl+\\ e
-sem `?editar` e sem Plano de fundo (Importar comentários continua, para leitores
-trocarem comentários entre si). No alto, ao lado do Painel, mostra o link Strata.viz. O menu dela tem
-**Abrir no editor (nova aba)**, que abre o mesmo endereço com `?autor&editar`
-numa aba nova (fora da página do AVA, se o documento estiver dentro dela) com o
-editor completo. A marca não é uma trava: `?autor` na URL, ou tirar o atributo,
-volta à versão do autor. No menu, a versão do autor tem **Exportar para usar
-offline (autor)** e **(leitores)**; a de leitores, só **Exportar para usar
-offline**, que salva a versão para leitores.
+O arquivo de sempre abre no **Strata Studio**: os três modos, o lápis de edição
+e, no menu ☰, **Exportar ▸ Para Strata Player…**, que grava uma cópia com
+`<html data-strata="leitor">`. Essa cópia abre no **Strata Player** (para
+publicar, por exemplo num AVA), que só tem a leitura e a apresentação: sem
+lápis, sem Ctrl+\\, sem `?editar` e sem Plano de fundo (Importar comentários
+continua, para os leitores trocarem comentários entre si). O menu do Player tem
+**Abrir no Strata Studio**, que abre o mesmo endereço com `?autor&editar` numa
+aba nova (fora da página do AVA, se o documento estiver dentro dela). A marca
+não é uma trava: `?autor` na URL, ou tirar o atributo, abre no Studio. No menu,
+o Studio tem **Exportar ▸ Para usar offline (Studio)** e **(Player)**; o
+Player, só **Exportar ▸ Para usar offline**, que salva uma cópia do Player.
 
 Exemplo: [`exemplos/exemplo3.html`](exemplos/exemplo3.html) (um exemplo
 resolvido de EDOs de 2ª ordem: camadas, marcações sobre termos já escritos,
@@ -347,7 +353,7 @@ MathJax (como o `fol.js` do site, que traz as macros do
   no PDF** ligada (menu ☰ → Exportar ▸; preferência guardada no navegador), o PDF fica em
   folhas A4 e o que passa do fim continua na folha seguinte, com as margens.
   O Ctrl+P do navegador segue a mesma opção.
-- Menu ☰ → Plano de fundo… (em qualquer modo, só na versão do autor; fora da edição, acende o disquete): uma imagem que cobre a tela, parada atrás
+- Menu ☰ → Plano de fundo… (em qualquer modo, só no Studio; fora da edição, acende o disquete): uma imagem que cobre a tela, parada atrás
   do papel enquanto ele rola; não entra no PDF. Vai no arquivo, num
   `<style id="strata-fundo">` do `<head>` que define `--strata-fundo`
   (imagens acima de ~700 KB são reduzidas para 2560 px de largura, em JPEG).
@@ -365,11 +371,11 @@ MathJax (como o `fol.js` do site, que traz as macros do
 
 ## Sem internet
 
-- Menu ☰ → Exportar ▸ **Para usar offline (autor)** ou **(leitores)**: baixa o
-  documento aberto (como versão do autor ou para leitores) num arquivo único, com o `strata.js`, o `strata.css` e o MathJax completo
+- Menu ☰ → Exportar ▸ **Para usar offline (Studio)** ou **(Player)**: baixa o
+  documento aberto (para o Studio ou para o Player) num arquivo único, com o `strata.js`, o `strata.css` e o MathJax completo
   (`tex-svg-full.js`) dentro (`<style id="strata-css">`,
   `<script id="strata-js">`, `<script id="strata-mathjax">`). Abre sem internet
-  e (na versão do autor) pode ser editado e salvo de novo.
+  e (no Studio) pode ser editado e salvo de novo.
 - [`strata-offline.zip`](https://fabiolimath.github.io/Strata.viz/strata-offline.zip)
   (montado pelo workflow do Pages): uma pasta com o `strata.js`, o `strata.css`,
   o `mathjax/tex-svg-full.js` e o exemplo apontando para eles. Documentos novos

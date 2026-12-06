@@ -84,9 +84,10 @@ que você escrever precisa ser algo que o próprio editor produziria:
 5. **Normalize pelo editor**: `--salvar saida.html` abre o documento no modo
    edição e grava com Ctrl+S. A saída é o HTML como o editor o escreve; entregue
    essa versão (confira o diff se algo mudou além de espaços e atributos).
-6. Para publicar, a **versão para leitores** é a mesma página com
-   `<html lang="pt-BR" data-strata="leitor">` (o menu ☰ → Exportar ▸ Versão para
-   leitores… faz isso).
+6. Para publicar, a versão do **Strata Player** (só leitura e apresentação) é a
+   mesma página com `<html lang="pt-BR" data-strata="leitor">` (o menu ☰ →
+   Exportar ▸ Para Strata Player… faz isso). Sem o atributo, abre no **Strata
+   Studio**, com o editor.
 
 ## Camadas
 
