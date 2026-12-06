@@ -31,6 +31,8 @@ jobs:
           cp -r site/. _site/
           cp strata.js strata.css _site/
           cp -r exemplos _site/
+          # a skill para agentes de IA (skills/strata), em .zip para carregar no Claude
+          (cd skills && zip -qr ../_site/strata-skill.zip strata)
       - name: Montar o pacote offline (strata-offline.zip)
         run: |
           d=_offline/strata-offline
