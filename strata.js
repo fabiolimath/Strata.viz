@@ -132,7 +132,7 @@
   <button type="button" id="b-menos-recuo" class="b-icone" title="Diminuir recuo (no parágrafo sem recuo, tira o recuo da primeira linha)" aria-label="Diminuir recuo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 10h9M11 14h9M4 18h16"/><path d="M7.5 8.5L4.5 11.5l3 3"/></svg></button>
   <button type="button" id="b-mais-recuo" class="b-icone" title="Aumentar recuo (no parágrafo sem recuo da primeira linha, devolve esse recuo primeiro)" aria-label="Aumentar recuo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 10h9M11 14h9M4 18h16"/><path d="M4.5 8.5l3 3-3 3"/></svg></button>
   <span class="combo grupo" id="c-pagina"><button type="button" id="b-paginas" class="b-icone" title="Página" aria-label="Página"></button><button type="button" class="combo-seta" title="Página: escolher" aria-label="Página: escolher">▾</button>
-    <span class="combo-menu" hidden=""><button type="button" id="b-pagina" title="Nova página, depois da página atual" aria-label="Nova página depois"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><path d="M12 11v6M9 14h6"></path></svg></span>Nova página depois</button><button type="button" id="b-pagina-antes" title="Nova página, antes da página atual" aria-label="Nova página antes"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h7l4 4v11H9z"></path><path d="M16 7v4h4"></path><path d="M4 2h7v3"></path><path d="M4 2v9h3" stroke-dasharray="2 1.5"></path><path d="M14.5 13v6M11.5 16h6"></path></svg></span>Nova página antes</button><button type="button" id="b-pagina-dup" title="Duplicar a página atual (a cópia vem logo depois dela)" aria-label="Duplicar página"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8l4 4v11H8z"></path><path d="M16 7v4h4"></path><path d="M4 18V2h8l2 2"></path><path d="M11 14h6M11 17.5h6"></path></svg></span>Duplicar página</button></span></span>
+    <span class="combo-menu" hidden=""><button type="button" id="b-pagina" title="Nova página, depois da página atual" aria-label="Nova página depois"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><path d="M12 11v6M9 14h6"></path></svg></span>Nova página depois</button><button type="button" id="b-pagina-antes" title="Nova página, antes da página atual" aria-label="Nova página antes"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h7l4 4v11H9z"></path><path d="M16 7v4h4"></path><path d="M4 2h7v3"></path><path d="M4 2v9h3" stroke-dasharray="2 1.5"></path><path d="M14.5 13v6M11.5 16h6"></path></svg></span>Nova página antes</button><button type="button" id="b-pagina-dup" title="Duplicar a página atual (a cópia vem logo depois dela)" aria-label="Duplicar página"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8l4 4v11H8z"></path><path d="M16 7v4h4"></path><path d="M4 18V2h8l2 2"></path><path d="M11 14h6M11 17.5h6"></path></svg></span>Duplicar página</button><button type="button" id="b-pagina-quebra" title="Quebra de página: o que vem depois do parágrafo do cursor vai para uma página nova (Delete no fim da página, ou Backspace no começo da seguinte, junta as duas)" aria-label="Quebra de página"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6h12V3M6 21v-6h12v6"/><path d="M3 12h3M9 12h2M13 12h2M18 12h3"/></svg></span>Quebra de página</button></span></span>
   <button type="button" id="b-busca" class="b-icone" title="Localizar e substituir (Ctrl+H), também no LaTeX das fórmulas" aria-label="Localizar e substituir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg></button>
   <span class="sep"></span>
   <button type="button" id="b-link" class="b-icone" title="Inserir ou editar link (Ctrl+K)" aria-label="Link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
@@ -211,9 +211,9 @@
   <div id="ee-cores"><span>Cor:</span><button type="button" class="ee-cor" data-cor="cor-preto" style="--c: #111111" title="Preto (padrão)" aria-label="Preto (padrão)"></button><button type="button" class="ee-cor" data-cor="cor-azul" style="--c: #3333cc" title="Azul" aria-label="Azul"></button><button type="button" class="ee-cor" data-cor="rotulo" style="--c: #ff8000" title="Laranja" aria-label="Laranja"></button><button type="button" class="ee-cor" data-cor="cor-vermelho" style="--c: #d01c1c" title="Vermelho" aria-label="Vermelho"></button><button type="button" class="ee-cor" data-cor="cor-verde" style="--c: #1b8a3a" title="Verde" aria-label="Verde"></button><button type="button" class="ee-cor" data-cor="cor-roxo" style="--c: #8e24aa" title="Roxo" aria-label="Roxo"></button><button type="button" class="ee-cor" data-cor="cor-amarelo" style="--c: #c9a000" title="Amarelo" aria-label="Amarelo"></button><button type="button" class="ee-cor" data-cor="cor-rosa" style="--c: #e020b0" title="Rosa" aria-label="Rosa"></button></div>
   <div class="ee-botoes"><button type="button" id="ee-macros" title="Macros LaTeX do documento (as mesmas do menu ☰)">Macros LaTeX…</button><span class="ee-vao"></span><button type="button" id="ee-remover">Remover</button><button type="button" id="ee-cancelar">Cancelar</button><button type="button" id="ee-aplicar">Aplicar</button></div>
 </div>
-<div id="painel-marca" class="barra-ferr" hidden="" role="toolbar" aria-label="Marcação"><span class="bf-grupo"><button type="button" data-tipo="destaque" title="Destaque (marca-texto)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"></path><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"></path><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"></path><path d="M8.8 9.3l6 6"></path></svg></button><button type="button" data-tipo="risca" title="Risco"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="18" fill="currentColor" stroke="none">x</text><text x="13" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="11" fill="currentColor" stroke="none">2</text><path d="M6 21L17 3" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"></path></svg></button><button type="button" data-tipo="circula" title="Círculo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle></svg></button><button type="button" data-tipo="caixa" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"></rect></svg></button><button type="button" data-tipo="seta" title="Seta apontando para cada termo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4.5M10 6.5L4.5 12l5.5 5.5"></path></svg></button><button type="button" data-tipo="liga" title="Seta ligando o 1º termo ao 2º"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="15.5" width="6" height="6"></rect><rect x="15.5" y="2.5" width="6" height="6"></rect><path d="M8.5 15.5l5.6-5.6"></path><path d="M14.6 9.4l-4.2 1.1 3.1 3.1z" fill="currentColor"></path></svg></button><button type="button" data-tipo="check" title="Visto (✓)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" stroke-width="2.4"></path></svg></button><button type="button" data-tipo="texto" title="Texto à direita do termo (fórmulas entre $...$)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M8 9h8M12 9v7"></path></svg></button></span><span class="sep"></span><span class="bf-grupo" id="pm-cores-marca"><button type="button" class="pm-cor" data-cor="amarelo" style="--c:#ffe600" title="amarelo"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#2ee82e" title="verde"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff9a2e" title="laranja"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#22c3ff" title="azul"></button><button type="button" class="pm-cor" data-cor="rosa" style="--c:#ff3fd5" title="rosa"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#e01010" title="vermelho"></button></span><span class="bf-grupo" id="pm-cores-texto" hidden=""><button type="button" class="pm-cor" data-cor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-cor="roxo" style="--c:#8e24aa" title="roxo"></button></span><span class="bf-grupo" id="pm-linha-texto" hidden=""><input type="text" id="pm-texto" spellcheck="false" placeholder="texto; fórmulas entre $...$, por exemplo: logo $y'=ay$"></span></div>
+<div id="painel-marca" class="barra-ferr" hidden="" role="toolbar" aria-label="Marcação"><span class="bf-grupo"><button type="button" data-tipo="destaque" title="Destaque (marca-texto)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"></path><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"></path><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"></path><path d="M8.8 9.3l6 6"></path></svg></button><span class="combo" id="pm-c-risca"><button type="button" data-tipo="risca" title="Risco"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="18" fill="currentColor" stroke="none">x</text><text x="13" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="11" fill="currentColor" stroke="none">2</text><path d="M6 21L17 3" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"></path></svg></button><button type="button" class="combo-seta" title="Risco: escolher" aria-label="Risco: escolher">▾</button><span class="combo-menu" hidden=""><button type="button" data-risca="risca"><span class="ci"></span>Risco</button><button type="button" data-risca="cancela-cima"><span class="ci"></span>Risco com seta para cima</button><button type="button" data-risca="cancela-baixo"><span class="ci"></span>Risco com seta para baixo</button></span></span><button type="button" data-tipo="circula" title="Círculo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle></svg></button><button type="button" data-tipo="caixa" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"></rect></svg></button><button type="button" data-tipo="seta" title="Seta apontando para cada termo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4.5M10 6.5L4.5 12l5.5 5.5"></path></svg></button><button type="button" data-tipo="liga" title="Seta ligando o 1º termo ao 2º"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="15.5" width="6" height="6"></rect><rect x="15.5" y="2.5" width="6" height="6"></rect><path d="M8.5 15.5l5.6-5.6"></path><path d="M14.6 9.4l-4.2 1.1 3.1 3.1z" fill="currentColor"></path></svg></button><button type="button" data-tipo="check" title="Visto (✓)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" stroke-width="2.4"></path></svg></button><button type="button" data-tipo="texto" title="Texto à direita do termo (fórmulas entre $...$)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M8 9h8M12 9v7"></path></svg></button></span><span class="sep"></span><span class="bf-grupo" id="pm-cores-marca"><button type="button" class="pm-cor" data-cor="amarelo" style="--c:#ffe600" title="amarelo"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#2ee82e" title="verde"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff9a2e" title="laranja"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#22c3ff" title="azul"></button><button type="button" class="pm-cor" data-cor="rosa" style="--c:#ff3fd5" title="rosa"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#e01010" title="vermelho"></button></span><span class="bf-grupo" id="pm-cores-texto" hidden=""><button type="button" class="pm-cor" data-cor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-cor="roxo" style="--c:#8e24aa" title="roxo"></button></span><span class="bf-grupo" id="pm-linha-texto" hidden=""><input type="text" id="pm-texto" spellcheck="false" placeholder="texto; fórmulas entre $...$, por exemplo: logo $y'=ay$"></span></div>
 <div id="retangulo" hidden=""></div>
-<div id="painel-desenho" class="barra-ferr" hidden="" role="toolbar" aria-label="Desenho"><button type="button" class="b-selecionar" title="Selecionar: clique num traço da camada para mudá-lo (Del apaga, Ctrl+A seleciona os da camada, Ctrl+X muda de camada). Alt+clique no texto: inserir na camada dele; Alt+Shift+clique: nova camada ali" aria-label="Selecionar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></button><span class="sep"></span><span class="bf-grupo"><button type="button" data-ferr="livre" title="Caneta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-5 5-7 6.5-7 2 0 .5 6 3 6s3.5-7 8-10"/></svg></button><button type="button" data-ferr="marca" title="Marca-texto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"/><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/></svg></button><button type="button" data-ferr="linha" title="Linha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/></svg></button><button type="button" data-ferr="seta" title="Seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L19 5M11 5h8v8"/></svg></button><button type="button" data-ferr="ret" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1"/></svg></button><button type="button" data-ferr="elipse" title="Elipse"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6.5"/></svg></button></span><span class="sep"></span><span class="bf-grupo"><button type="button" class="pm-cor" data-dcor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-dcor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-dcor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-dcor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-dcor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-dcor="roxo" style="--c:#8e24aa" title="roxo"></button><button type="button" class="pm-cor" data-dcor="amarelo" style="--c:#ffe600" title="amarelo"></button></span><span class="sep"></span><span class="bf-grupo"><button type="button" data-esp="1.6" title="Fino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="1.4"/></svg></button><button type="button" data-esp="2.6" title="Médio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="2.6"/></svg></button><button type="button" data-esp="4.5" title="Grosso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="4.4"/></svg></button></span></div>
+<div id="painel-desenho" class="barra-ferr" hidden="" role="toolbar" aria-label="Desenho"><button type="button" class="b-selecionar" title="Selecionar: clique num traço da camada para mudá-lo (Del apaga, Ctrl+A seleciona os da camada, Ctrl+X muda de camada). Alt+clique no texto: inserir na camada dele; Alt+Shift+clique: nova camada ali" aria-label="Selecionar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></button><span class="sep"></span><span class="bf-grupo"><button type="button" data-ferr="livre" title="Caneta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-5 5-7 6.5-7 2 0 .5 6 3 6s3.5-7 8-10"/></svg></button><button type="button" data-ferr="marca" title="Marca-texto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"/><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/></svg></button><button type="button" data-ferr="linha" title="Linha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/></svg></button><button type="button" data-ferr="seta" title="Seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L19 5M11 5h8v8"/></svg></button><button type="button" data-ferr="ret" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1"/></svg></button><button type="button" data-ferr="elipse" title="Elipse"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6.5"/></svg></button><button type="button" data-ferr="texto" title="Texto: escreva na caixa da barra (fórmulas entre $...$) e clique na página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button></span><span class="sep"></span><span class="bf-grupo"><button type="button" class="pm-cor" data-dcor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-dcor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-dcor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-dcor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-dcor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-dcor="roxo" style="--c:#8e24aa" title="roxo"></button><button type="button" class="pm-cor" data-dcor="amarelo" style="--c:#ffe600" title="amarelo"></button></span><span class="sep"></span><span class="bf-grupo"><button type="button" data-esp="1.6" title="Fino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="1.4"/></svg></button><button type="button" data-esp="2.6" title="Médio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="2.6"/></svg></button><button type="button" data-esp="4.5" title="Grosso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="4.4"/></svg></button></span><span class="bf-grupo" id="pd-linha-texto" hidden=""><input type="text" id="pd-texto" spellcheck="false" placeholder="texto; fórmulas entre $...$; depois clique na página"></span></div>
 <div id="painel-rotulo" class="painel-mini" hidden="" role="dialog" aria-label="Legenda e label">
   <div class="linha"><b id="pr-titulo">Legenda</b></div>
   <div class="linha"><span class="rot" id="pr-texto-rot">Texto</span><input type="text" id="pr-texto" spellcheck="true"></div>
@@ -574,6 +574,17 @@
           t.querySelectorAll(':scope > .ancora-camada, :scope > tbody > .ancora-camada').forEach(a => a.remove());
         }
         t.before(d); d.append(t); mudou = true;
+      });
+      // caixa de ambiente cujo primeiro bloco é uma camada: a caixa entra com essa camada (senão ficaria vazia,
+      // à mostra desde o início); a camada passa a ser a linha da caixa, com as sobreposições dela
+      document.querySelectorAll('section.pagina ' + LINHA_OBJ + ':not(.fragment) > div.ambiente').forEach(a => {
+        const L = a.parentElement; if (L.parentElement.closest('.fragment')) return;
+        const b0 = [...a.children].find(e => !e.matches('.ancora-camada, .marca')); if (!b0 || !b0.classList.contains('fragment')) return;
+        L.classList.add('fragment'); if (b0.dataset.junto) L.dataset.junto = b0.dataset.junto;
+        b0.classList.remove('fragment', 'visivel', 'camada-foco'); delete b0.dataset.junto; if (!b0.classList.length) b0.removeAttribute('class');
+        b0.querySelectorAll(':scope > .ancora-camada').forEach(x => x.remove());
+        [...b0.querySelectorAll('.marca')].filter(m => !m.parentElement.closest('.fragment') || m.parentElement.closest('.fragment') === L).forEach(m => moverSobre(m, L));
+        mudou = true;
       });
       return mudou;
     }
@@ -1380,6 +1391,71 @@
     }
     $('b-pagina').onclick = () => novaPagina(false);
     $('b-pagina-antes').onclick = () => novaPagina(true);
+    // quebra de página: o que vem depois do bloco do cursor (ou o próprio bloco, com o cursor no começo dele)
+    // vai para uma página nova, logo depois. As páginas crescem com o conteúdo; a quebra é o fim de cada uma
+    const NAO_CONTEUDO = '.rodape, .notas-rodape, svg.tinta, .tinta-html, .ancora-camada, .marca';
+    function temAlgo(frag) {
+      frag.querySelectorAll(NAO_CONTEUDO).forEach(e => e.remove());
+      // (as caixas cortadas pela faixa vêm junto, vazias: valem só pelo que têm dentro)
+      return !!frag.textContent.replace(/[\s\u200B]/g, '') || !!frag.querySelector('mjx-container, img, hr, iframe, video, div.codigo');
+    }
+    function depoisDaQuebra(sec) {   // fim do trabalho com páginas: números, notas, camadas, desenhos
+      numerarPaginas(); sincronizarNotas(); numerar(); contarCamadas(); iconesCamada(); sujo(true); desenharMarcas(); montarSumario();
+    }
+    function quebrarPagina() {
+      const s = getSelection(), r = s.rangeCount ? s.getRangeAt(0) : null;
+      const n = r && noDe(r.startContainer), sec = n && n.closest && n.closest('section.pagina');
+      if (!sec || n.closest('.rodape, .notas-rodape')) return avisar('Clique no texto, onde a página deve quebrar');
+      let topo = n; while (topo.parentElement !== sec) topo = topo.parentElement;
+      const antes = document.createRange(); antes.selectNodeContents(topo); antes.setEnd(r.startContainer, r.startOffset);
+      const noComeco = !temAlgo(antes.cloneContents());
+      const ok = e => !e.matches('.rodape, .notas-rodape, svg.tinta, .tinta-html');
+      const mover = [];
+      for (let e = noComeco ? topo : topo.nextElementSibling; e; e = e.nextElementSibling) if (ok(e)) mover.push(e);
+      if (noComeco && ![...sec.children].slice(0, [...sec.children].indexOf(topo)).some(e => ok(e) && temAlgo((() => { const f = document.createDocumentFragment(); f.append(e.cloneNode(true)); return f; })()))) return avisar('A página já começa aqui');
+      const nova = document.createElement('section'); nova.className = 'pagina'; nova.setAttribute('contenteditable', 'true');
+      if (mover.length) nova.append(...mover); else { const p = document.createElement('p'); p.innerHTML = '<br>'; nova.append(p); }
+      const rd = document.createElement('div'); rd.className = 'rodape'; rd.setAttribute('contenteditable', 'false'); nova.append(rd);
+      sec.after(nova);
+      depoisDaQuebra();
+      const b = pontaDaPagina(nova, false);
+      nova.focus({ preventScroll: true }); if (b) { const it = itensDoBloco(b); if (!it.length) cursorEm(b); else porCursor(it, 0); }
+      nova.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    $('b-pagina-quebra').onclick = quebrarPagina;
+    // juntar páginas (desfaz a quebra): Delete no fim de uma página ou Backspace no começo da seguinte
+    function juntarPaginas(a, b) {
+      const pe = a.querySelector(':scope > .notas-rodape') || a.querySelector(':scope > .rodape');
+      const ok = e => !e.matches('.rodape, .notas-rodape, svg.tinta, .tinta-html');
+      const vem = [...b.children].filter(ok);
+      const ultimo = [...a.children].filter(ok).pop();
+      if (pe) pe.before(...vem); else a.append(...vem);
+      b.querySelectorAll(':scope > .notas-rodape .nota-rodape').forEach(x => { let c = a.querySelector(':scope > .notas-rodape'); if (!c) { c = document.createElement('div'); c.className = 'notas-rodape'; a.querySelector(':scope > .rodape').before(c); } c.append(x); });
+      b.remove();
+      return ultimo;
+    }
+    addEventListener('keydown', ev => {
+      if ((ev.key !== 'Backspace' && ev.key !== 'Delete') || ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) return;
+      if (!document.body.classList.contains('editando') || document.body.classList.contains('escolhendo') || FERR.tipo) return;
+      const s = getSelection(); if (!s.rangeCount || !s.isCollapsed) return;
+      const r = s.getRangeAt(0), n = noDe(r.startContainer), sec = n && n.closest && n.closest('section.pagina');
+      if (!sec || n.closest('td, th, caption, .rodape, .notas-rodape, aside.nota')) return;
+      const pags = [...document.querySelectorAll('section.pagina')], i = pags.indexOf(sec), tras = ev.key === 'Backspace';
+      const viz = pags[i + (tras ? -1 : 1)]; if (!viz) return;
+      const resto = document.createRange(); resto.selectNodeContents(sec);
+      if (tras) resto.setEnd(r.startContainer, r.startOffset); else resto.setStart(r.startContainer, r.startOffset);
+      if (temAlgo(resto.cloneContents())) return;   // o cursor não está na ponta da página
+      if (paginaVazia(sec) || paginaVazia(viz)) return;   // página vazia: sai sozinha (abaixo)
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      const [a, b] = tras ? [viz, sec] : [sec, viz];
+      const primeiro = pontaDaPagina(b, false);
+      juntarPaginas(a, b);
+      depoisDaQuebra();
+      // o cursor fica onde estava: no fim da página de cima (Delete) ou no começo do que subiu (Backspace)
+      a.focus({ preventScroll: true });
+      if (tras && primeiro && primeiro.isConnected) { const it = itensDoBloco(primeiro); if (!it.length) cursorEm(primeiro); else porCursor(it, 0); }
+      else if (!tras) { const f = document.createRange(); f.setStart(r.startContainer, r.startOffset); f.collapse(true); s.removeAllRanges(); s.addRange(f); }
+    }, true);
     // duplicar a página atual: a cópia vem logo depois; marcações, labels e notas ganham nomes novos
     // (senão a cópia e o original se misturariam)
     $('b-pagina-dup').onclick = () => {
@@ -1605,11 +1681,13 @@
     const EMB_MARCADOR = '<svg viewBox="19.75 13.6 56 56" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M 73.4,41.2 C 73.4,40.1 72.5,39.2 71.4,39.2 C 70.7,39.2 70.0,39.5 69.4,40.1 L 58.4,51.5 C 57.1,52.8 55.2,52.8 53.9,51.5 L 40.9,38.3 C 39.5,36.9 39.5,35.6 40.9,34.2 L 53.1,22.1 C 54.3,20.9 53.7,19.0 51.9,19.0 C 51.2,19.0 50.6,19.3 50.1,19.8 L 37.0,32.9 C 35.4,34.5 35.2,36.7 36.3,38.5 L 23.3,51.5 C 22.5,52.2 22.1,53.2 22.1,54.3 L 22.1,61.7 C 22.1,63.1 23.2,64.2 24.6,64.2 L 46.2,64.2 C 47.2,64.2 48.2,63.8 48.9,63.1 L 55.1,56.9 C 56.1,55.9 57.2,55.3 58.8,55.3 C 60.1,55.3 61.2,54.8 62.1,53.9 L 72.7,43.3 C 73.3,42.7 73.5,42.0 73.4,41.2 Z M 39.3,41.7 L 51.0,53.7 C 51.5,54.2 51.5,55.1 51.0,55.6 L 47.4,59.2 C 46.9,59.7 46.3,60.0 45.6,60.0 L 27.7,60.0 C 27.0,60.0 26.5,59.5 26.5,58.7 L 26.5,55.5 C 26.5,55.0 26.7,54.6 27.1,54.2 L 37.6,43.1 C 38.1,42.6 38.8,41.9 39.3,41.7 Z"/></svg>';
     const EMB_PENA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8L7 10.4a5.8 5.8 0 0 0 .4 6.1 4.6 4.6 0 0 1 1 2h7.2a4.6 4.6 0 0 1 1-2 5.8 5.8 0 0 0 .4-6.1z" stroke-linejoin="round"/><path d="M12 2.4v7.3"/><circle cx="12" cy="11.6" r="1.7"/><rect x="6.6" y="18.5" width="10.8" height="3.6" rx="1.8"/></svg>';
     const emblema = svg => '<span class="emblema">' + svg + '</span>';
-    const MK_PADRAO = { destaque: 'amarelo', risca: 'vermelho', circula: 'azul', caixa: 'laranja', seta: 'vermelho', liga: 'rosa', check: 'verde', texto: 'vermelho' };
+    const MK_PADRAO = { destaque: 'amarelo', risca: 'vermelho', 'cancela-cima': 'vermelho', 'cancela-baixo': 'vermelho', circula: 'azul', caixa: 'laranja', seta: 'vermelho', liga: 'rosa', check: 'verde', texto: 'vermelho' };
     // ícones dos tipos (botões do painel e âncoras das marcações no modo edição)
     const MK_ICONES = {
       destaque: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"/><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/><path d="M8.8 9.3l6 6"/></svg>',
       risca: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="18" fill="currentColor" stroke="none">x</text><text x="13" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="11" fill="currentColor" stroke="none">2</text><path d="M6 21L17 3" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"/></svg>',
+      'cancela-cima': '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="1.5" y="21" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="15" fill="currentColor" stroke="none">x</text><path d="M2.5 21.5L15 7.5M15 7.5l-4.6 1.2M15 7.5l-.9 4.7" stroke="#e01010" stroke-width="1.9"/><text x="15.5" y="8.5" font-family="Times New Roman, serif" font-size="9.5" fill="#e01010" stroke="none">0</text></svg>',
+      'cancela-baixo': '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="1.5" y="15" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="15" fill="currentColor" stroke="none">x</text><path d="M2.5 3.5L15 17.5M15 17.5l-.9-4.7M15 17.5l-4.6-1.2" stroke="#e01010" stroke-width="1.9"/><text x="15.5" y="23" font-family="Times New Roman, serif" font-size="9.5" fill="#e01010" stroke="none">0</text></svg>',
       circula: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>',
       caixa: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/></svg>',
       seta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4.5M10 6.5L4.5 12l5.5 5.5"/></svg>',
@@ -1618,8 +1696,12 @@
       desenho: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8L7 10.4a5.8 5.8 0 0 0 .4 6.1 4.6 4.6 0 0 1 1 2h7.2a4.6 4.6 0 0 1 1-2 5.8 5.8 0 0 0 .4-6.1z" stroke-linejoin="round"/><path d="M12 2.4v7.3"/><circle cx="12" cy="11.6" r="1.7"/><rect x="6.6" y="18.5" width="10.8" height="3.6" rx="1.8"/></svg>',
       texto: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M8 9h8M12 9v7"/></svg>'
     };
+    // tipos com texto (campo da barra): o texto da marca; as setas do risco começam com 0, como o \\cancelto
+    const COM_TEXTO = t => t === 'texto' || t === 'cancela-cima' || t === 'cancela-baixo';
+    const chaveTexto = t => t === 'texto' ? 'texto' : 'cancela';
+    const RISCOS = ['risca', 'cancela-cima', 'cancela-baixo'];
     const SVGNS = 'http://www.w3.org/2000/svg';
-    const DS = { rascunho: null, existente: null, range: null, bloco: null, ferr: 'livre', cor: 'vermelho', esp: '2.6', vivo: null, desfeitos: [] };   // desenho em edição
+    const DS = { rascunho: null, existente: null, range: null, bloco: null, ferr: 'livre', cor: 'vermelho', esp: '2.6', vivo: null, desfeitos: [], texto: '' };   // desenho em edição
     let CAMADA_SEL = null;   // camada selecionada pela âncora (modo edição)
     const GRUPOS = { lista: [], de: new Map(), balao: null, mostrado: null, tAbrir: 0, tFechar: 0, cache: null };   // grupos de âncoras e o balão
     // ferramenta de marcação ou desenho ligada: tipo, camada em que os objetos novos entram (ou o ponto em que
@@ -1688,6 +1770,11 @@
     function textoMarca(texto, cor) {
       if (!texto.trim()) return null;
       let modelo = TEXTOS.get(texto);
+      // fórmulas antes de o MathJax ficar pronto: desenha de novo quando ele ficar
+      if (!modelo && texto.includes('$') && !(window.MathJax && MathJax.tex2svgPromise)) {
+        if (!textoMarca.espera && window.MathJax && MathJax.startup && MathJax.startup.promise) textoMarca.espera = MathJax.startup.promise.then(() => desenharMarcas());
+        return null;
+      }
       if (!modelo) {
         TEXTOS.set(texto, 'pendente');
         const partes = texto.split(/(\$[^$]+\$)/);
@@ -1811,8 +1898,8 @@
       const a = (anima ? ' anima' : '') + (estado ? ' ' + estado : '');
       const moldura = c => { if (estado === 'foco' || estado === 'recorte' || estado === 'quadro') svgEl('rect', { x: c.x - 6, y: c.y - 4, width: c.w + 12, height: c.h + 8, rx: 4, class: 'moldura' + (estado === 'recorte' ? ' recorte' : '') }, tinta(c.pag)); };
       const traco = (s, d) => svgEl('path', { d, class: 'traco' + a, stroke: cor, pathLength: 1 }, s);
-      const ponta = (s, x, y, ang) => {   // ponta de seta em (x, y), apontando na direção ang
-        const p = k => (x - 11 * Math.cos(ang + k)).toFixed(1) + ',' + (y - 11 * Math.sin(ang + k)).toFixed(1);
+      const ponta = (s, x, y, ang, tam = 11) => {   // ponta de seta em (x, y), apontando na direção ang
+        const p = k => (x - tam * Math.cos(ang + k)).toFixed(1) + ',' + (y - tam * Math.sin(ang + k)).toFixed(1);
         traco(s, `M${p(.45)} L${x.toFixed(1)},${y.toFixed(1)} L${p(-.45)}`);
       };
       if (tipo === 'desenho') return desenharDesenho(m, anima, estado);
@@ -1847,6 +1934,21 @@
           MK.formas[MK.formas.length - 1].w = dir + 14 + t.offsetWidth - c.x;
         }
         else if (tipo === 'check') traco(s, `M${dir + 5},${cy} L${dir + 11},${cy + 7} L${dir + 24},${cy - 10}`);
+        else if (tipo === 'cancela-cima' || tipo === 'cancela-baixo') {
+          // risco na diagonal do termo, prolongado em seta (proporcional ao termo), com o texto na ponta
+          const cima = tipo === 'cancela-cima', x0 = c.x + 1, y0 = cima ? c.y + c.h - 3 : c.y + 3, x1 = dir - 1, y1 = cima ? c.y + 3 : c.y + c.h - 3;
+          const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, ext = Math.max(12, .5 * L), ex = x1 + dx / L * ext, ey = y1 + dy / L * ext;
+          traco(s, `M${x0.toFixed(1)},${y0.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}`); ponta(s, ex, ey, Math.atan2(dy, dx), 7.7);   // ponta 30% menor que a das outras setas
+          const fo = MK.formas[MK.formas.length - 1];
+          const caixa = (x, y, w, h) => { const X0 = Math.min(fo.x, x), Y0 = Math.min(fo.y, y); fo.w = Math.max(fo.x + fo.w, x + w) - X0; fo.h = Math.max(fo.y + fo.h, y + h) - Y0; fo.x = X0; fo.y = Y0; };
+          caixa(ex - 6, ey - 6, 12, 12);
+          const t = textoMarca(m.dataset.texto ?? '0', cor); if (!t) continue;
+          t.className = 'mk-texto' + a; t.style.fontSize = '70%';   // como o \\scriptsize do LaTeX
+          camadaHtml(c.pag).append(t); if (MK.coletor) MK.coletor.push(t);
+          const tw = t.offsetWidth, th = t.offsetHeight, tx = ex + 2, ty = cima ? ey - th / 2 + 2 : ey + th / 2 - 4;
+          Object.assign(t.style, { left: tx + 'px', top: ty + 'px' });
+          caixa(tx, ty - th / 2, tw + 4, th);
+        }
       }
     }
     new ResizeObserver(() => { clearTimeout(desenharMarcas.t); desenharMarcas.t = setTimeout(() => desenharMarcas(), 60); })
@@ -2033,7 +2135,7 @@
       const f = camadaDaFerr(); if (!f) return;
       const m = document.createElement('span'); m.className = 'marca'; prepararIcone(m);
       Object.assign(m.dataset, { marca, tipo, cor });
-      if (tipo === 'texto') m.dataset.texto = $('pm-texto').value || '';
+      if (COM_TEXTO(tipo)) m.dataset.texto = MK.txt[chaveTexto(tipo)];
       inserirSobre(f, m); FERR.sel = [m];
       iconesCamada(); sujo(true); mostrarFerr(); desenharMarcas();
     }
@@ -2071,6 +2173,7 @@
     // botão Marcar: abre com o último tipo usado; a setinha escolhe outro tipo
     MK.ultimo = MK_PADRAO[lembrar('apostila-marca')] ? lembrar('apostila-marca') : 'destaque';
     MK.ultimaCor = lembrar('strata-marca-cor') || '';
+    MK.txt = { texto: '', cancela: '0' };   // texto das próximas marcas com texto
     function corDaMarca(t, c) {
       const pal = t === 'destaque' ? MK_CORES : t === 'texto' ? (Strata.temaEscuro() ? MK_CORES_TEXTO_ESCURO : MK_CORES_TEXTO) : MK_TRACOS;
       return pal[c] || pal[MK_PADRAO[t]] || '';
@@ -2081,8 +2184,8 @@
       const hex = corDaMarca(t, MK.ultimaCor), b = $('b-marcar');
       // destaque: a cor vai na faixa do marca-texto; nos outros, no traço
       // destaque e risco: a cor vai na faixa ou no risco; o x² fica na cor do texto da barra
-      b.innerHTML = (t === 'destaque' ? MK_ICONES[t].replace('#f0c000', hex) : t === 'risca' ? MK_ICONES[t].replace('#e01010', hex) : MK_ICONES[t]) + emblema(EMB_MARCADOR); b.dataset.tipo = t;
-      if (t === 'destaque' || t === 'risca') b.style.removeProperty('color'); else b.style.color = hex;
+      b.innerHTML = (t === 'destaque' ? MK_ICONES[t].replace('#f0c000', hex) : RISCOS.includes(t) ? MK_ICONES[t].split('#e01010').join(hex) : MK_ICONES[t]) + emblema(EMB_MARCADOR); b.dataset.tipo = t;
+      if (t === 'destaque' || RISCOS.includes(t)) b.style.removeProperty('color'); else b.style.color = hex;
       document.querySelectorAll('#c-marcar .combo-menu button').forEach(b => b.classList.toggle('ativo', b.dataset.tipo === t));
     }
     document.querySelectorAll('#c-marcar .combo-menu button').forEach(b => { b.querySelector('.ci').innerHTML = MK_ICONES[b.dataset.tipo]; });
@@ -2155,13 +2258,18 @@
       FERR.pendente = null;
       escolherUltimo(t, corValida(t, MK.ultimaCor) ? undefined : MK_PADRAO[t]);
       const sel = FERR.sel.filter(m => m.dataset.tipo !== 'desenho' && ((m.dataset.tipo === 'liga') === (t === 'liga')));
-      sel.forEach(m => { m.dataset.tipo = t; if (!corValida(t, m.dataset.cor)) m.dataset.cor = MK_PADRAO[t]; if (t !== 'texto') m.removeAttribute('data-texto'); else if (!m.dataset.texto) m.dataset.texto = $('pm-texto').value || ''; });
+      sel.forEach(m => { const k0 = COM_TEXTO(m.dataset.tipo) && chaveTexto(m.dataset.tipo); m.dataset.tipo = t; if (!corValida(t, m.dataset.cor)) m.dataset.cor = MK_PADRAO[t]; if (!COM_TEXTO(t)) m.removeAttribute('data-texto'); else if (k0 !== chaveTexto(t) || m.dataset.texto == null) m.dataset.texto = MK.txt[chaveTexto(t)]; });
       if (sel.length) sujo(true);
       // seleção que não aceita o tipo (ligar ↔ um termo): sai da seleção, o tipo vale para as próximas
       if (sel.length < FERR.sel.length) FERR.sel = sel;
       mostrarFerr(); desenharMarcas();
       if (t === 'texto') $('pm-texto').focus();
     });
+    // combo do risco: risco simples ou com seta para cima / para baixo (texto na ponta)
+    document.querySelectorAll('#pm-c-risca .combo-menu .ci').forEach(c => { c.innerHTML = MK_ICONES[c.parentElement.dataset.risca]; });
+    function riscoNoBotao(t) { const b = document.querySelector('#pm-c-risca > [data-tipo]'); if (b.dataset.tipo === t) return; b.dataset.tipo = t; b.innerHTML = MK_ICONES[t]; b.title = document.querySelector('#pm-c-risca [data-risca="' + t + '"]').textContent; }
+    combo('pm-c-risca', b => { riscoNoBotao(b.dataset.risca); document.querySelector('#pm-c-risca > [data-tipo]').click(); });
+    document.querySelectorAll('#pm-c-risca .combo-seta, #pm-c-risca .combo-menu button').forEach(b => b.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); }));
     document.querySelectorAll('#painel-marca [data-cor]').forEach(b => b.onclick = () => {
       const c = b.dataset.cor; escolherUltimo(MK.ultimo, c);
       const sel = FERR.sel.filter(m => m.dataset.tipo !== 'desenho' && corValida(m.dataset.tipo, c));
@@ -2170,7 +2278,9 @@
       mostrarFerr(); desenharMarcas();
     });
     $('pm-texto').addEventListener('input', () => {
-      FERR.sel.filter(m => m.dataset.tipo === 'texto').forEach(m => { m.dataset.texto = $('pm-texto').value; sujo(true); });
+      const um = FERR.sel.length === 1 ? FERR.sel[0] : null, t = um ? um.dataset.tipo : MK.ultimo;
+      if (COM_TEXTO(t)) MK.txt[chaveTexto(t)] = $('pm-texto').value;
+      FERR.sel.filter(m => COM_TEXTO(m.dataset.tipo)).forEach(m => { m.dataset.texto = $('pm-texto').value; sujo(true); });
       clearTimeout(desenharMarcas.t); desenharMarcas.t = setTimeout(() => desenharMarcas(), 200);
     });
 
@@ -2181,7 +2291,8 @@
     // o desenho acompanha o bloco.
     const DS_CORES = { preto: '#111111', azul: '#3333cc', laranja: '#ff8000', vermelho: '#d01c1c', verde: '#1b8a3a', roxo: '#8e24aa', amarelo: '#ffe600' };
     const DS_CORES_ESCURO = Object.assign({}, MK_CORES_TEXTO_ESCURO, { amarelo: '#ffe600' });
-    const DS_FERR = ['livre', 'marca', 'linha', 'seta', 'ret', 'elipse'];
+    const DS_FERR = ['livre', 'marca', 'linha', 'seta', 'ret', 'elipse', 'texto'];
+    const DS_TAM_TEXTO = { 1.6: .8, 2.6: 1, 4.5: 1.3 };   // texto do desenho: tamanho pela espessura
     function lerTracos(t) {
       return (t || '').split(';').map(x => x.trim()).filter(Boolean).map(x => {
         const k = x.indexOf(':'); if (k < 0) return null;
@@ -2256,6 +2367,17 @@
       const tracos = lerTracos(m.dataset.tracos); if (!tracos.length) return;
       let atraso = 0;
       tracos.forEach(t => {
+        if (t.ferr === 'texto') {   // texto: o ponto guardado é o começo do texto, na altura do meio dele
+          const el = textoMarca(m.dataset.texto || '', paleta[t.cor] || paleta.vermelho); if (!el) return;
+          const px = R.x0 + t.pts[0][0] * R.k, py = R.y0 + t.pts[0][1] * R.k;
+          el.className = 'mk-texto ds-texto' + (anima ? ' anima' : '') + (estado === 'apagada' ? ' apagada' : '') + ((estado === 'foco' || estado === 'recorte') && m !== DS.rascunho ? ' foco' : '');
+          Object.assign(el.style, { left: px + 'px', top: py + 'px', fontSize: (DS_TAM_TEXTO[t.esp] || 1) * 100 + '%' });
+          if (anima) { el.style.animationDelay = atraso + 's'; atraso += .3; }
+          camadaHtml(R.pag).append(el); if (MK.coletor) MK.coletor.push(el);
+          const w = el.offsetWidth, h = el.offsetHeight;
+          MK.formas.push({ m, pag: R.pag, x: px - 4, y: py - h / 2 - 4, w: w + 8, h: h + 8 });
+          return;
+        }
         let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
         const { d, e, giro, cx, cy } = formaDoTraco(t, R);
         const el = svgEl('path', { d, class: 'traco' + (t.ferr === 'marca' ? ' marca-livre' : '') + (anima ? ' anima' : '') + (estado === 'apagada' ? ' apagada' : ''), stroke: paleta[t.cor] || paleta.vermelho, pathLength: 1 }, s);
@@ -2288,8 +2410,14 @@
       document.querySelectorAll('#c-desenho .combo-menu button').forEach(x => x.classList.toggle('ativo', x.dataset.ferr === f));
     }
     document.querySelectorAll('#c-desenho .combo-menu button').forEach(x => { x.querySelector('.ci').innerHTML = document.querySelector('#painel-desenho [data-ferr="' + x.dataset.ferr + '"]').innerHTML; });
+    $('pd-texto').addEventListener('input', () => {
+      DS.texto = $('pd-texto').value;
+      FERR.sel.filter(m => m.dataset.tipo === 'desenho' && (lerTracos(m.dataset.tracos)[0] || {}).ferr === 'texto').forEach(m => { m.dataset.texto = DS.texto; sujo(true); });
+      clearTimeout(desenharMarcas.t); desenharMarcas.t = setTimeout(() => desenharMarcas(), 200);
+    });
     function escolherFerr(f) {
       DS.ferr = f;
+      if (f === 'texto') setTimeout(() => $('pd-texto').focus(), 0);
       if (DS.ferr === 'marca' && !['amarelo', 'verde', 'azul', 'laranja'].includes(DS.cor)) DS.cor = 'amarelo';   // marca-texto: cor clara
       else if (DS.ferr !== 'marca' && DS.cor === 'amarelo') DS.cor = 'vermelho';
       guardarEscolha(); mostrarDesenho();
@@ -2314,7 +2442,7 @@
       return { R, x: (ev.clientX - R.P.left - R.x0) / R.k, y: (ev.clientY - R.P.top - R.y0) / R.k };
     }
     function desenharVivo() {
-      const v = DS.vivo; if (!v) return;
+      const v = DS.vivo; if (!v || v.t.ferr === 'texto') return;
       const R = refDesenho(DS.rascunho); if (!R) return;
       if (!v.el || !v.el.isConnected) { v.el = svgEl('path', { class: 'traco' + (v.t.ferr === 'marca' ? ' marca-livre' : '') }, tinta(R.pag)); }
       const { d, e } = formaDoTraco(v.t, R);
@@ -2336,7 +2464,7 @@
     addEventListener('pointermove', ev => {
       const v = DS.vivo; if (!v || ev.pointerId !== v.id) return;
       ev.preventDefault();
-      const p = pontoDe(ev); if (!p) return;
+      const p = pontoDe(ev); if (!p || v.t.ferr === 'texto') return;
       if (v.t.ferr === 'livre' || v.t.ferr === 'marca') { const u = v.t.pts[v.t.pts.length - 1]; if (Math.hypot(p.x - u[0], p.y - u[1]) < 1) return; v.t.pts.push([p.x, p.y]); }
       else v.t.pts[1] = [p.x, p.y];
       desenharVivo();
@@ -2345,7 +2473,10 @@
       const v = DS.vivo; if (!v || ev.pointerId !== v.id) return;
       DS.vivo = null;
       const t = v.t;
-      if (t.ferr === 'livre' || t.ferr === 'marca') t.pts = simplificar(t.pts, .6);
+      if (t.ferr === 'texto') {   // texto: um clique põe o texto da barra ali
+        if (!DS.texto.trim()) { avisar('Escreva o texto na barra e clique na página'); $('pd-texto').focus(); return; }
+      }
+      else if (t.ferr === 'livre' || t.ferr === 'marca') t.pts = simplificar(t.pts, .6);
       else if (t.pts.length < 2 || Math.hypot(t.pts[1][0] - t.pts[0][0], t.pts[1][1] - t.pts[0][1]) < 3) { if (v.el) v.el.remove(); return; }   // clique sem arrastar
       // cada traço é um objeto da camada, guardado na hora
       const R0 = refDesenho(DS.rascunho), f = camadaDaFerr();
@@ -2356,6 +2487,7 @@
       const R1 = refDesenho(m);
       if (R0 && R1 && (Math.abs(R1.y0 - R0.y0) > .5 || R1.pag !== R0.pag)) t.pts = t.pts.map(([px, py]) => [(R0.P.left + px * R0.k - R1.P.left) / R1.k, (R0.P.top + R0.y0 + py * R0.k - R1.P.top - R1.y0) / R1.k]);
       m.dataset.tracos = escreverTracos([t]);
+      if (t.ferr === 'texto') m.dataset.texto = DS.texto;
       iconesCamada(); sujo(true); desenharMarcas();
     };
     addEventListener('pointerup', soltarTraco, true); addEventListener('pointercancel', soltarTraco, true);
@@ -2431,8 +2563,9 @@
       const um = FERR.sel.length === 1 ? FERR.sel[0] : null;
       if (FERR.tipo === 'marca') {
         const t = um ? um.dataset.tipo : MK.ultimo, c = um ? um.dataset.cor : (corValida(t, MK.ultimaCor) ? MK.ultimaCor : MK_PADRAO[t]);
-        $('pm-linha-texto').hidden = t !== 'texto'; $('pm-cores-texto').hidden = t !== 'texto'; $('pm-cores-marca').hidden = t === 'texto';
-        if (um && t === 'texto' && document.activeElement !== $('pm-texto')) $('pm-texto').value = um.dataset.texto || '';
+        $('pm-linha-texto').hidden = !COM_TEXTO(t); $('pm-cores-texto').hidden = t !== 'texto'; $('pm-cores-marca').hidden = t === 'texto';
+        if (COM_TEXTO(t) && document.activeElement !== $('pm-texto')) $('pm-texto').value = um ? (um.dataset.texto ?? (t === 'texto' ? '' : '0')) : MK.txt[chaveTexto(t)];
+        if (RISCOS.includes(t)) riscoNoBotao(t);
         document.querySelectorAll('#painel-marca [data-tipo]').forEach(b => b.classList.toggle('ativo', b.dataset.tipo === t));
         document.querySelectorAll('#painel-marca [data-cor]').forEach(b => b.classList.toggle('ativo', b.dataset.cor === c));
         dica(FERR.recorte ? 'Clique na camada para onde a marcação vai (Esc cancela)' : FERR.pendente ? 'Agora escolha o segundo termo' : 'Arraste de termo a termo na fórmula (no texto, selecione o trecho) para marcar; clique numa marcação para editá-la');
@@ -2442,6 +2575,10 @@
         document.querySelectorAll('#painel-desenho [data-ferr]').forEach(b => b.classList.toggle('ativo', !FERR.selecionar && b.dataset.ferr === DS.ferr));
         document.querySelectorAll('#painel-desenho [data-dcor]').forEach(b => b.classList.toggle('ativo', b.dataset.dcor === cor));
         document.querySelectorAll('#painel-desenho [data-esp]').forEach(b => b.classList.toggle('ativo', b.dataset.esp === esp));
+        const tx = t0 ? t0.ferr === 'texto' : DS.ferr === 'texto';
+        $('pd-linha-texto').hidden = !tx;
+        if (tx && document.activeElement !== $('pd-texto')) $('pd-texto').value = t0 ? (um.dataset.texto || '') : DS.texto;
+        document.querySelectorAll('#painel-desenho [data-esp]').forEach(b => { b.title = tx ? { 1.6: 'Texto pequeno', 2.6: 'Texto médio', 4.5: 'Texto grande' }[b.dataset.esp] : { 1.6: 'Fino', 2.6: 'Médio', 4.5: 'Grosso' }[b.dataset.esp]; });
         dica(FERR.recorte ? 'Clique na camada para onde o desenho vai (Esc cancela)' : FERR.selecionar ? 'Clique num traço para selecioná-lo' : '');
       }
     }
@@ -2468,7 +2605,7 @@
     function desenharAlcasDesenho() {
       document.querySelectorAll('.alca-ds').forEach(a => a.remove());
       const m = umDesenho(); if (!m) return;
-      const R = refDesenho(m), t = lerTracos(m.dataset.tracos)[0]; if (!R || !t) return;
+      const R = refDesenho(m), t = lerTracos(m.dataset.tracos)[0]; if (!R || !t || t.ferr === 'texto') return;   // texto: só mover (tamanho pela espessura)
       const c = molduraDoTraco(t, R), P = R.pag.getBoundingClientRect();
       const por = (cls, p, titulo, i) => {
         const a = document.createElement('div'); a.className = 'alca-ds ' + cls; a.title = titulo; if (i !== undefined) a.dataset.i = i;
@@ -5455,7 +5592,7 @@
       const r = sec.querySelector(':scope > .rodape'), n = r && r.textContent.trim();
       return n || String([...document.querySelectorAll('.apostila section.pagina')].indexOf(sec) + 1);
     }
-    const NOMES_SOBRE = { destaque: 'destaque', risca: 'risco', circula: 'círculo', caixa: 'retângulo', seta: 'seta', liga: 'ligação', check: 'check', texto: 'texto', desenho: 'desenho' };
+    const NOMES_SOBRE = { destaque: 'destaque', risca: 'risco', 'cancela-cima': 'risco com seta', 'cancela-baixo': 'risco com seta', circula: 'círculo', caixa: 'retângulo', seta: 'seta', liga: 'ligação', check: 'check', texto: 'texto', desenho: 'desenho' };
     function descDe(k, ps) {
       if (!k) return 'documento todo';
       const p = (ps || comPassos())[k - 1]; if (!p) return '';
