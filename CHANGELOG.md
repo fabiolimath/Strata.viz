@@ -2,6 +2,12 @@
 
 ## Próxima versão
 
+- Texto escrito no lugar: a marcação Texto, o Risco com seta e o Texto do desenho não pedem mais o
+  texto na barra. Ao marcar o termo (ou clicar na página, no desenho), uma caixa aparece onde o texto
+  fica, na cor e no tamanho dele; Enter ou clicar fora conclui, Esc desfaz. Clicar numa marcação com
+  texto (ou, no desenho, num texto da camada com a ferramenta Texto, ou duplo clique com Selecionar)
+  reabre a caixa. Texto vazio apaga a marcação de texto e o texto do desenho; a seta fica sem texto.
+  No Texto do desenho, Ctrl+Enter quebra a linha (o texto pode ter várias linhas).
 - Menu ☰ com submenus. **Novo documento ▸** (o antigo botão Novo documento sai da barra):
   Documento em branco, **Importar Markdown…** e **Skill para agentes de IA** (link para a seção do
   site). **Salvar como…** no menu principal (grava num arquivo novo, mesmo sem alterações; depois o
@@ -32,8 +38,8 @@
 - Marcações: o botão Risco virou um combo com Risco com seta para cima e Risco com seta para baixo
   (como o `\cancelto`): o risco cruza o termo e segue em seta, proporcional ao termo, com um texto na
   ponta, menor que o texto normal, como o `\scriptsize` (0 por padrão; fórmulas entre `$...$`).
-- Desenho: ferramenta Texto. Escreva na caixa da barra (fórmulas entre `$...$`) e clique na página; a
-  espessura dá o tamanho do texto. Com Selecionar, o texto se move e a caixa o edita.
+- Desenho: ferramenta Texto (fórmulas entre `$...$`); a espessura dá o tamanho do texto. Com Selecionar,
+  o texto se move.
 - Camadas do bloco de código: pairar na barra roxa abre um balão com uma âncora por camada criada
   pelo código (sem arrastar); clicar seleciona a camada (destacada no gráfico, as outras apagadas),
   que vale para ◀ ▶, comentários e as ferramentas. Desenhos sobre o bloco entram numa camada do

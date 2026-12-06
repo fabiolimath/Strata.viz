@@ -432,7 +432,6 @@ body.desenhando .alca-ds:active { cursor: grabbing; }
 #barra .barra-ferr button.ativo { background: #ffe2c4; border-color: #ff8000; }
 #barra .barra-ferr .pm-cor { width: 26px; height: 26px; }
 #barra .barra-ferr .pm-cor::before { content: ""; width: 16px; height: 16px; border-radius: 3px; background: var(--c); }
-#barra .barra-ferr #pm-texto { width: 260px; font: 15px "Times New Roman", serif; padding: 4px 6px; border: 1px solid #bbb; border-radius: 4px; }
 #barra #b-marcar.ligada, #barra #b-desenho.ligada { background: #ffe2c4; border-color: #ff8000; }
 /* × para apagar os objetos selecionados (canto inferior direito da moldura) */
 #b-x-sobre { position: absolute; z-index: 54; width: 20px; height: 20px; padding: 0; border: 1px solid #bbb; border-radius: 50%; background: #fff; color: #b00;
@@ -560,9 +559,12 @@ body.editando .apostila mjx-container.eq-sel > svg { background: #b4d7ff; border
 .apostila .tinta-html .mk-texto mjx-container { color: inherit !important; }
 .apostila .tinta-html .mk-texto.anima { animation: mk-surge .35s ease-out; }
 .apostila .tinta-html .mk-texto.apagada { opacity: .2; }
+/* caixa para escrever o texto de uma marcação ou do desenho no lugar dele */
+input.mk-editor, textarea.mk-editor { position: absolute; resize: none; overflow: hidden; white-space: pre; z-index: 60; margin: 0; padding: 1px 4px; line-height: 1.2; background: rgba(255,255,255,.92); border: 1.5px dashed #ff8000; border-radius: 3px; outline: none; box-sizing: content-box; }
+html.strata-escuro .mk-editor { background: rgba(30,30,30,.92); }
+.mk-editor::placeholder { color: #999; font-size: 80%; }
 .apostila .tinta-html .mk-texto.foco { outline: 1.5px dashed #ff8000; outline-offset: 3px; border-radius: 3px; }
 @keyframes mk-surge { from { opacity: 0; } to { opacity: 1; } }
-#painel-marca #pm-linha-texto input, #painel-desenho #pm-linha-texto input { flex: 1; min-width: 200px; font: 15px "Times New Roman", serif; padding: 4px 6px; border: 1px solid #bbb; border-radius: 4px; }
 #painel-marca [data-tipo="texto"], #barra [data-tipo="texto"] .ci, #barra #b-marcar[data-tipo="texto"], #painel-desenho [data-tipo="texto"] { color: #e01010; }
 
 /* ---------- menu (☰) ---------- */
