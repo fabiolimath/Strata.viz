@@ -355,7 +355,7 @@ body.editando .apostila mjx-container.busca-eq-atual > svg { background-image: l
 #barra #b-camada.ligada { background: #ffe2c4; border-color: #ff8000; }
 /* nome do editor, com link para o site */
 #b-strata { position: fixed; top: 10px; left: 58px; height: 34px; z-index: 66; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; line-height: 34px; }
-#b-strata:hover { text-decoration: underline; }
+#b-strata:hover { text-decoration: none; }
 /* na edição, ao lado do botão do painel, abaixo da barra */
 body.editando #b-strata { top: calc(var(--barra, 47px) + 7px); }
 #b-strata { padding: 0 7px; margin-left: -7px; }
