@@ -306,7 +306,7 @@ body.coment-aberto .apostila { padding-bottom: 260px; }
 #sumario a.nivel-3 { padding-left: 22px; font-size: .92em; color: #555; }
 #sumario a.atual { background: #ffe2c4; color: #000; }
 @media (min-width: 1500px) { body.sumario-aberto .apostila { padding-left: 300px; } }
-@media print { #b-sumario, #sumario, #b-strata-leitor { display: none !important; } }
+@media print { #b-sumario, #sumario, #b-strata { display: none !important; } }
 
 /* ---------- modo edição ---------- */
 #barra { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 60;
@@ -350,20 +350,19 @@ body.editando .apostila mjx-container.busca-eq-atual > svg { background-image: l
 #barra .b-expande svg { width: 10px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #barra.compacta { gap: 3px; }
 #barra.compacta .sep { margin: 0 2px; }
-#barra #b-strata.contraido { display: none; }
-#barra .b-expande.b-expande-strata, #barra .b-expande.b-expande-strata:hover { color: #ff8000; }
 /* camada de conteúdo: o ícone tem a cor da âncora de camada */
 #barra #b-camada { color: #ff8000; }
 #barra #b-camada.ligada { background: #ffe2c4; border-color: #ff8000; }
 /* nome do editor, com link para o site */
-#b-strata-leitor { position: fixed; top: 10px; left: 58px; height: 34px; z-index: 66; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; line-height: 34px; }
-#b-strata-leitor:hover { text-decoration: underline; }
-#b-strata-leitor { padding: 0 7px; margin-left: -7px; border-radius: 6px; background: rgba(255, 255, 255, .88); }   /* o texto da página passa por baixo sem se misturar */
-#b-strata-leitor, #barra #b-strata { display: inline-flex; align-items: center; gap: 5px; }
+#b-strata { position: fixed; top: 10px; left: 58px; height: 34px; z-index: 66; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; line-height: 34px; }
+#b-strata:hover { text-decoration: none; }
+/* na edição, ao lado do botão do painel, abaixo da barra */
+body.editando #b-strata { top: calc(var(--barra, 47px) + 7px); }
+#b-strata { padding: 0 7px; margin-left: -7px; }
+#b-strata { display: inline-flex; align-items: center; gap: 5px; }
 .ic-strata { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 #marcas-coment .marca-coment.atual { opacity: 1; background: #ff8000; color: #fff; box-shadow: 0 0 0 2px #ffb46b; }
 #marcas-coment .marca-coment.atual svg { fill: #ff8000; stroke: #fff; }
-#barra #b-strata { align-self: center; margin-left: 6px; color: #ff8000; font: 600 15px system-ui, sans-serif; text-decoration: none; letter-spacing: .01em; white-space: nowrap; }
 #barra .b-eq { font-family: ui-monospace, Consolas, monospace; font-weight: 600; min-width: 38px; }
 #barra .b-cor { width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 #barra .b-cor::before { content: ""; width: 16px; height: 16px; border-radius: 3px; background: var(--c); }
@@ -690,11 +689,9 @@ html.strata-escuro #b-tema .sol { display: none; }
   html.strata-escuro body.com-pendente #modos #b-enviar-com { background: #ff9a3c !important; border-color: #ff9a3c !important; color: #1a1c21; }
   html.strata-escuro #modos #b-salvar, html.strata-escuro #ee-aplicar, html.strata-escuro #pm-ok { background: #2a6 !important; border-color: #2a6 !important; color: #fff; }
   html.strata-escuro #barra .b-expande, html.strata-escuro #barra .b-expande:hover { background: none; border: 0; color: var(--ui-texto); }
-  html.strata-escuro #barra .b-expande.b-expande-strata { color: #ff9a3c; }
   html.strata-escuro #aviso { background: #eceae6; color: #1b1b1b; }
   html.strata-escuro   html.strata-escuro #barra #b-camada { color: #ff9a3c; }
-  html.strata-escuro #barra #b-strata { color: #ff9a3c; }
-  html.strata-escuro #b-strata-leitor { color: #ff9a3c; background: rgba(26, 28, 33, .88); }
+  html.strata-escuro #b-strata { color: #ff9a3c; }
   html.strata-escuro #marcas-coment .marca-coment.atual { background: #ff9a3c; color: #1a1c21; }
   html.strata-escuro #marcas-coment .marca-coment.atual svg { fill: #ff9a3c; stroke: #1a1c21; }
   html.strata-escuro #barra #barra-tabela, html.strata-escuro #barra .barra-ferr { background: #22252b; border-color: var(--ui-borda); color: var(--ui-texto); }
