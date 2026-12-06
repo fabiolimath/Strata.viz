@@ -2786,7 +2786,7 @@
     // qualquer botão da barra superior desliga a ferramenta (menos o olho, o tema e o Salvar)
     $('barra').addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b || !FERR.tipo) return;
-      if (b.closest('.barra-ferr, #c-marcar, #c-desenho') || b.matches('#b-olho, #b-tema, #b-salvar')) return;
+      if (b.closest('.barra-ferr, #c-marcar, #c-desenho') || b.matches('#b-olho, #b-tema, #b-salvar, .b-expande')) return;
       fecharFerr();
     }, true);
     // Escolher termos numa fórmula: arrastar de um termo a outro, como numa seleção de texto (um clique
@@ -3722,6 +3722,67 @@
     // ---------- ferramentas de texto: estilo do parágrafo, negrito, itálico, link, alinhamento, recuo, listas ----------
     // altura da barra (só quando visível: escondida ela mede 0, e isso deslocaria a página ao voltar à edição)
     new ResizeObserver(() => { const h = $('barra').offsetHeight; if (h) document.body.style.setProperty('--barra', h + 'px'); }).observe($('barra'));
+    // ---------- barra em telas pequenas: cada grupo (entre separadores) se contrai num só botão ----------
+    // Quando a barra não cabe numa linha, os grupos se contraem um a um até caber: os três primeiros deixam
+    // à vista o botão da esquerda, o quarto (inserir) o da direita; olho e camada não se contraem; o nome
+    // Strata.viz some, e fica só o botão estreito (laranja). Um botão estreito ao lado expande o grupo (e o contrai de novo); o grupo
+    // expandido à mão tem a vez, e os outros se contraem para dar lugar a ele.
+    (function barraContraivel() {
+      const B = $('barra'), fluxo = [...B.children].filter(e => !e.matches('.barra-ferr, #barra-tabela'));
+      const partes = [[]]; fluxo.forEach(e => e.matches('.sep') ? partes.push([]) : partes.at(-1).push(e));
+      const SETA = { esq: '<svg viewBox="0 0 10 24" aria-hidden="true"><path d="M3.5 8l3.5 4-3.5 4"/></svg>', dir: '<svg viewBox="0 0 10 24" aria-hidden="true"><path d="M6.5 8L3 12l3.5 4"/></svg>' };
+      const grupos = [];
+      const novoGrupo = (els, fica, lado, nome) => {
+        const g = { els, fica, lado, contraido: false };
+        g.bt = document.createElement('button'); g.bt.type = 'button'; g.bt.className = 'b-expande'; g.bt.hidden = true;
+        g.bt.addEventListener('mousedown', e => e.preventDefault());
+        g.bt.onclick = () => { FIXO = g.contraido ? g : null; ajustar(); };
+        g.nome = nome;
+        if (lado === 'esq') els.at(-1).after(g.bt); else els[0].before(g.bt);
+        grupos.push(g); return g;
+      };
+      const nomes = ['estilo e formatação', 'alinhamento e listas', 'recuo, página e busca', 'inserir'];
+      partes.slice(0, 4).forEach((els, i) => { if (els.length > 1) novoGrupo(els, i < 3 ? els[0] : els.at(-1), i < 3 ? 'esq' : 'dir', nomes[i]); });
+      const strata = $('b-strata'), gS = strata ? novoGrupo([strata], null, 'esq', 'Strata.viz') : null;
+      if (gS) gS.bt.classList.add('b-expande-strata');
+      // ordem em que se contraem: o nome, depois recuo/página/busca, alinhamento/listas, inserir e estilo
+      const ORDEM = [gS, grupos[2], grupos[1], grupos[3], grupos[0]].filter(Boolean);
+      let FIXO = null, LARG = -1;
+      const marcar = (g, c) => {
+        g.contraido = c;
+        if (g === gS) strata.classList.toggle('contraido', c);
+        else g.els.forEach(e => e !== g.fica && e.classList.toggle('oculto-contr', c));
+      };
+      // largura que a barra pede numa linha só
+      const cabe = () => {
+        const cs = getComputedStyle(B), gap = parseFloat(cs.columnGap) || 0;
+        const vis = [...B.children].filter(e => e.offsetWidth && getComputedStyle(e).position !== 'absolute');
+        const w = vis.reduce((s, e) => s + e.getBoundingClientRect().width, 0) + gap * Math.max(0, vis.length - 1);
+        return w + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) <= B.clientWidth + 0.5;
+      };
+      function ajustar() {
+        if (!B.offsetWidth) return;
+        grupos.forEach(g => { marcar(g, false); g.bt.hidden = true; });
+        B.classList.remove('compacta'); B.style.paddingRight = '';
+        if (!cabe()) {
+          B.classList.add('compacta');
+          // o espaço reservado à direita passa a ser só o dos botões de modo
+          const m = $('modos'); if (m && m.offsetWidth) B.style.paddingRight = Math.min(parseFloat(getComputedStyle(B).paddingRight), m.offsetWidth + 24) + 'px';
+          grupos.forEach(g => { g.bt.hidden = false; });
+          for (const g of ORDEM) { if (cabe()) break; if (g !== FIXO) marcar(g, true); }
+        }
+        grupos.forEach(g => {
+          const aberto = !g.contraido, lado = (g.lado === 'esq') === aberto ? 'dir' : 'esq';
+          g.bt.hidden = aberto && g !== FIXO;
+          g.bt.innerHTML = SETA[lado];
+          g.bt.setAttribute('aria-expanded', aberto);
+          const t = (aberto ? 'Contrair' : 'Expandir') + ' o grupo: ' + g.nome;
+          g.bt.title = t; g.bt.setAttribute('aria-label', t);
+        });
+      }
+      new ResizeObserver(() => { if (B.offsetWidth !== LARG) { LARG = B.offsetWidth; ajustar(); } }).observe(B);
+      if ($('modos')) new ResizeObserver(() => { if (B.offsetWidth) ajustar(); }).observe($('modos'));
+    })();
     const ICONES_ESTILO = { li: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="1.3" fill="currentColor" stroke="none"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>', eq: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="5" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="17">x</text><text x="14" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="10">2</text></svg>' };
     const ESTILOS = { p: 'Parágrafo', h1: 'Título 1', subtitulo: 'Subtítulo', h2: 'Título 2', h3: 'Título 3', h4: 'Título 4', eq: 'Equação', h5: 'Título 5', h6: 'Título 6', pre: 'Pré-formatado', blockquote: 'Bloco de citação' };
     const TEXTUAIS = 'p, h1, h2, h3, h4, h5, h6, pre, blockquote, .subtitulo';

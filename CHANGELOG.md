@@ -2,6 +2,11 @@
 
 ## Próxima versão
 
+- Barra de edição em telas pequenas: quando não cabe numa linha, os grupos de botões (entre os
+  separadores) se contraem um a um até caber, cada um num só botão com um botão estreito ao lado
+  para expandir. Os três primeiros grupos ficam com o botão da esquerda, o de inserir com o da
+  direita; olho e camada não se contraem; o nome Strata.viz vira só um botão estreito laranja. O grupo
+  expandido à mão tem a vez: os outros se contraem para dar lugar a ele.
 - Correção: a caixa de um ambiente criado em volta de uma camada aparecia vazia desde o início; agora a caixa
   entra com a camada do seu primeiro parágrafo (documentos antigos se ajustam ao abrir a edição).
 - Quebra de página: no combo de páginas, Quebra de página leva o que vem depois do parágrafo do cursor
