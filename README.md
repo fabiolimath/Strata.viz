@@ -31,16 +31,20 @@ camada**, e o botão do canto superior esquerdo abre o **Painel de navegação**
 
 No canto superior direito ficam o botão de **tema** (o ícone mostra o tema
 atual, sol no claro e lua no escuro; na 1ª vez segue o sistema; vale só na tela
-de quem lê, o arquivo não muda) e o **menu** ☰. No modo edição, o botão
-**Novo documento** aparece à esquerda do tema. Enquanto houver comentários
+de quem lê, o arquivo não muda) e o **menu** ☰. Enquanto houver comentários
 seus, aparece ali também o botão de enviar (laranja, com o número, enquanto
 houver algo não enviado). O menu tem:
 
-- em todos os modos: **Enviar comentários…**, **Importar comentários…**,
-  **Exportar para usar offline**, **Exportar PDF…**, **Quebra de página
-  automática no PDF** e **Sobre o Strata.viz**;
-- na versão do autor (veja abaixo): **Plano de fundo…**, **Exportar versão
-  para leitores…** e **Exportar para usar offline (leitores)**;
+- na versão do autor, o submenu **Novo documento ▸**: **Documento em branco**,
+  **Importar Markdown…** (veja abaixo) e **Skill para agentes de IA** (link
+  para a seção do site sobre documentos escritos com agentes);
+- na versão do autor, **Salvar como…** (grava num arquivo novo, mesmo sem
+  alterações), logo abaixo de Exportar ▸;
+- em todos os modos: **Enviar comentários…**, **Importar comentários…**, o
+  submenu **Exportar ▸** (**Para usar offline**, **PDF…** e a opção **Quebra
+  de página automática no PDF**) e **Sobre o Strata.viz**;
+- na versão do autor (veja abaixo): **Plano de fundo…** e, em Exportar ▸,
+  **Versão para leitores…** e **Para usar offline (leitores)**;
 - na leitura e na apresentação: **Destacar a camada ao clicar** (ligada, a
   camada escolhida com um clique pisca);
 - na edição: **Adicionar macros LaTeX…** e **Enter cria camada** (cada Enter no
@@ -50,7 +54,7 @@ houver algo não enviado). O menu tem:
 ### Versão do autor e versão para leitores
 
 O arquivo de sempre é a **versão do autor**: os três modos, o lápis de edição e,
-no menu ☰, **Exportar versão para leitores…**, que grava uma cópia com
+no menu ☰, **Exportar ▸ Versão para leitores…**, que grava uma cópia com
 `<html data-strata="leitor">`. Essa **versão para leitores** (para publicar, por
 exemplo num AVA) só tem a leitura e a apresentação: sem lápis, sem Ctrl+\\ e
 sem `?editar` e sem Plano de fundo (Importar comentários continua, para leitores
@@ -106,10 +110,31 @@ O `strata.js` põe a interface, carrega o MathJax 3.2.2 e liga o editor. Ao
 salvar, sai de novo só o conteúdo: a interface não fica gravada no arquivo, então
 uma versão nova do Strata vale para todos os documentos que o carregam.
 
-O jeito mais simples de começar um documento é o botão **Novo documento** (modo
-edição, à esquerda do tema): abre uma página em branco com o mesmo editor e
-o mesmo `<head>` do documento de onde saiu (inclusive o bloco de macros), que se
-salva como `novo_documento.html`.
+O jeito mais simples de começar um documento é o menu ☰ → **Novo documento ▸
+Documento em branco**: abre, numa nova aba, uma página em branco no modo edição, com o
+mesmo editor e o mesmo `<head>` do documento de onde saiu (inclusive o bloco de
+macros), que se salva como `novo_documento.html`.
+
+**Importar Markdown…**, no mesmo submenu, lê um arquivo `.md` e abre, numa nova
+aba, um documento com o texto dele (salvo com o nome do `.md`). Tudo roda no
+navegador. Cada bloco vira uma camada: parágrafo, título, item de lista,
+citação, equação destacada, bloco de código e tabela. Conversões:
+`#`…`####` → Título 1–4 (`=== `/`---` sublinhando também); `**negrito**`,
+`*itálico*`; links (inclusive `[texto][ref]` e `<https://...>`); listas (com
+sublistas); `>` → Citação; código entre crases triplas ou recuado →
+Pré-formatado; tabelas com `|` (o alinhamento `:--`, `:-:`, `--:` vai para as
+células; a 1ª linha vira cabeçalho); imagens por link (`https://`);
+notas `[^1]` → notas de rodapé; fórmulas `$...$`, `\(...\)` → na linha e
+`$$...$$`, `\[...\]`, `\begin{align}...` → equação destacada (`align` vira
+`aligned`); uma linha só com `---` (ou `***`), depois de uma linha em branco,
+quebra a página; o título do cabeçalho YAML (ou o 1º `#`) vira o título da aba;
+`~~riscado~~` → marcação `tachado` na camada do bloco; HTML em bloco próprio
+(começando numa linha com `<div`, `<svg`, `<table`, `<script`...) → bloco de
+código, e os elementos com `class="fragment"` dele viram camadas.
+`` `código` `` → formato Código (`<code>`).
+O que o Strata não tem (HTML no meio de um parágrafo,
+imagens com caminho no computador, listas de tarefas, links relativos) entra
+como texto, e um aviso diz o que foi.
 
 ## Convenções do HTML
 
@@ -132,7 +157,7 @@ salva como `novo_documento.html`.
     aparece quando ele já está visível.
   - Tipos: `destaque`, `risca`, `circula`, `caixa`, `seta`, `liga` (seta do 1º
     termo ao 2º), `check`, `texto` (`data-texto="..."`, fórmulas entre `$...$`) e
-    `cancela-cima` / `cancela-baixo` (risco prolongado em seta, como o `\cancelto`, com
+    `tachado` (risco horizontal no meio do texto, como o ~~riscado~~), `cancela-cima` / `cancela-baixo` (risco prolongado em seta, como o `\cancelto`, com
     `data-texto` na ponta; sem `data-texto`, 0).
   - Cores: `amarelo`, `verde`, `laranja`, `azul`, `rosa`, `vermelho` (no
     `texto`: `preto`, `azul`, `laranja`, `vermelho`, `verde`, `roxo`).
@@ -316,10 +341,10 @@ MathJax (como o `fol.js` do site, que traz as macros do
 - Alt+↑ / Alt+↓ movem o bloco do cursor (com as notas laterais dele).
 - Rascunho automático: com alterações não salvas, uma cópia fica no navegador;
   ao abrir de novo o arquivo, o Strata oferece recuperar.
-- Menu ☰ → Exportar PDF: abre a impressão com as páginas no tamanho das da tela.
+- Menu ☰ → Exportar ▸ PDF…: abre a impressão com as páginas no tamanho das da tela.
   Cada página da tela vira uma página do PDF, com as margens; uma página mais
   comprida que A4 vira uma página mais alta. Com **Quebra de página automática
-  no PDF** ligada (menu ☰; preferência guardada no navegador), o PDF fica em
+  no PDF** ligada (menu ☰ → Exportar ▸; preferência guardada no navegador), o PDF fica em
   folhas A4 e o que passa do fim continua na folha seguinte, com as margens.
   O Ctrl+P do navegador segue a mesma opção.
 - Menu ☰ → Plano de fundo… (em qualquer modo, só na versão do autor; fora da edição, acende o disquete): uma imagem que cobre a tela, parada atrás
@@ -331,7 +356,8 @@ MathJax (como o `fol.js` do site, que traz as macros do
   aparecem com o cursor nelas, ao pairar sobre uma sobreposição, na camada da
   ferramenta e, no Ctrl+X, todas. Ctrl+Z / Ctrl+Y desfazem e refazem.
 - Barra de texto: estilos (Parágrafo, Título 1, Subtítulo, Título 2–4,
-  Equação, Pré-formatado, Citação), negrito, itálico, cor, link (Ctrl+K),
+  Equação, Pré-formatado, Citação), negrito, itálico, código no meio da linha
+  (`<code>`, em fonte de máquina de escrever), cor, link (Ctrl+K),
   alinhamento, Q.E.D., listas, recuo, localizar e substituir (Ctrl+H).
 - Salvar: no Chrome/Edge, na 1ª vez pergunta onde salvar (escolha o próprio
   arquivo para sobrescrever); em outros navegadores, ou dentro de um iframe
@@ -339,7 +365,7 @@ MathJax (como o `fol.js` do site, que traz as macros do
 
 ## Sem internet
 
-- Menu ☰ → **Exportar para usar offline (autor)** ou **(leitores)**: baixa o
+- Menu ☰ → Exportar ▸ **Para usar offline (autor)** ou **(leitores)**: baixa o
   documento aberto (como versão do autor ou para leitores) num arquivo único, com o `strata.js`, o `strata.css` e o MathJax completo
   (`tex-svg-full.js`) dentro (`<style id="strata-css">`,
   `<script id="strata-js">`, `<script id="strata-mathjax">`). Abre sem internet

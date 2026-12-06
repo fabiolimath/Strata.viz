@@ -66,6 +66,10 @@ que você escrever precisa ser algo que o próprio editor produziria:
 
 ## Como trabalhar
 
+0. Se o material já está em **Markdown**, o próprio editor o importa (menu ☰ →
+   Novo documento ▸ Importar Markdown…, com uma camada por bloco). Para um
+   ponto de partida, isso basta; depois, ajuste as camadas e o que o aviso da
+   importação disser que ficou sem equivalente.
 1. **Entenda o material** e escreva o texto para ser lido sem ninguém
    explicando: frases completas, exemplos resolvidos passo a passo.
 2. **Planeje as camadas** (a ordem em que as coisas aparecem na apresentação)
@@ -81,7 +85,7 @@ que você escrever precisa ser algo que o próprio editor produziria:
    edição e grava com Ctrl+S. A saída é o HTML como o editor o escreve; entregue
    essa versão (confira o diff se algo mudou além de espaços e atributos).
 6. Para publicar, a **versão para leitores** é a mesma página com
-   `<html lang="pt-BR" data-strata="leitor">` (o menu ☰ → Exportar versão para
+   `<html lang="pt-BR" data-strata="leitor">` (o menu ☰ → Exportar ▸ Versão para
    leitores… faz isso).
 
 ## Camadas
@@ -118,7 +122,8 @@ soltos (o desenho não acompanha o termo se o texto mudar).
 
 - Tipos: `destaque` (também para **sublinhado** do original), `risca`,
   `circula`, `caixa`, `seta`, `liga` (dois nomes: `data-marca="a b"`), `check`,
-  `texto` (`data-texto`, fórmulas entre `$...$`), `cancela-cima` /
+  `texto` (`data-texto`, fórmulas entre `$...$`), `tachado` (risco horizontal,
+  como texto riscado), `cancela-cima` /
   `cancela-baixo` (risco com seta, como `\cancelto`, `data-texto` na ponta).
 - Uma camada só de sobreposições é um `<span class="fragment">` vazio (com as
   marcações dentro) no ponto do texto em que ela deve entrar.
@@ -144,6 +149,7 @@ soltos (o desenho não acompanha o termo se o texto mudar).
   `div.eq`.
 - Fim de demonstração/resolução: `<span class="fragment fim-exemplo">◼</span>`
   no fim do último parágrafo.
+- Código no meio da linha (nomes de funções, comandos): `<code>...</code>`.
 - Cores do texto: `span.rotulo` (laranja), `cor-azul`, `cor-vermelho`,
   `cor-verde`, `cor-roxo`. Uma fórmula só muda de cor dentro de
   `<span class="eq-cor cor-azul">\(...\)</span>` (o `span.cor-*` em volta não

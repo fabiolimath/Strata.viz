@@ -207,7 +207,7 @@ cp -r Strata.viz/skills/strata ~/.claude/skills/</pre>
 
 <section id="versoes" class="larg">
   <h2>Versão do autor e versão para leitores</h2>
-  <p class="lead">O arquivo em que você escreve é a versão do autor, com os três modos e o lápis. A versão para leitores, gravada pelo menu <b>☰</b> → <b>Exportar versão para leitores…</b>, é a cópia para publicar, só com a leitura e a apresentação: sem lápis e sem as opções de autor, com o link Strata.viz ao lado do painel e com os comentários funcionando igual. No menu dela, <b>Abrir no editor (nova aba)</b> abre o mesmo documento com o editor completo numa aba nova, fora da página do ambiente virtual. Não é uma trava, só uma interface mais simples para quem lê: <code>?autor</code> no endereço volta à versão do autor.</p>
+  <p class="lead">O arquivo em que você escreve é a versão do autor, com os três modos e o lápis. A versão para leitores, gravada pelo menu <b>☰</b> → <b>Exportar ▸ Versão para leitores…</b>, é a cópia para publicar, só com a leitura e a apresentação: sem lápis e sem as opções de autor, com o link Strata.viz ao lado do painel e com os comentários funcionando igual. No menu dela, <b>Abrir no editor (nova aba)</b> abre o mesmo documento com o editor completo numa aba nova, fora da página do ambiente virtual. Não é uma trava, só uma interface mais simples para quem lê: <code>?autor</code> no endereço volta à versão do autor.</p>
 </section>
 
 <section id="tipos" class="larg">
@@ -297,9 +297,9 @@ cp -r Strata.viz/skills/strata ~/.claude/skills/</pre>
   <h2>Começar e publicar</h2>
   <div class="duas">
     <ol class="passos">
-      <li>Abra o <a href="exemplos/exemplo3.html">exemplo</a>, entre no modo edição (lápis) e clique em <b>Novo documento</b>, no canto superior direito. Abre uma página em branco, já no modo edição, com as mesmas macros do exemplo (o bloco do Preambulo).</li>
+      <li>Abra o <a href="exemplos/exemplo3.html">exemplo</a>, abra o menu <b>☰</b> → <b>Novo documento ▸ Documento em branco</b>. Abre, numa nova aba, uma página em branco, já no modo edição, com as mesmas macros do exemplo (o bloco do Preambulo). Se o texto já existe em Markdown, use <b>Importar Markdown…</b>, no mesmo submenu: cada parágrafo, título, item de lista, equação ou tabela do <code>.md</code> vira uma camada, e as fórmulas <code>$...$</code> e <code>$$...$$</code> entram como fórmulas do Strata.</li>
       <li>Escreva o texto e salve com <kbd>Ctrl</kbd>+<kbd>S</kbd>. No Chrome e no Edge, escolha onde gravar; nos outros navegadores, o arquivo é baixado.</li>
-      <li>Para continuar depois, abra o arquivo no navegador (dois cliques) e clique no lápis. Para publicar, use o menu <b>☰</b> → <b>Exportar versão para leitores…</b> e ponha essa cópia em qualquer site ou plataforma que aceite HTML, inclusive dentro de um iframe, como num ambiente virtual de aprendizagem.</li>
+      <li>Para continuar depois, abra o arquivo no navegador (dois cliques) e clique no lápis. Para publicar, use o menu <b>☰</b> → <b>Exportar ▸ Versão para leitores…</b> e ponha essa cópia em qualquer site ou plataforma que aceite HTML, inclusive dentro de um iframe, como num ambiente virtual de aprendizagem.</li>
     </ol>
     <div class="cartao">
       <h3>O que fica no arquivo</h3>
@@ -310,14 +310,14 @@ cp -r Strata.viz/skills/strata ~/.claude/skills/</pre>
   <div class="duas" style="margin-top:28px">
     <div>
       <h3>Tema escuro e menu</h3>
-      <p class="lead" style="margin:0">No canto superior direito, o botão do tema mostra o tema atual (sol no claro, lua no escuro) e, clicado, troca para o outro: o papel, o texto, as fórmulas e as cores das marcações se adaptam. Na primeira vez, o Strata segue o tema do sistema; depois, a escolha fica lembrada no navegador, só na sua tela, e o arquivo não muda. Ao lado fica o menu <b>☰</b>: enviar e importar comentários, exportar para usar offline, exportar PDF e o link para esta página. Na versão do autor, ele também tem <b>Plano de fundo…</b> (uma imagem parada atrás do papel enquanto ele rola, que não vai para o PDF) e <b>Exportar versão para leitores…</b>; no modo edição, <b>Adicionar macros LaTeX…</b> e a opção <b>Enter cria camada</b>, e o botão de <b>Novo documento</b> aparece à esquerda do tema.</p>
+      <p class="lead" style="margin:0">No canto superior direito, o botão do tema mostra o tema atual (sol no claro, lua no escuro) e, clicado, troca para o outro: o papel, o texto, as fórmulas e as cores das marcações se adaptam. Na primeira vez, o Strata segue o tema do sistema; depois, a escolha fica lembrada no navegador, só na sua tela, e o arquivo não muda. Ao lado fica o menu <b>☰</b>: enviar e importar comentários, o submenu <b>Exportar ▸</b> (para usar offline e PDF) e o link para esta página. Na versão do autor, ele também tem <b>Salvar como…</b>, o submenu <b>Novo documento ▸</b> (documento em branco, <b>Importar Markdown…</b> e o link para a skill para agentes de IA), <b>Plano de fundo…</b> (uma imagem parada atrás do papel enquanto ele rola, que não vai para o PDF) e, em Exportar, a <b>Versão para leitores…</b>; no modo edição, <b>Adicionar macros LaTeX…</b> e a opção <b>Enter cria camada</b>.</p>
     </div>
     <figure><a href="img/escuro.webp"><img src="img/escuro.webp" alt="O exemplo no modo apresentação com o tema escuro: papel cinza-escuro, texto claro e destaques coloridos" loading="lazy"></a></figure>
   </div>
   <h3 style="margin-top:28px">Sem internet</h3>
   <p class="lead">O editor e o MathJax vêm da internet. Para trabalhar sem ela, há dois caminhos:</p>
   <ul class="lead">
-    <li><b>Um documento só</b>: no menu <b>☰</b> de qualquer documento, <b>Exportar para usar offline</b> baixa um arquivo único, com o Strata e o MathJax dentro (cerca de 2,5 MB), que abre sem internet. Na versão do autor há duas opções: <b>(autor)</b>, que pode ser editado e salvo de novo, e <b>(leitores)</b>, a versão para leitores.</li>
+    <li><b>Um documento só</b>: no menu <b>☰</b> de qualquer documento, <b>Exportar ▸ Para usar offline</b> baixa um arquivo único, com o Strata e o MathJax dentro (cerca de 2,5 MB), que abre sem internet. Na versão do autor há duas opções: <b>(autor)</b>, que pode ser editado e salvo de novo, e <b>(leitores)</b>, a versão para leitores.</li>
     <li><b>Uma pasta para escrever</b>: o <a href="strata-offline.zip">pacote offline</a> (.zip) traz o <code>strata.js</code>, o <code>strata.css</code>, o MathJax e o exemplo. Os documentos novos, salvos na mesma pasta, usam esses arquivos.</li>
   </ul>
 </section>
