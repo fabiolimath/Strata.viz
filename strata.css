@@ -525,15 +525,17 @@ body.editando .apostila .camada-foco > .ancora-camada, body.editando .apostila .
 #barra #b-cor .barra-cor { fill: var(--c, #111); }
 /* âncora selecionada ou da camada da ferramenta: azul */
 body.editando .apostila .ancora-camada.na-selecao, body.editando .apostila .ancora-camada.da-ferr { --linha: #2f6fe0; }
-/* âncora da camada da ferramenta (editando uma sobreposição): anel azul e um halo pulsando em volta, sem mudar
-   o tamanho da âncora (o texto não se move); vale com o olho aberto ou fechado */
-body.editando .apostila .ancora-camada.da-ferr { --pulso: 47, 111, 224; outline: none; animation: ancora-pulsa 1.7s ease-in-out infinite; }
-html.strata-escuro body.editando .apostila .ancora-camada.da-ferr { --linha: #5b93ff; --pulso: 110, 160, 255; }
-#balao-ancoras button.da-ferr { --pulso: 47, 111, 224; animation: ancora-pulsa 1.7s ease-in-out infinite; }
-html.strata-escuro #balao-ancoras button.da-ferr { --pulso: 110, 160, 255; }
+/* âncora da camada da ferramenta (editando uma sobreposição) ou da sobreposição sob o mouse: anel e um halo
+   pulsando em volta, na cor da âncora, sem mudar o tamanho dela (o texto não se move); vale com o olho aberto ou fechado */
+body.editando .apostila .ancora-camada.da-ferr, body.editando .apostila .ancora-camada.pairada { outline: none; animation: ancora-pulsa 1.7s ease-in-out infinite; }
+html.strata-escuro body.editando .apostila .ancora-camada.da-ferr { --linha: #5b93ff; }
+#balao-ancoras button.da-ferr, #balao-ancoras button.pairada { --linha: #ff8000; animation: ancora-pulsa 1.7s ease-in-out infinite; }
+#balao-ancoras button.da-ferr { --linha: #2f6fe0; }
+#balao-ancoras button.do-codigo.pairada:not(.da-ferr) { --linha: #0f8f82; }
+html.strata-escuro #balao-ancoras button.da-ferr { --linha: #6ea0ff; }
 @keyframes ancora-pulsa {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(var(--pulso), .85), 0 0 3px 2px rgba(var(--pulso), .25); }
-  50% { box-shadow: 0 0 0 3px rgba(var(--pulso), .95), 0 0 9px 4px rgba(var(--pulso), .38); }
+  0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--linha) 85%, transparent), 0 0 3px 2px color-mix(in srgb, var(--linha) 25%, transparent); }
+  50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--linha) 95%, transparent), 0 0 9px 4px color-mix(in srgb, var(--linha) 38%, transparent); }
 }
 body.editando .apostila .codigo-saida .fragment.da-ferr { animation: fragmento-pulsa 1.7s ease-in-out infinite; }
 @keyframes fragmento-pulsa {
@@ -541,9 +543,10 @@ body.editando .apostila .codigo-saida .fragment.da-ferr { animation: fragmento-p
   50% { filter: drop-shadow(0 0 3px #2f6fe0) drop-shadow(0 0 5px #6f9fef); }
 }
 @media (prefers-reduced-motion: reduce) {
-  body.editando .apostila .ancora-camada.da-ferr, #balao-ancoras button.da-ferr, body.editando .apostila .codigo-saida .fragment.da-ferr { animation-duration: 3s; }
+  body.editando .apostila .ancora-camada.da-ferr, body.editando .apostila .ancora-camada.pairada, #balao-ancoras button.da-ferr, #balao-ancoras button.pairada,
+  body.editando .apostila .codigo-saida .fragment.da-ferr { animation-duration: 3s; }
 }
-@media print { body .apostila .ancora-camada.da-ferr { animation: none; box-shadow: none; } }
+@media print { body .apostila .ancora-camada.da-ferr, body .apostila .ancora-camada.pairada { animation: none; box-shadow: none; } }
 /* botão do olho */
 #barra #b-olho .olho-fechado { display: none; }
 body.ancoras-recolhidas #barra #b-olho .olho-aberto { display: none; }
