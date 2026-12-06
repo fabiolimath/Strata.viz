@@ -122,7 +122,8 @@ soltos (o desenho não acompanha o termo se o texto mudar).
 
 - Tipos: `destaque` (também para **sublinhado** do original), `risca`,
   `circula`, `caixa`, `seta`, `liga` (dois nomes: `data-marca="a b"`), `check`,
-  `texto` (`data-texto`, fórmulas entre `$...$`), `cancela-cima` /
+  `texto` (`data-texto`, fórmulas entre `$...$`), `tachado` (risco horizontal,
+  como texto riscado), `cancela-cima` /
   `cancela-baixo` (risco com seta, como `\cancelto`, `data-texto` na ponta).
 - Uma camada só de sobreposições é um `<span class="fragment">` vazio (com as
   marcações dentro) no ponto do texto em que ela deve entrar.

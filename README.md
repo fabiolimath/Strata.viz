@@ -35,8 +35,8 @@ de quem lê, o arquivo não muda) e o **menu** ☰. Enquanto houver comentários
 seus, aparece ali também o botão de enviar (laranja, com o número, enquanto
 houver algo não enviado). O menu tem:
 
-- na versão do autor, o submenu **Novo documento ▸**: **Documento em branco**,
-  **Salvar como…** (grava num arquivo novo, mesmo sem alterações),
+- na versão do autor, **Salvar como…** (grava num arquivo novo, mesmo sem
+  alterações) e o submenu **Novo documento ▸**: **Documento em branco**,
   **Importar Markdown…** (veja abaixo) e **Skill para agentes de IA** (link
   para a seção do site sobre documentos escritos com agentes);
 - em todos os modos: **Enviar comentários…**, **Importar comentários…**, o
@@ -126,10 +126,13 @@ células; a 1ª linha vira cabeçalho); imagens por link (`https://`);
 notas `[^1]` → notas de rodapé; fórmulas `$...$`, `\(...\)` → na linha e
 `$$...$$`, `\[...\]`, `\begin{align}...` → equação destacada (`align` vira
 `aligned`); uma linha só com `---` (ou `***`), depois de uma linha em branco,
-quebra a página; o título do cabeçalho YAML (ou o 1º `#`) vira o título da aba.
-O que o Strata não tem (código no meio da linha, riscado, HTML, imagens com
-caminho no computador, listas de tarefas, links relativos) entra como texto, e
-um aviso diz o que foi.
+quebra a página; o título do cabeçalho YAML (ou o 1º `#`) vira o título da aba;
+`~~riscado~~` → marcação `tachado` na camada do bloco; HTML em bloco próprio
+(começando numa linha com `<div`, `<svg`, `<table`, `<script`...) → bloco de
+código, e os elementos com `class="fragment"` dele viram camadas.
+O que o Strata não tem (código no meio da linha, HTML no meio de um parágrafo,
+imagens com caminho no computador, listas de tarefas, links relativos) entra
+como texto, e um aviso diz o que foi.
 
 ## Convenções do HTML
 
@@ -152,7 +155,7 @@ um aviso diz o que foi.
     aparece quando ele já está visível.
   - Tipos: `destaque`, `risca`, `circula`, `caixa`, `seta`, `liga` (seta do 1º
     termo ao 2º), `check`, `texto` (`data-texto="..."`, fórmulas entre `$...$`) e
-    `cancela-cima` / `cancela-baixo` (risco prolongado em seta, como o `\cancelto`, com
+    `tachado` (risco horizontal no meio do texto, como o ~~riscado~~), `cancela-cima` / `cancela-baixo` (risco prolongado em seta, como o `\cancelto`, com
     `data-texto` na ponta; sem `data-texto`, 0).
   - Cores: `amarelo`, `verde`, `laranja`, `azul`, `rosa`, `vermelho` (no
     `texto`: `preto`, `azul`, `laranja`, `vermelho`, `verde`, `roxo`).

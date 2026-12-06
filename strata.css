@@ -52,6 +52,9 @@ html.strata-escuro body.editando .apostila section.pagina:not(:last-of-type)::be
 .apostila pre { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: .78em; line-height: 1.4; white-space: pre-wrap;
   color: var(--tinta); background: rgba(127,127,127,.1); border-radius: 4px; padding: .5em .8em; margin: .4em 0 .8em; }
 .apostila blockquote { margin: .4em 0 .8em 2em; padding: .1em 0 .1em .9em; border-left: 3px solid var(--laranja); font-style: italic; }
+/* na edição, a barra da citação fica cinza: laranja, ela se confunde com a âncora de camada */
+body.editando .apostila blockquote { border-left-color: #c9c9c9; }
+html.strata-escuro body.editando .apostila blockquote { border-left-color: #5a5d66; }
 .apostila a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; }
 /* alinhamento e recuo (barra de edição) */
 .apostila .alinha-esq { text-align: left; }
