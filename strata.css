@@ -479,9 +479,10 @@ body.editando .apostila .ancora-camada.em-grupo { --linha: #8e3fd0; }
 /* no grupo que começa na margem, as âncoras do começo do texto ficam escondidas: a da margem representa todas */
 body.editando .apostila .ancora-camada.no-grupo:not(.camada-foco > *):not(.pairada):not(.na-selecao):not(.no-cursor):not(.da-ferr) { visibility: hidden !important; }
 /* olho fechado: as âncoras só aparecem com a camada selecionada, sob o mouse (sobreposição), com o cursor
-   nelas, na camada da ferramenta e, no Ctrl+X, todas */
-body.editando.ancoras-recolhidas .apostila .ancora-camada:not(.camada-foco > *):not(.pairada):not(.na-selecao):not(.no-cursor):not(.da-ferr) { visibility: hidden; }
-body.editando.ancoras-recolhidas.recortando .apostila .ancora-camada:not(.no-grupo) { visibility: visible; }
+   nelas e na camada da ferramenta. No Ctrl+X (.recortando) aparecem todas, até o clique na camada de destino:
+   a exceção fica no próprio seletor (:not(.recortando)), porque uma regra à parte para mostrá-las perdia para
+   esta em especificidade (os :not() somam) e as âncoras não acendiam */
+body.editando.ancoras-recolhidas:not(.recortando) .apostila .ancora-camada:not(.camada-foco > *):not(.pairada):not(.na-selecao):not(.no-cursor):not(.da-ferr) { visibility: hidden; }
 /* camada selecionada: só o conteúdo dela fica destacado (texto e fórmulas), não a linha toda */
 ::highlight(camada-foco) { background-color: #ffdcb4; }
 body.editando .apostila mjx-container.na-camada > svg { background-image: linear-gradient(#ffdcb4, #ffdcb4); background-repeat: no-repeat; }
