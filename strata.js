@@ -1898,8 +1898,8 @@
       const a = (anima ? ' anima' : '') + (estado ? ' ' + estado : '');
       const moldura = c => { if (estado === 'foco' || estado === 'recorte' || estado === 'quadro') svgEl('rect', { x: c.x - 6, y: c.y - 4, width: c.w + 12, height: c.h + 8, rx: 4, class: 'moldura' + (estado === 'recorte' ? ' recorte' : '') }, tinta(c.pag)); };
       const traco = (s, d) => svgEl('path', { d, class: 'traco' + a, stroke: cor, pathLength: 1 }, s);
-      const ponta = (s, x, y, ang) => {   // ponta de seta em (x, y), apontando na direção ang
-        const p = k => (x - 11 * Math.cos(ang + k)).toFixed(1) + ',' + (y - 11 * Math.sin(ang + k)).toFixed(1);
+      const ponta = (s, x, y, ang, tam = 11) => {   // ponta de seta em (x, y), apontando na direção ang
+        const p = k => (x - tam * Math.cos(ang + k)).toFixed(1) + ',' + (y - tam * Math.sin(ang + k)).toFixed(1);
         traco(s, `M${p(.45)} L${x.toFixed(1)},${y.toFixed(1)} L${p(-.45)}`);
       };
       if (tipo === 'desenho') return desenharDesenho(m, anima, estado);
@@ -1938,7 +1938,7 @@
           // risco na diagonal do termo, prolongado em seta (proporcional ao termo), com o texto na ponta
           const cima = tipo === 'cancela-cima', x0 = c.x + 1, y0 = cima ? c.y + c.h - 3 : c.y + 3, x1 = dir - 1, y1 = cima ? c.y + 3 : c.y + c.h - 3;
           const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, ext = Math.max(12, .5 * L), ex = x1 + dx / L * ext, ey = y1 + dy / L * ext;
-          traco(s, `M${x0.toFixed(1)},${y0.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}`); ponta(s, ex, ey, Math.atan2(dy, dx));
+          traco(s, `M${x0.toFixed(1)},${y0.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}`); ponta(s, ex, ey, Math.atan2(dy, dx), 7.7);   // ponta 30% menor que a das outras setas
           const fo = MK.formas[MK.formas.length - 1];
           const caixa = (x, y, w, h) => { const X0 = Math.min(fo.x, x), Y0 = Math.min(fo.y, y); fo.w = Math.max(fo.x + fo.w, x + w) - X0; fo.h = Math.max(fo.y + fo.h, y + h) - Y0; fo.x = X0; fo.y = Y0; };
           caixa(ex - 6, ey - 6, 12, 12);
