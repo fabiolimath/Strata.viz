@@ -2080,8 +2080,8 @@
       }
       if (!modelo) {
         TEXTOS.set(texto, 'pendente');
-        const partes = texto.split(/(\$[^$]+\$)/);
-        Promise.all(partes.map(t => /^\$[^$]+\$$/.test(t) ? MathJax.tex2svgPromise(t.slice(1, -1), { display: false }).catch(() => document.createTextNode(t)) : document.createTextNode(t)))
+        const partes = texto.split(/(\$[^$\n]+\$|\n)/);   // \n: quebra de linha (texto do desenho)
+        Promise.all(partes.map(t => t === '\n' ? document.createElement('br') : /^\$[^$]+\$$/.test(t) ? MathJax.tex2svgPromise(t.slice(1, -1), { display: false }).catch(() => document.createTextNode(t)) : document.createTextNode(t)))
           .then(nos => { const sp = document.createElement('span'); nos.forEach(n => sp.append(n)); TEXTOS.set(texto, sp); desenharMarcas(); });
         return null;
       }
@@ -2594,9 +2594,11 @@
     function editarTexto(m, novo) {
       if (TXT.m === m) { posTexto(); TXT.el.focus(); return; }
       if (TXT.m) fecharTexto();
-      const el = document.createElement('input');
-      el.type = 'text'; el.className = 'mk-editor'; el.spellcheck = false; el.setAttribute('data-strata-temp', '');
-      el.placeholder = 'texto; fórmulas entre $...$'; el.value = m.dataset.texto || '';
+      // o texto do desenho pode ter várias linhas (Ctrl+Enter quebra a linha)
+      const varias = m.dataset.tipo === 'desenho', el = document.createElement(varias ? 'textarea' : 'input');
+      if (varias) el.rows = 1; else el.type = 'text';
+      el.className = 'mk-editor'; el.spellcheck = false; el.setAttribute('data-strata-temp', '');
+      el.placeholder = varias ? 'texto; fórmulas entre $...$; Ctrl+Enter quebra a linha' : 'texto; fórmulas entre $...$'; el.value = m.dataset.texto || '';
       Object.assign(TXT, { m, el, antes: novo && m.dataset.tipo !== 'cancela-cima' && m.dataset.tipo !== 'cancela-baixo' ? '' : m.dataset.texto || '' });
       el.addEventListener('input', () => {
         m.dataset.texto = el.value; sujo(true);
@@ -2604,7 +2606,8 @@
         posTexto();
       });
       el.addEventListener('keydown', ev => {
-        if (ev.key === 'Enter') { ev.preventDefault(); fecharTexto(); }
+        if (ev.key === 'Enter' && varias && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); el.setRangeText('\n', el.selectionStart, el.selectionEnd, 'end'); el.dispatchEvent(new Event('input')); }
+        else if (ev.key === 'Enter') { ev.preventDefault(); fecharTexto(); }
         else if (ev.key === 'Escape') { ev.preventDefault(); fecharTexto(true); }
       });
       el.addEventListener('blur', () => { if (TXT.el === el) setTimeout(() => { if (TXT.el === el && document.activeElement !== el) fecharTexto(); }, 0); });
@@ -2628,9 +2631,11 @@
       Object.assign(el.style, { display: '', fontSize: tam + 'px', fontFamily: cs.fontFamily, color: p.cor });
       const ctx = posTexto.ctx || (posTexto.ctx = document.createElement('canvas').getContext('2d'));
       ctx.font = tam + 'px ' + cs.fontFamily;
-      el.style.width = Math.ceil(Math.max(ctx.measureText(el.value || el.placeholder).width, tam * 2) + 12) + 'px';
-      const P = p.pag.getBoundingClientRect(), h = el.offsetHeight;
-      const y = p.modo === 'cima' ? p.y - h + 2 : p.modo === 'baixo' ? p.y - 4 : p.y - h / 2;
+      const linhas = (el.value || el.placeholder).split('\n');
+      el.style.width = Math.ceil(Math.max(...linhas.map(l => ctx.measureText(l).width), tam * 2) + 12) + 'px';
+      if (el.tagName === 'TEXTAREA') el.style.height = linhas.length * tam * 1.2 + 'px';
+      const P = p.pag.getBoundingClientRect(), h = el.offsetHeight, h1 = el.tagName === 'TEXTAREA' ? tam * 1.2 + 5 : h;   // h1: altura da 1ª linha
+      const y = p.modo === 'cima' ? p.y - h + 2 : p.modo === 'baixo' ? p.y - 4 : p.y - h1 / 2;
       el.style.left = P.left + scrollX + p.x - 3 + 'px'; el.style.top = P.top + scrollY + y + 'px';
     }
 
@@ -2725,8 +2730,10 @@
           Object.assign(el.style, { left: px + 'px', top: py + 'px', fontSize: (DS_TAM_TEXTO[t.esp] || 1) * 100 + '%' });
           if (anima) { el.style.animationDelay = atraso + 's'; atraso += .3; }
           camadaHtml(R.pag).append(el); if (MK.coletor) MK.coletor.push(el);
-          const w = el.offsetWidth, h = el.offsetHeight;
-          MK.formas.push({ m, pag: R.pag, x: px - 4, y: py - h / 2 - 4, w: w + 8, h: h + 8 });
+          // várias linhas: o ponto guardado fica no meio da primeira; as outras descem
+          const w = el.offsetWidth, h = el.offsetHeight, lh = h / ((m.dataset.texto || '').split('\n').length || 1);
+          el.style.top = (py - lh / 2 + h / 2) + 'px';
+          MK.formas.push({ m, pag: R.pag, x: px - 4, y: py - lh / 2 - 4, w: w + 8, h: h + 8 });
           return;
         }
         let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;

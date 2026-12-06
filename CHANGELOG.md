@@ -7,6 +7,7 @@
   fica, na cor e no tamanho dele; Enter ou clicar fora conclui, Esc desfaz. Clicar numa marcação com
   texto (ou, no desenho, num texto da camada com a ferramenta Texto, ou duplo clique com Selecionar)
   reabre a caixa. Texto vazio apaga a marcação de texto e o texto do desenho; a seta fica sem texto.
+  No Texto do desenho, Ctrl+Enter quebra a linha (o texto pode ter várias linhas).
 - Menu ☰ com submenus. **Novo documento ▸** (o antigo botão Novo documento sai da barra):
   Documento em branco, **Importar Markdown…** e **Skill para agentes de IA** (link para a seção do
   site). **Salvar como…** no menu principal (grava num arquivo novo, mesmo sem alterações; depois o

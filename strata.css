@@ -560,9 +560,9 @@ body.editando .apostila mjx-container.eq-sel > svg { background: #b4d7ff; border
 .apostila .tinta-html .mk-texto.anima { animation: mk-surge .35s ease-out; }
 .apostila .tinta-html .mk-texto.apagada { opacity: .2; }
 /* caixa para escrever o texto de uma marcação ou do desenho no lugar dele */
-input.mk-editor { position: absolute; z-index: 60; margin: 0; padding: 1px 4px; line-height: 1.2; background: rgba(255,255,255,.92); border: 1.5px dashed #ff8000; border-radius: 3px; outline: none; box-sizing: content-box; }
-html.strata-escuro input.mk-editor { background: rgba(30,30,30,.92); }
-input.mk-editor::placeholder { color: #999; font-size: 80%; }
+input.mk-editor, textarea.mk-editor { position: absolute; resize: none; overflow: hidden; white-space: pre; z-index: 60; margin: 0; padding: 1px 4px; line-height: 1.2; background: rgba(255,255,255,.92); border: 1.5px dashed #ff8000; border-radius: 3px; outline: none; box-sizing: content-box; }
+html.strata-escuro .mk-editor { background: rgba(30,30,30,.92); }
+.mk-editor::placeholder { color: #999; font-size: 80%; }
 .apostila .tinta-html .mk-texto.foco { outline: 1.5px dashed #ff8000; outline-offset: 3px; border-radius: 3px; }
 @keyframes mk-surge { from { opacity: 0; } to { opacity: 1; } }
 #painel-marca [data-tipo="texto"], #barra [data-tipo="texto"] .ci, #barra #b-marcar[data-tipo="texto"], #painel-desenho [data-tipo="texto"] { color: #e01010; }
