@@ -26,6 +26,10 @@ html, body { background: var(--mesa); margin: 0; }
   background: var(--fundo); box-shadow: 0 2px 14px rgba(0,0,0,.15);
 }
 .apostila section.pagina::after { content: ""; display: block; clear: both; }
+/* edição: o fim de cada página (menos a última) é uma quebra de página; Delete antes dela junta as páginas */
+body.editando .apostila section.pagina:not(:last-of-type)::before { content: "Quebra de página"; position: absolute; left: 64px; right: 64px; bottom: 44px;
+  border-top: 1px dashed #c4c4c4; padding-top: 2px; text-align: center; font: 11px system-ui, sans-serif; color: #a8a8a8; pointer-events: none; }
+html.strata-escuro body.editando .apostila section.pagina:not(:last-of-type)::before { border-top-color: #555; color: #777; }
 
 .apostila {
   font-family: "Times New Roman", "Liberation Serif", Times, serif;

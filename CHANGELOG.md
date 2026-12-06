@@ -7,6 +7,16 @@
   para expandir. Os três primeiros grupos ficam com o botão da esquerda, o de inserir com o da
   direita; olho e camada não se contraem; o nome Strata.viz vira só um botão estreito laranja. O grupo
   expandido à mão tem a vez: os outros se contraem para dar lugar a ele.
+- Correção: a caixa de um ambiente criado em volta de uma camada aparecia vazia desde o início; agora a caixa
+  entra com a camada do seu primeiro parágrafo (documentos antigos se ajustam ao abrir a edição).
+- Quebra de página: no combo de páginas, Quebra de página leva o que vem depois do parágrafo do cursor
+  (ou o próprio parágrafo, com o cursor no começo dele) para uma página nova. Na edição, o fim de cada
+  página mostra a quebra; Delete no fim da página, ou Backspace no começo da seguinte, junta as duas.
+- Marcações: o botão Risco virou um combo com Risco com seta para cima e Risco com seta para baixo
+  (como o `\cancelto`): o risco cruza o termo e segue em seta, proporcional ao termo, com um texto na
+  ponta, menor que o texto normal, como o `\scriptsize` (0 por padrão; fórmulas entre `$...$`).
+- Desenho: ferramenta Texto. Escreva na caixa da barra (fórmulas entre `$...$`) e clique na página; a
+  espessura dá o tamanho do texto. Com Selecionar, o texto se move e a caixa o edita.
 - Camadas do bloco de código: pairar na barra roxa abre um balão com uma âncora por camada criada
   pelo código (sem arrastar); clicar seleciona a camada (destacada no gráfico, as outras apagadas),
   que vale para ◀ ▶, comentários e as ferramentas. Desenhos sobre o bloco entram numa camada do
