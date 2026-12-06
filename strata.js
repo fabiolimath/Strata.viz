@@ -104,10 +104,9 @@
 <div id="modos">
   <button type="button" id="b-enviar-com" title="Há comentários seus ainda não enviados: clique para enviar ao professor ou autor" aria-label="Enviar comentários"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"></path><path d="M21 3l-7 18-4-7-7-4z"></path></svg><span class="be-n"></span></button>
   <button type="button" id="b-salvar" title="Salvar (Ctrl+S): há alterações não salvas" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M8 3v5h7V3"></path><rect x="7" y="13" width="10" height="6" rx="1"></rect></svg></button>
-  <button type="button" id="b-novo" title="Novo documento: abre, numa nova aba, uma página em branco com o mesmo editor" aria-label="Novo documento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8l5 5v6"></path><path d="M13 3v5h5"></path><path d="M5 3v18h8"></path><path d="M18 16v6M15 19h6"></path></svg></button>
   <button type="button" id="b-tema" title="Tema claro (clique para o escuro; só nesta tela, o arquivo não muda)" aria-label="Tema claro ou escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></button>
   <span class="menu-strata"><button type="button" id="b-menu" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"></path></svg></button>
-    <span id="menu-strata" role="menu" hidden><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-autor" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-autor" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitemcheckbox" id="mi-destacar" class="fora-edicao" aria-checked="true" title="No modo leitura, clicar no texto escolhe a camada dele; com esta opção ligada, a camada pisca (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Destacar a camada ao clicar</button><button type="button" role="menuitem" id="mi-enviar" title="Baixa um arquivo com os seus comentários das camadas, para mandar ao professor ou autor"><span class="mi-check" aria-hidden="true"></span>Enviar comentários…</button><button type="button" role="menuitem" id="mi-importar" title="Abre arquivos de comentários enviados por outras pessoas (podem ser vários de uma vez)"><span class="mi-check" aria-hidden="true"></span>Importar comentários…</button><button type="button" role="menuitem" id="mi-editor" class="so-leitor" title="Abre este documento numa aba nova, com o editor completo (versão do autor). Esta aba continua como está."><span class="mi-check" aria-hidden="true"></span>Abrir no editor (nova aba)</button><button type="button" role="menuitem" id="mi-leitores" class="so-autor" title="Grava uma cópia para publicar: só com os modos leitura e apresentação, sem o lápis de edição; os comentários dos leitores vão no Enviar"><span class="mi-check" aria-hidden="true"></span>Exportar versão para leitores…</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span><span class="mi-txt">Exportar para usar offline</span></button><button type="button" role="menuitem" id="mi-offline-leitor" class="so-autor" title="Baixa a versão para leitores num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Exportar para usar offline (leitores)</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>Exportar PDF…</button><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
+    <span id="menu-strata" role="menu" hidden><span class="mi-sub so-autor" id="ms-novo"><button type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" class="mi-sub-b"><span class="mi-check mi-seta" aria-hidden="true">◂</span>Novo documento</button><span class="mi-sub-menu" role="menu"><button type="button" role="menuitem" id="mi-novo" title="Abre, numa nova aba, uma página em branco com o mesmo editor"><span class="mi-check" aria-hidden="true"></span>Documento em branco</button><button type="button" role="menuitem" id="mi-importar-md" title="Abre um arquivo .md (Markdown) e cria, numa nova aba, um documento com uma camada por parágrafo"><span class="mi-check" aria-hidden="true"></span>Importar Markdown…</button><input type="file" id="mi-importar-md-arquivo" accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain" hidden><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/#agentes" target="_blank" rel="noopener" title="Como pedir a um agente de IA (Claude, ChatGPT...) que escreva ou converta documentos do Strata"><span class="mi-check" aria-hidden="true"></span>Skill para agentes de IA</a></span></span><span class="mi-sub" id="ms-exportar"><button type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" class="mi-sub-b"><span class="mi-check mi-seta" aria-hidden="true">◂</span>Exportar</button><span class="mi-sub-menu" role="menu"><button type="button" role="menuitem" id="mi-leitores" class="so-autor" title="Grava uma cópia para publicar: só com os modos leitura e apresentação, sem o lápis de edição; os comentários dos leitores vão no Enviar"><span class="mi-check" aria-hidden="true"></span>Versão para leitores…</button><button type="button" role="menuitem" id="mi-offline" title="Baixa este documento num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span><span class="mi-txt">Para usar offline</span></button><button type="button" role="menuitem" id="mi-offline-leitor" class="so-autor" title="Baixa a versão para leitores num arquivo só, com o Strata e o MathJax dentro, que abre sem internet"><span class="mi-check" aria-hidden="true"></span>Para usar offline (leitores)</button><button type="button" role="menuitem" id="mi-pdf" title="Abre a impressão com as páginas no tamanho certo; escolha &quot;Salvar como PDF&quot;"><span class="mi-check" aria-hidden="true"></span>PDF…</button><span class="mi-sep" role="separator"></span><button type="button" role="menuitemcheckbox" id="mi-pdf-quebra" aria-checked="false" title="No PDF, o texto que passa do fim de uma página continua na página seguinte, com as margens. Desligada, cada página vira uma página do PDF, tão alta quanto precisar (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Quebra de página automática no PDF</button></span></span><button type="button" role="menuitem" id="mi-salvar-como" class="so-autor" title="Grava este documento num arquivo novo, escolhendo o nome e a pasta (mesmo sem alterações)"><span class="mi-check" aria-hidden="true"></span>Salvar como…</button><button type="button" role="menuitem" id="mi-macros" class="so-edicao"><span class="mi-check" aria-hidden="true"></span>Adicionar macros LaTeX…</button><button type="button" role="menuitemcheckbox" id="mi-enter-camada" class="so-edicao" aria-checked="false" title="Na edição, cada Enter no texto começa uma camada nova (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Enter cria camada</button><button type="button" role="menuitem" id="mi-fundo" class="so-autor" title="Imagem fixa atrás do papel, que fica parada enquanto o texto rola; não entra no PDF"><span class="mi-check" aria-hidden="true"></span>Plano de fundo…</button><button type="button" role="menuitem" id="mi-fundo-remover" class="so-autor" hidden title="Tira a imagem de plano de fundo deste documento"><span class="mi-check" aria-hidden="true"></span>Remover plano de fundo</button><input type="file" id="mi-fundo-arquivo" accept="image/*" hidden><button type="button" role="menuitemcheckbox" id="mi-destacar" class="fora-edicao" aria-checked="true" title="No modo leitura, clicar no texto escolhe a camada dele; com esta opção ligada, a camada pisca (preferência desta tela; o arquivo não muda)"><span class="mi-check" aria-hidden="true"></span>Destacar a camada ao clicar</button><button type="button" role="menuitem" id="mi-enviar" title="Baixa um arquivo com os seus comentários das camadas, para mandar ao professor ou autor"><span class="mi-check" aria-hidden="true"></span>Enviar comentários…</button><button type="button" role="menuitem" id="mi-importar" title="Abre arquivos de comentários enviados por outras pessoas (podem ser vários de uma vez)"><span class="mi-check" aria-hidden="true"></span>Importar comentários…</button><button type="button" role="menuitem" id="mi-editor" class="so-leitor" title="Abre este documento numa aba nova, com o editor completo (versão do autor). Esta aba continua como está."><span class="mi-check" aria-hidden="true"></span>Abrir no editor (nova aba)</button><a role="menuitem" href="https://fabiolimath.github.io/Strata.viz/" target="_blank" rel="noopener"><span class="mi-check" aria-hidden="true"></span>Sobre o Strata.viz</a></span></span>
   <span id="modos-v">
   <button type="button" id="m-leitura" data-modo="leitura" title="Modo leitura" aria-label="Modo leitura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.3 8.5 4.3 12 6c3.5-1.7 6.5-1.7 9-.5V19c-2.5-1.2-5.5-1.2-9 .5-3.5-1.7-6.5-1.7-9-.5z"></path><path d="M12 6v13.5"></path></svg></button>
   <button type="button" id="m-aula" data-modo="aula" title="Modo apresentação (camadas). Clique de novo para voltar ao modo anterior" aria-label="Modo apresentação"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M12 16v3M8 21l4-2 4 2"></path><path d="M10 7.8v4.4l3.8-2.2z"></path></svg></button>
@@ -120,7 +119,7 @@
   <span class="combo grupo" id="c-num"><button type="button" id="b-num" class="b-icone" title="Insere elementos numerados automaticamente: Capítulos, seções e caixas (Definição, Exemplo, etc...)." data-titulo="Insere elementos numerados automaticamente: Capítulos, seções e caixas (Definição, Exemplo, etc...)." aria-label="Numerados"></button><button type="button" class="combo-seta" title="Numerados: escolher" aria-label="Numerados: escolher">▾</button>
     <span class="combo-menu" hidden=""><button type="button" id="bn-capitulo" data-numerado="capitulo" title="Capítulo numerado (1, 2, ...): o parágrafo do cursor vira o título"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor" stroke="none">C1</text></svg></span>Capítulo</button><button type="button" id="bn-secao" data-numerado="secao" title="Seção numerada (1, 2, ... ou 2.1 com capítulos): o parágrafo do cursor vira o título"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor" stroke="none">1.1</text></svg></span>Seção</button><button type="button" id="bn-subsecao" data-numerado="subsecao" title="Subseção numerada (1.1, 1.2, ...): o parágrafo do cursor vira o título"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor" stroke="none">1.1.1</text></svg></span>Subseção</button><button type="button" id="bn-definicao" data-numerado="definicao" title="Definição numerada, em caixa, em volta dos parágrafos selecionados; nome opcional"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5" style="stroke: var(--ci-cor, #1b8a3a)"/><path d="M6 8.5h5" style="stroke: var(--ci-cor, #1b8a3a)" stroke-width="2.4"/><path d="M6 12.5h12M6 16h9"/></svg></span>Definição</button><button type="button" id="bn-teorema" data-numerado="teorema" title="Teorema numerada, em caixa, em volta dos parágrafos selecionados; nome opcional"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5" style="stroke: var(--ci-cor, #3333cc)"/><path d="M6 8.5h5" style="stroke: var(--ci-cor, #3333cc)" stroke-width="2.4"/><path d="M6 12.5h12M6 16h9"/></svg></span>Teorema</button><button type="button" id="bn-exemplo" data-numerado="exemplo" title="Exemplo numerada, em caixa, em volta dos parágrafos selecionados; nome opcional"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5" style="stroke: var(--ci-cor, #ff8000)"/><path d="M6 8.5h5" style="stroke: var(--ci-cor, #ff8000)" stroke-width="2.4"/><path d="M6 12.5h12M6 16h9"/></svg></span>Exemplo</button><button type="button" id="bn-observacao" data-numerado="observacao" title="Observação numerada, em caixa, em volta dos parágrafos selecionados; nome opcional"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5" style="stroke: var(--ci-cor, #777)"/><path d="M6 8.5h5" style="stroke: var(--ci-cor, #777)" stroke-width="2.4"/><path d="M6 12.5h12M6 16h9"/></svg></span>Observação</button></span></span>
   <span class="combo grupo" id="c-fmt"><button type="button" id="b-fmt" class="b-icone" title="Formatação do texto" aria-label="Formatação do texto"></button><button type="button" class="combo-seta" title="Formatação do texto: escolher" aria-label="Formatação do texto: escolher">▾</button>
-    <span class="combo-menu" hidden=""><button type="button" id="b-negrito" title="Negrito (Ctrl+B)" aria-label="Negrito"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-size="17" font-family="Times New Roman, serif" font-weight="bold">B</text></svg></span>Negrito (Ctrl+B)</button><button type="button" id="b-italico" title="Itálico (Ctrl+I)" aria-label="Itálico"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-size="17" font-family="Times New Roman, serif" font-style="italic">I</text></svg></span>Itálico (Ctrl+I)</button><button type="button" id="b-limpar" title="Remover formatação (negrito, itálico, cor do texto)" aria-label="Remover formatação"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h11M11.5 5L9 18"/><path d="M14.5 14.5l5 5M19.5 14.5l-5 5"/></svg></span>Remover formatação</button></span></span>
+    <span class="combo-menu" hidden=""><button type="button" id="b-negrito" title="Negrito (Ctrl+B)" aria-label="Negrito"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-size="17" font-family="Times New Roman, serif" font-weight="bold">B</text></svg></span>Negrito (Ctrl+B)</button><button type="button" id="b-italico" title="Itálico (Ctrl+I)" aria-label="Itálico"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-size="17" font-family="Times New Roman, serif" font-style="italic">I</text></svg></span>Itálico (Ctrl+I)</button><button type="button" id="b-cod-linha" title="Código no meio da linha (como as crases do Markdown), em fonte de máquina de escrever; clique de novo para tirar" aria-label="Código"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span>Código</button><button type="button" id="b-limpar" title="Remover formatação (negrito, itálico, cor do texto)" aria-label="Remover formatação"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h11M11.5 5L9 18"/><path d="M14.5 14.5l5 5M19.5 14.5l-5 5"/></svg></span>Remover formatação</button></span></span>
   <span class="combo" id="c-cor"><button type="button" id="b-cor" class="b-icone" title="Cor do texto: preto (clique de novo na mesma cor para remover)" aria-label="Cor do texto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16L12 4l5 12M8.8 12h6.4"></path><rect class="barra-cor" x="4" y="18.5" width="16" height="3.5" rx="1" stroke="none"></rect></svg></button><button type="button" class="combo-seta" title="Escolher a cor" aria-label="Escolher a cor">▾</button>
     <span class="combo-menu" hidden=""><button type="button" class="b-cor" data-cor="cor-preto" style="--c: #111111" title="Preto">Preto</button><button type="button" class="b-cor" data-cor="cor-azul" style="--c: #3333cc" title="Azul">Azul</button><button type="button" class="b-cor" data-cor="rotulo" style="--c: #ff8000" title="Laranja">Laranja</button><button type="button" class="b-cor" data-cor="cor-vermelho" style="--c: #d01c1c" title="Vermelho">Vermelho</button><button type="button" class="b-cor" data-cor="cor-verde" style="--c: #1b8a3a" title="Verde">Verde</button><button type="button" class="b-cor" data-cor="cor-roxo" style="--c: #8e24aa" title="Roxo">Roxo</button></span></span>
   <span class="sep"></span>
@@ -211,7 +210,7 @@
   <div id="ee-cores"><span>Cor:</span><button type="button" class="ee-cor" data-cor="cor-preto" style="--c: #111111" title="Preto (padrão)" aria-label="Preto (padrão)"></button><button type="button" class="ee-cor" data-cor="cor-azul" style="--c: #3333cc" title="Azul" aria-label="Azul"></button><button type="button" class="ee-cor" data-cor="rotulo" style="--c: #ff8000" title="Laranja" aria-label="Laranja"></button><button type="button" class="ee-cor" data-cor="cor-vermelho" style="--c: #d01c1c" title="Vermelho" aria-label="Vermelho"></button><button type="button" class="ee-cor" data-cor="cor-verde" style="--c: #1b8a3a" title="Verde" aria-label="Verde"></button><button type="button" class="ee-cor" data-cor="cor-roxo" style="--c: #8e24aa" title="Roxo" aria-label="Roxo"></button><button type="button" class="ee-cor" data-cor="cor-amarelo" style="--c: #c9a000" title="Amarelo" aria-label="Amarelo"></button><button type="button" class="ee-cor" data-cor="cor-rosa" style="--c: #e020b0" title="Rosa" aria-label="Rosa"></button></div>
   <div class="ee-botoes"><button type="button" id="ee-macros" title="Macros LaTeX do documento (as mesmas do menu ☰)">Macros LaTeX…</button><span class="ee-vao"></span><button type="button" id="ee-remover">Remover</button><button type="button" id="ee-cancelar">Cancelar</button><button type="button" id="ee-aplicar">Aplicar</button></div>
 </div>
-<div id="painel-marca" class="barra-ferr" hidden="" role="toolbar" aria-label="Marcação"><span class="bf-grupo"><button type="button" data-tipo="destaque" title="Destaque (marca-texto)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"></path><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"></path><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"></path><path d="M8.8 9.3l6 6"></path></svg></button><span class="combo" id="pm-c-risca"><button type="button" data-tipo="risca" title="Risco"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="18" fill="currentColor" stroke="none">x</text><text x="13" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="11" fill="currentColor" stroke="none">2</text><path d="M6 21L17 3" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"></path></svg></button><button type="button" class="combo-seta" title="Risco: escolher" aria-label="Risco: escolher">▾</button><span class="combo-menu" hidden=""><button type="button" data-risca="risca"><span class="ci"></span>Risco</button><button type="button" data-risca="cancela-cima"><span class="ci"></span>Risco com seta para cima</button><button type="button" data-risca="cancela-baixo"><span class="ci"></span>Risco com seta para baixo</button></span></span><button type="button" data-tipo="circula" title="Círculo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle></svg></button><button type="button" data-tipo="caixa" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"></rect></svg></button><button type="button" data-tipo="seta" title="Seta apontando para cada termo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4.5M10 6.5L4.5 12l5.5 5.5"></path></svg></button><button type="button" data-tipo="liga" title="Seta ligando o 1º termo ao 2º"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="15.5" width="6" height="6"></rect><rect x="15.5" y="2.5" width="6" height="6"></rect><path d="M8.5 15.5l5.6-5.6"></path><path d="M14.6 9.4l-4.2 1.1 3.1 3.1z" fill="currentColor"></path></svg></button><button type="button" data-tipo="check" title="Visto (✓)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" stroke-width="2.4"></path></svg></button><button type="button" data-tipo="texto" title="Texto à direita do termo: escreva ali mesmo (fórmulas entre $...$)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M8 9h8M12 9v7"></path></svg></button></span><span class="sep"></span><span class="bf-grupo" id="pm-cores-marca"><button type="button" class="pm-cor" data-cor="amarelo" style="--c:#ffe600" title="amarelo"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#2ee82e" title="verde"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff9a2e" title="laranja"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#22c3ff" title="azul"></button><button type="button" class="pm-cor" data-cor="rosa" style="--c:#ff3fd5" title="rosa"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#e01010" title="vermelho"></button></span><span class="bf-grupo" id="pm-cores-texto" hidden=""><button type="button" class="pm-cor" data-cor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-cor="roxo" style="--c:#8e24aa" title="roxo"></button></span></div>
+<div id="painel-marca" class="barra-ferr" hidden="" role="toolbar" aria-label="Marcação"><span class="bf-grupo"><button type="button" data-tipo="destaque" title="Destaque (marca-texto)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"></path><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"></path><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"></path><path d="M8.8 9.3l6 6"></path></svg></button><span class="combo" id="pm-c-risca"><button type="button" data-tipo="risca" title="Risco"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="18" fill="currentColor" stroke="none">x</text><text x="13" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="11" fill="currentColor" stroke="none">2</text><path d="M6 21L17 3" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"></path></svg></button><button type="button" class="combo-seta" title="Risco: escolher" aria-label="Risco: escolher">▾</button><span class="combo-menu" hidden=""><button type="button" data-risca="risca"><span class="ci"></span>Risco</button><button type="button" data-risca="tachado"><span class="ci"></span>Riscado (texto tachado)</button><button type="button" data-risca="cancela-cima"><span class="ci"></span>Risco com seta para cima</button><button type="button" data-risca="cancela-baixo"><span class="ci"></span>Risco com seta para baixo</button></span></span><button type="button" data-tipo="circula" title="Círculo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle></svg></button><button type="button" data-tipo="caixa" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"></rect></svg></button><button type="button" data-tipo="seta" title="Seta apontando para cada termo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4.5M10 6.5L4.5 12l5.5 5.5"></path></svg></button><button type="button" data-tipo="liga" title="Seta ligando o 1º termo ao 2º"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="15.5" width="6" height="6"></rect><rect x="15.5" y="2.5" width="6" height="6"></rect><path d="M8.5 15.5l5.6-5.6"></path><path d="M14.6 9.4l-4.2 1.1 3.1 3.1z" fill="currentColor"></path></svg></button><button type="button" data-tipo="check" title="Visto (✓)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" stroke-width="2.4"></path></svg></button><button type="button" data-tipo="texto" title="Texto à direita do termo: escreva ali mesmo (fórmulas entre $...$)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M8 9h8M12 9v7"></path></svg></button></span><span class="sep"></span><span class="bf-grupo" id="pm-cores-marca"><button type="button" class="pm-cor" data-cor="amarelo" style="--c:#ffe600" title="amarelo"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#2ee82e" title="verde"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff9a2e" title="laranja"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#22c3ff" title="azul"></button><button type="button" class="pm-cor" data-cor="rosa" style="--c:#ff3fd5" title="rosa"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#e01010" title="vermelho"></button></span><span class="bf-grupo" id="pm-cores-texto" hidden=""><button type="button" class="pm-cor" data-cor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-cor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-cor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-cor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-cor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-cor="roxo" style="--c:#8e24aa" title="roxo"></button></span></div>
 <div id="retangulo" hidden=""></div>
 <div id="painel-desenho" class="barra-ferr" hidden="" role="toolbar" aria-label="Desenho"><button type="button" class="b-selecionar" title="Selecionar: clique num traço da camada para mudá-lo (Del apaga, Ctrl+A seleciona os da camada, Ctrl+X muda de camada). Alt+clique no texto: inserir na camada dele; Alt+Shift+clique: nova camada ali" aria-label="Selecionar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></button><span class="sep"></span><span class="bf-grupo"><button type="button" data-ferr="livre" title="Caneta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-5 5-7 6.5-7 2 0 .5 6 3 6s3.5-7 8-10"/></svg></button><button type="button" data-ferr="marca" title="Marca-texto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"/><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/></svg></button><button type="button" data-ferr="linha" title="Linha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/></svg></button><button type="button" data-ferr="seta" title="Seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L19 5M11 5h8v8"/></svg></button><button type="button" data-ferr="ret" title="Retângulo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1"/></svg></button><button type="button" data-ferr="elipse" title="Elipse"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6.5"/></svg></button><button type="button" data-ferr="texto" title="Texto: clique na página e escreva ali (fórmulas entre $...$); clique num texto da camada para mudá-lo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button></span><span class="sep"></span><span class="bf-grupo"><button type="button" class="pm-cor" data-dcor="preto" style="--c:#111111" title="preto"></button><button type="button" class="pm-cor" data-dcor="azul" style="--c:#3333cc" title="azul"></button><button type="button" class="pm-cor" data-dcor="laranja" style="--c:#ff8000" title="laranja"></button><button type="button" class="pm-cor" data-dcor="vermelho" style="--c:#d01c1c" title="vermelho"></button><button type="button" class="pm-cor" data-dcor="verde" style="--c:#1b8a3a" title="verde"></button><button type="button" class="pm-cor" data-dcor="roxo" style="--c:#8e24aa" title="roxo"></button><button type="button" class="pm-cor" data-dcor="amarelo" style="--c:#ffe600" title="amarelo"></button></span><span class="sep"></span><span class="bf-grupo"><button type="button" data-esp="1.6" title="Fino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="1.4"/></svg></button><button type="button" data-esp="2.6" title="Médio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="2.6"/></svg></button><button type="button" data-esp="4.5" title="Grosso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="4.4"/></svg></button></span></div>
 <div id="painel-rotulo" class="painel-mini" hidden="" role="dialog" aria-label="Legenda e label">
@@ -308,6 +307,279 @@
     return erro;
   }
 
+  // ---------- importar Markdown ----------
+  // Converte um texto em Markdown no conteúdo de um <main class="apostila">, só com o que o
+  // editor cria: títulos h1-h4, parágrafos, listas, citação, pré-formatado, tabelas, imagens
+  // por link, links, negrito, itálico, notas de rodapé e fórmulas ($...$, $$...$$, \(...\),
+  // \[...\], \begin{...}). Cada bloco (parágrafo, título, item de lista, equação, tabela...)
+  // é uma camada. Uma linha só com --- (ou *** ou ___) quebra a página. O que não tem
+  // equivalente entra como texto e vai para a lista de avisos.
+  function mdParaStrata(md) {
+    const avisos = new Set();
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escA = t => esc(t).replace(/"/g, '&quot;');
+    md = md.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').replace(/\t/g, '    ');
+    let titulo = '';
+    const fm = md.match(/^---[ \t]*\n([\s\S]*?)\n(?:---|\.\.\.)[ \t]*(?:\n|$)/);   // cabeçalho YAML
+    if (fm) { const t = fm[1].match(/^title:\s*(.+)$/m); if (t) titulo = t[1].trim().replace(/^(["'])(.*)\1$/, '$2'); md = md.slice(fm[0].length); }
+    // definições de links ([id]: url) e de notas ([^id]: texto), fora dos blocos de código
+    const refs = {}, notas = {}, linhas = [];
+    {
+      const L = md.split('\n'); let cerca = null;
+      for (let i = 0; i < L.length; i++) {
+        const l = L[i], f = l.match(/^ {0,3}(`{3,}|~{3,})/);
+        if (cerca) { if (f && f[1][0] === cerca[0] && f[1].length >= cerca.length && !l.trim().slice(f[1].length).trim()) cerca = null; linhas.push(l); continue; }
+        if (f) { cerca = f[1]; linhas.push(l); continue; }
+        let m = l.match(/^ {0,3}\[\^([^\]]+)\]:\s?(.*)$/);
+        if (m) {
+          let t = m[2];
+          while (i + 1 < L.length && /^ {4}\S/.test(L[i + 1])) t += '\n' + L[++i].trim();
+          notas[m[1]] = t.trim(); continue;
+        }
+        m = l.match(/^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)>?(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*$/);
+        if (m) { refs[m[1].toLowerCase()] = m[2]; continue; }
+        linhas.push(l);
+      }
+    }
+    // ---- trechos (dentro de um bloco) ----
+    const PH = [], ph = h => '\uE000' + (PH.push(h) - 1) + '\uE001';
+    const desfazer = t => { while (/\uE000/.test(t)) t = t.replace(/\uE000(\d+)\uE001/g, (_, i) => PH[+i]); return t; };
+    const ordemNotas = [];
+    let nMarcas = 0, marcasPend = [];   // marcações (riscado) que entram no início da camada do bloco
+    const comMarcas = h => { if (!marcasPend.length) return h; const m = marcasPend.join(''); marcasPend = []; return h.replace(/^(<[^>]*\bfragment\b[^>]*>)/, '$1' + m); };
+    function link(u, html) {
+      if (/^(https?:|mailto:)/i.test(u)) return '<a href="' + escA(u) + '" target="_blank" rel="noopener">' + html + '</a>';
+      avisos.add(u[0] === '#' ? 'links para outras partes do texto: entraram como texto (use Ctrl+K para refazê-los)' : 'links para arquivos (caminho relativo): entraram como texto');
+      return html;
+    }
+    function imagem(src, alt) {
+      if (/^(https?:|data:image\/)/i.test(src)) return '<img src="' + escA(src) + '" alt="' + escA(alt) + '">';
+      avisos.add('imagens com caminho no computador (' + src + '...): não entram; ficou [imagem: ...] no lugar, para trocar pelo botão Imagem');
+      return esc('[imagem: ' + (alt || src) + ']');
+    }
+    const texDisplay = t => t.trim()
+      .replace(/\\(begin|end)\{(align|alignat|flalign)\*?\}/g, '\\$1{aligned}')
+      .replace(/\\(begin|end)\{gather\*?\}/g, '\\$1{gathered}')
+      .replace(/\\(begin|end)\{(equation|displaymath)\*?\}/g, '');
+    function trecho(s) {
+      // 1. código e fórmulas: nada dentro deles é Markdown
+      s = s.replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (_, c, t) => ph('<code>' + esc(t.trim()) + '</code>'));
+      s = s.replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => ph('\\[ ' + esc(texDisplay(t)) + ' \\]'))
+        .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => ph('\\(' + esc(t) + '\\)'))
+        .replace(/(^|[^\\])\$\$([\s\S]+?)\$\$/g, (_, a, t) => a + ph('\\[ ' + esc(texDisplay(t)) + ' \\]'))
+        .replace(/(^|[^\\$])\$(?=\S)((?:\\.|[^$\\])*?\S)\$(?!\d)/g, (_, a, t) => a + ph('\\(' + esc(t) + '\\)'));
+      // 2. links, imagens e chamadas de nota
+      s = s.replace(/<((?:https?:|mailto:)[^>\s]+)>/gi, (_, u) => ph(link(u, esc(u.replace(/^mailto:/i, '')))));
+      s = s.replace(/!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g, (_, alt, src) => ph(imagem(src, alt)));
+      s = s.replace(/\[\^([^\]]+)\]/g, (m, id) => {
+        if (notas[id] == null) return m;
+        if (!ordemNotas.includes(id)) ordemNotas.push(id);
+        return ph('<sup class="ref-nota" data-nota="nr-' + (ordemNotas.indexOf(id) + 1) + '">' + (ordemNotas.indexOf(id) + 1) + '</sup>');
+      });
+      s = s.replace(/\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*<?([^)\s>]*)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g, (_, t, u) => ph(link(u, trecho(t))));
+      s = s.replace(/\[([^\]]+)\](?:\[([^\]]*)\])?/g, (m, t, r) => { const u = refs[(r || t).toLowerCase()]; return u ? ph(link(u, trecho(t))) : m; });
+      // 3. HTML no meio do texto: <br> vale; comentários somem; o resto entra como texto
+      s = s.replace(/<!--[\s\S]*?-->/g, '').replace(/<br\s*\/?>/gi, () => ph('<br>'));
+      if (/<\/?[a-z][\w-]*(\s[^>]*)?>/i.test(s)) avisos.add('HTML no meio de um parágrafo: entrou como texto (HTML em bloco próprio vira bloco de código)');
+      // 4. caracteres escapados (\* \_ \$ ...)
+      s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|~$<>])/g, (_, c) => ph(esc(c)));
+      s = esc(s);
+      // 5. negrito e itálico (riscado não existe no Strata)
+      s = s.replace(/(\*\*\*|___)(?=\S)([\s\S]*?\S)\1/g, '<b><i>$2</i></b>')
+        .replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '<b>$1</b>')
+        .replace(/(^|[^\w])__(?=\S)([\s\S]*?\S)__(?!\w)/g, '$1<b>$2</b>')
+        .replace(/\*(?=[^\s*])([\s\S]*?[^\s*])\*/g, '<i>$1</i>')
+        .replace(/(^|[^\w])_(?=[^\s_])([\s\S]*?[^\s_])_(?!\w)/g, '$1<i>$2</i>')
+        .replace(/~~(?=\S)([\s\S]*?\S)~~/g, (_, t) => {   // riscado: marcação "tachado" sobre o trecho, na camada do bloco
+          const n = 'md' + (++nMarcas); marcasPend.push('<span class="marca" data-marca="' + n + '" data-tipo="tachado" data-cor="vermelho"></span>');
+          return '<span data-mk="' + n + '">' + t + '</span>';
+        });
+      // 6. quebra de linha forçada (dois espaços ou \ no fim); as outras viram espaço
+      s = s.replace(/( {2,}|\\)\n/g, '<br>').replace(/\s*\n\s*/g, ' ');
+      return s.trim();
+    }
+    // ---- blocos ----
+    const RE = {
+      cerca: /^ {0,3}(`{3,}|~{3,})/,
+      titulo: /^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/,
+      regua: /^ {0,3}(?:(?:\*[ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})$/,
+      item: /^( {0,3})([-*+]|(\d{1,9})[.)])([ \t]+|$)(.*)$/,
+      citacao: /^ {0,3}> ?/,
+      eq: /^ {0,3}(\$\$|\\\[|\\begin\{([a-zA-Z*]+)\})/,
+      html: /^ {0,3}<(?:!--|(script|style|pre|svg|textarea)\b|\/?(?:address|article|aside|blockquote|canvas|center|details|dialog|div|dl|figure|footer|form|h[1-6]|header|hr|iframe|main|math|nav|ol|p|section|summary|table|ul|video|audio|img|picture)\b)/i,
+      sepTabela: /^ {0,3}\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/
+    };
+    const vazia = l => !l.trim();
+    function celulas(l) {   // divide a linha da tabela nos |, fora de fórmulas e de código
+      l = l.trim().replace(/^\|/, '');
+      const cs = []; let c = '', dol = false, cod = false;
+      for (let i = 0; i < l.length; i++) {
+        const ch = l[i];
+        if (ch === '\\' && i + 1 < l.length) { c += ch + l[++i]; continue; }
+        if (ch === '`') cod = !cod; else if (ch === '$' && !cod) dol = !dol;
+        if (ch === '|' && !dol && !cod) { cs.push(c); c = ''; } else c += ch;
+      }
+      if (c.trim()) cs.push(c);
+      return cs.map(x => x.trim().replace(/\\\|/g, '|'));
+    }
+    const comecaBloco = (L, i) => RE.cerca.test(L[i]) || RE.html.test(L[i]) || RE.titulo.test(L[i]) || RE.regua.test(L[i]) || RE.citacao.test(L[i]) || RE.eq.test(L[i])
+      || (() => { const m = L[i].match(RE.item); return m && m[5].trim() && (!m[3] || m[3] === '1'); })()
+      || (L[i].includes('|') && i + 1 < L.length && RE.sepTabela.test(L[i + 1]) && L[i + 1].includes('-'));
+    function blocos(L) {
+      const out = []; let i = 0;
+      while (i < L.length) {
+        const l = L[i]; let m;
+        if (vazia(l)) { i++; continue; }
+        if ((m = l.match(RE.cerca))) {   // bloco de código: vira pré-formatado
+          const f = m[1], ind = l.match(/^ */)[0].length, cod = [];
+          for (i++; i < L.length; i++) { const g = L[i].match(RE.cerca); if (g && g[1][0] === f[0] && g[1].length >= f.length && !L[i].trim().slice(g[1].length).trim()) { i++; break; } cod.push(L[i].replace(new RegExp('^ {0,' + ind + '}'), '')); }
+          out.push({ t: 'pre', txt: cod.join('\n') }); continue;
+        }
+        if ((m = l.match(RE.eq))) {   // equação destacada
+          const fim = m[1] === '$$' ? '$$' : m[1] === '\\[' ? '\\]' : '\\end{' + m[2] + '}';
+          let tex = l.trim().slice(m[1] === '$$' || m[1] === '\\[' ? 2 : 0), depois = '';
+          const achar = t => { const k = t.indexOf(fim); return k < 0 ? null : [t.slice(0, k + (fim[1] === 'e' ? fim.length : 0)), t.slice(k + fim.length)]; };
+          let a = achar(tex);
+          if (!a) { const ls = [tex]; for (i++; i < L.length; i++) { a = achar(L[i]); if (a) { ls.push(a[0]); depois = a[1]; break; } ls.push(L[i]); } tex = ls.join('\n'); }
+          else { tex = a[0]; depois = a[1]; }
+          i++;
+          out.push({ t: 'eq', tex: texDisplay(tex) });
+          if (depois.trim()) out.push({ t: 'p', txt: depois.trim() });
+          continue;
+        }
+        if ((m = l.match(RE.html))) {   // HTML em bloco próprio: vira bloco de código (como os gráficos feitos por programa)
+          const ls = [];
+          if (m[0].endsWith('<!--')) {   // comentário: some
+            while (i < L.length && !L[i].includes('-->')) i++;
+            i++; continue;
+          }
+          const fecha = m[1] && new RegExp('</' + m[1] + '>', 'i');
+          while (i < L.length) {
+            const x = L[i++]; ls.push(x);
+            if (fecha ? fecha.test(x) : i >= L.length || vazia(L[i])) break;
+          }
+          out.push({ t: 'html', txt: ls.join('\n') }); continue;
+        }
+        if ((m = l.match(RE.titulo))) { out.push({ t: 'h', n: m[1].length, txt: m[2] || '' }); i++; continue; }
+        if (RE.regua.test(l)) { out.push({ t: 'pagina' }); i++; continue; }
+        if (RE.citacao.test(l)) {
+          const q = [];
+          while (i < L.length && !vazia(L[i]) && (RE.citacao.test(L[i]) || (q.length && !comecaBloco(L, i)))) q.push(L[i++].replace(RE.citacao, ''));
+          out.push({ t: 'citacao', filhos: blocos(q) }); continue;
+        }
+        if (l.includes('|') && i + 1 < L.length && RE.sepTabela.test(L[i + 1]) && L[i + 1].includes('-')) {
+          const cab = celulas(l), alin = celulas(L[i + 1]).map(c => /^:-+:$/.test(c) ? 'alinha-centro' : /^:/.test(c) ? 'alinha-esq' : /:$/.test(c) ? 'alinha-dir' : '');
+          const ls = [];
+          for (i += 2; i < L.length && !vazia(L[i]) && L[i].includes('|'); i++) ls.push(celulas(L[i]));
+          out.push({ t: 'tabela', cab, alin, linhas: ls }); continue;
+        }
+        if ((m = l.match(RE.item))) { const r = lista(L, i); out.push(r.bloco); i = r.i; continue; }
+        if (/^ {4}/.test(l)) {   // código recuado
+          const cod = [];
+          while (i < L.length && (/^ {4}/.test(L[i]) || (vazia(L[i]) && i + 1 < L.length && /^ {4}/.test(L[i + 1])))) cod.push(L[i++].slice(4));
+          out.push({ t: 'pre', txt: cod.join('\n') }); continue;
+        }
+        // parágrafo (ou título sublinhado com === / ---)
+        const p = [l]; i++;
+        while (i < L.length && !vazia(L[i])) {
+          if (/^ {0,3}=+\s*$/.test(L[i])) { out.push({ t: 'h', n: 1, txt: p.join('\n') }); p.length = 0; i++; break; }
+          if (/^ {0,3}-+\s*$/.test(L[i])) { out.push({ t: 'h', n: 2, txt: p.join('\n') }); p.length = 0; i++; break; }
+          if (comecaBloco(L, i)) break;
+          p.push(L[i++]);
+        }
+        if (p.length) out.push({ t: 'p', txt: p.join('\n') });
+      }
+      return out;
+    }
+    function lista(L, i) {
+      const m0 = L[i].match(RE.item), ord = !!m0[3], itens = [];
+      while (i < L.length) {
+        const m = L[i].match(RE.item);
+        if (!m || !!m[3] !== ord) break;
+        const dentro = Math.min(m[1].length + m[2].length + Math.max(1, Math.min(4, m[4].length)), m[1].length + m[2].length + 4);
+        const ls = [m[5]]; i++;
+        while (i < L.length) {
+          const l = L[i];
+          if (vazia(l)) {
+            let k = i + 1; while (k < L.length && vazia(L[k])) k++;
+            if (k < L.length && L[k].match(/^ */)[0].length >= dentro) { ls.push(''); i++; continue; }
+            break;
+          }
+          const ind = l.match(/^ */)[0].length;
+          if (ind >= dentro) { ls.push(l.slice(dentro)); i++; continue; }
+          if (RE.item.test(l) || comecaBloco(L, i) || vazia(ls[ls.length - 1])) break;
+          ls.push(l.trim()); i++;   // continuação preguiçosa do parágrafo
+        }
+        let tarefa = ls[0].match(/^\[([ xX])\]\s+/);
+        if (tarefa) { avisos.add('listas de tarefas ([ ] e [x]): as caixinhas viraram ☐ e ☑'); ls[0] = (tarefa[1] === ' ' ? '☐ ' : '☑ ') + ls[0].slice(tarefa[0].length); }
+        itens.push(blocos(ls));
+        // pula linhas vazias entre itens da mesma lista
+        let k = i; while (k < L.length && vazia(L[k])) k++;
+        if (k < L.length && RE.item.test(L[k]) && L[k].match(RE.item)[1].length <= m0[1].length + 3 && !!L[k].match(RE.item)[3] === ord) i = k;
+      }
+      return { bloco: { t: 'lista', ord, inicio: m0[3] ? +m0[3] : 1, itens }, i };
+    }
+    // ---- montagem: cada bloco é uma camada ----
+    const H = ['h1', 'h1', 'h2', 'h3', 'h4', 'h4', 'h4'];
+    function htmlLista(b) {
+      if (b.ord && b.inicio !== 1) avisos.add('lista numerada que não começa em 1: começou em 1');
+      const tag = b.ord ? 'ol' : 'ul';
+      // como o editor faz ao recuar um item (Tab): a sublista fica logo depois do item, dentro da lista
+      return '<' + tag + '>' + b.itens.map(filhos => {
+        const txt = [];
+        filhos.forEach(f => {
+          if (f.t === 'lista') return;
+          else if (f.t === 'eq') txt.push('\\[ ' + esc(f.tex) + ' \\]');
+          else if (f.t === 'pre') { txt.push(esc(f.txt).replace(/\n/g, '<br>')); avisos.add('bloco de código dentro de item de lista: entrou como texto do item'); }
+          else if (f.t === 'tabela' || f.t === 'citacao') { txt.push(trecho(f.t === 'tabela' ? [f.cab, ...f.linhas].map(l => l.join(' | ')).join('\n') : f.filhos.map(x => x.txt || '').join('\n'))); avisos.add('tabela ou citação dentro de item de lista: entrou como texto do item'); }
+          else txt.push(trecho(f.txt || ''));
+        });
+        const li = comMarcas('<li class="fragment">' + (txt.join('<br>') || '<br>') + '</li>');   // antes das sublistas: as marcações são deste item
+        return li + filhos.filter(f => f.t === 'lista').map(htmlLista).join('');
+      }).join('') + '</' + tag + '>';
+    }
+    function htmlBloco(b) {
+      switch (b.t) {
+        case 'h': return '<' + H[b.n] + ' class="fragment">' + (trecho(b.txt) || '<br>') + '</' + H[b.n] + '>';
+        case 'p': {
+          const t = trecho(b.txt);
+          return t ? '<p class="fragment">' + t + '</p>' : '';
+        }
+        case 'eq': return '<div class="eq fragment">\\[ ' + esc(b.tex) + ' \\]</div>';
+        case 'pre': return '<pre class="fragment">' + esc(b.txt) + '</pre>';
+        case 'html': return '<div class="linha-objeto fragment"><div class="codigo"><template>\n' + b.txt.replace(/<\/template/gi, '&lt;/template') + '\n</template></div></div>';
+        case 'citacao': return b.filhos.map(f => comMarcas(f.t === 'p' || f.t === 'h' ? '<blockquote class="fragment">' + trecho(f.txt) + '</blockquote>' : htmlBloco(f))).join('\n');
+        case 'lista': return htmlLista(b);
+        case 'tabela': {
+          const n = Math.max(b.cab.length, ...b.linhas.map(l => l.length));
+          const cel = (tag, c, j) => '<' + tag + (b.alin[j] ? ' class="' + b.alin[j] + '"' : '') + '>' + (trecho(c || '') || '<br>') + '</' + tag + '>';
+          const linha = (tag, l) => '<tr>' + Array.from({ length: n }, (_, j) => cel(tag, l[j], j)).join('') + '</tr>';
+          return '<div class="linha-objeto fragment"><table class="tabela"><tbody>' + linha('th', b.cab) + b.linhas.map(l => linha('td', l)).join('') + '</tbody></table></div>';
+        }
+      }
+      return '';
+    }
+    const paginas = [[]];
+    blocos(linhas).forEach(b => {
+      if (b.t === 'pagina') { if (paginas[paginas.length - 1].length) paginas.push([]); return; }
+      if (b.t === 'h' && b.n === 1 && !titulo) titulo = b.txt.replace(/[*_`$\\]/g, '').trim();
+      const h = b.t === 'citacao' ? htmlBloco(b) : comMarcas(htmlBloco(b)); if (h) paginas[paginas.length - 1].push(h);
+    });
+    if (!paginas[paginas.length - 1].length && paginas.length > 1) paginas.pop();
+    const usadas = new Set();
+    const html = paginas.map((pg, k) => {
+      let s = pg.map(h => desfazer(h)).join('\n');
+      if (!s) s = '<p><br></p>';
+      // notas de rodapé no pé da página da chamada
+      const ns = [...s.matchAll(/data-nota="nr-(\d+)"/g)].map(m => +m[1]).filter(n => !usadas.has(n));
+      ns.forEach(n => usadas.add(n));
+      const notasPg = ns.length ? '\n<div class="notas-rodape">' + ns.map(n => '<p class="nota-rodape" id="nr-' + n + '" data-n="' + n + '">' + desfazer(trecho(notas[ordemNotas[n - 1]])) + '</p>').join('') + '</div>' : '';
+      return '<section class="pagina">\n' + s + notasPg + '\n<div class="rodape">' + (k + 1) + '</div>\n</section>';
+    }).join('\n');
+    return { html: '\n' + html + '\n', titulo, avisos: [...avisos] };
+  }
+  Strata.markdown = mdParaStrata;
+
   let mathjaxCarregado;
   function carregarMathJax() {
     if (window.MathJax && window.MathJax.version) return Promise.resolve();
@@ -333,10 +605,26 @@
     mathjaxCarregado = carregarMathJax();
     mathjaxCarregado.catch(() => console.warn('[strata] MathJax não carregou (sem internet?)'));
 
+    let IMPORTADO = null;   // documento que veio de um .md (Importar Markdown)
+    // (o endereço perde o ?novo ao trocar de modo; o nome sugerido ao salvar usa este valor)
+    const NOVO = !LEITOR && new URLSearchParams(location.search).has('novo');
     // Novo documento (?novo): a mesma ferramenta, com uma única página em branco
     if (!LEITOR && new URLSearchParams(location.search).has('novo')) {
       document.querySelector('main.apostila').innerHTML = '<section class="pagina"><p><br></p><div class="rodape">1</div></section>';
       document.title = 'Novo documento';
+      // Importar Markdown (menu ☰ → Novo documento ▸): o .md foi lido na outra aba e passado por aqui
+      if (new URLSearchParams(location.search).has('md')) {
+        let dado = null;
+        try { dado = JSON.parse(localStorage.getItem('strata-importar-md')); localStorage.removeItem('strata-importar-md'); } catch (e) { /* sem acesso */ }
+        if (dado && typeof dado.texto === 'string') {
+          const r = mdParaStrata(dado.texto);
+          document.querySelector('main.apostila').innerHTML = r.html;
+          // os blocos de código (HTML do .md) rodam aqui: o documento original já rodou os dele antes
+          document.querySelectorAll('main.apostila div.codigo').forEach(b => { const e = rodarCodigo(b); if (e) console.warn('[strata] erro num bloco de código:', e); });
+          document.title = r.titulo || dado.nome.replace(/\.(md|markdown|mdown|txt)$/i, '');
+          IMPORTADO = { nome: dado.nome.replace(/\.(md|markdown|mdown|txt)$/i, '') || 'documento', avisos: r.avisos };
+        }
+      }
       // o arquivo novo vai ser salvo em outra pasta: os endereços do Strata viram absolutos
       // (no exemplo eles são relativos, ../strata.js, e não achariam nada a partir de Downloads)
       // (numa pasta do computador, como a do pacote offline, ficam relativos: o arquivo novo é salvo junto)
@@ -1595,7 +1883,7 @@
     async function salvar() {
       const html = gerarHTML(), versao = gerarHTML.versao;
       const salvo = () => comNovaVersao(versao);
-      const nome = new URLSearchParams(location.search).has('novo') ? 'novo_documento.html' : (decodeURIComponent(location.pathname.split('/').pop() || '') || 'apostila.html');
+      const nome = NOVO ? (IMPORTADO ? IMPORTADO.nome : 'novo_documento') + '.html' : (decodeURIComponent(location.pathname.split('/').pop() || '') || 'apostila.html');
       // Dentro de um iframe (por exemplo, no Moodle) o Chrome não deixa abrir o diálogo
       // "Salvar como"; nesse caso o arquivo vai direto para a pasta de downloads.
       const emIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -1618,7 +1906,7 @@
     // O <script>/<link> do Strata viram <script id="strata-js">/<style id="strata-css"> com o código,
     // e entra o MathJax completo (tex-svg-full.js, que não busca extensões na internet).
     const emLinha = t => t.replace(/<\/(script|style)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
-    const nomeBase = () => (new URLSearchParams(location.search).has('novo') ? 'novo_documento' : (decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '') || 'documento')).replace(/-offline$/, '').replace(/-leitor$/, '');
+    const nomeBase = () => (NOVO ? (IMPORTADO ? IMPORTADO.nome : 'novo_documento') : (decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '') || 'documento')).replace(/-offline$/, '').replace(/-leitor$/, '');
     async function salvarOffline(leitor) {
       // na versão para leitores, a cópia offline também é para leitores
       if (LEITOR) leitor = true;
@@ -1644,7 +1932,7 @@
     }
     $('mi-offline').onclick = () => salvarOffline(false);
     $('mi-offline-leitor').onclick = () => salvarOffline(true);
-    if (!LEITOR) $('mi-offline').querySelector('.mi-txt').textContent = 'Exportar para usar offline (autor)';
+    if (!LEITOR) $('mi-offline').querySelector('.mi-txt').textContent = 'Para usar offline (autor)';
     $('mi-editor').onclick = () => window.open(location.pathname + '?autor&editar' + location.hash, '_blank');
     // versão para leitores: o mesmo documento, marcado para abrir sem o editor
     $('mi-leitores').onclick = async () => {
@@ -1658,7 +1946,22 @@
       } catch (e) { if (e.name !== 'AbortError') { baixar(html, nome); avisar('Versão para leitores baixada ✓'); } }
     };
     $('b-salvar').onclick = salvar;
-    $('b-novo').onclick = () => window.open(location.pathname + '?novo', '_blank');
+    $('mi-novo').onclick = () => window.open(location.pathname + '?novo', '_blank');
+    // Salvar como: sempre pergunta o nome e a pasta (mesmo sem alterações); depois, Ctrl+S grava nesse arquivo
+    $('mi-salvar-como').onclick = async () => {
+      const antes = ED.handle; ED.handle = null;
+      await salvar();
+      if (!ED.handle) ED.handle = antes;   // cancelado (ou baixado): continua gravando onde gravava
+    };
+    // Importar Markdown: o .md vira um documento novo, numa nova aba (como o Novo documento)
+    $('mi-importar-md').onclick = () => { $('mi-importar-md-arquivo').value = ''; $('mi-importar-md-arquivo').click(); };
+    $('mi-importar-md-arquivo').onchange = async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const texto = await f.text();
+      try { localStorage.setItem('strata-importar-md', JSON.stringify({ nome: f.name, texto })); }
+      catch (err) { avisar('Não deu para importar: o arquivo é grande demais', 4000); return; }
+      window.open(location.pathname + '?novo&md', '_blank');
+    };
     $('b-salvar').addEventListener('mousedown', e => e.preventDefault());
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !LEITOR && (ED.sujo || document.body.classList.contains('editando'))) { e.preventDefault(); salvar(); }
@@ -1680,11 +1983,12 @@
     const EMB_MARCADOR = '<svg viewBox="19.75 13.6 56 56" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M 73.4,41.2 C 73.4,40.1 72.5,39.2 71.4,39.2 C 70.7,39.2 70.0,39.5 69.4,40.1 L 58.4,51.5 C 57.1,52.8 55.2,52.8 53.9,51.5 L 40.9,38.3 C 39.5,36.9 39.5,35.6 40.9,34.2 L 53.1,22.1 C 54.3,20.9 53.7,19.0 51.9,19.0 C 51.2,19.0 50.6,19.3 50.1,19.8 L 37.0,32.9 C 35.4,34.5 35.2,36.7 36.3,38.5 L 23.3,51.5 C 22.5,52.2 22.1,53.2 22.1,54.3 L 22.1,61.7 C 22.1,63.1 23.2,64.2 24.6,64.2 L 46.2,64.2 C 47.2,64.2 48.2,63.8 48.9,63.1 L 55.1,56.9 C 56.1,55.9 57.2,55.3 58.8,55.3 C 60.1,55.3 61.2,54.8 62.1,53.9 L 72.7,43.3 C 73.3,42.7 73.5,42.0 73.4,41.2 Z M 39.3,41.7 L 51.0,53.7 C 51.5,54.2 51.5,55.1 51.0,55.6 L 47.4,59.2 C 46.9,59.7 46.3,60.0 45.6,60.0 L 27.7,60.0 C 27.0,60.0 26.5,59.5 26.5,58.7 L 26.5,55.5 C 26.5,55.0 26.7,54.6 27.1,54.2 L 37.6,43.1 C 38.1,42.6 38.8,41.9 39.3,41.7 Z"/></svg>';
     const EMB_PENA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8L7 10.4a5.8 5.8 0 0 0 .4 6.1 4.6 4.6 0 0 1 1 2h7.2a4.6 4.6 0 0 1 1-2 5.8 5.8 0 0 0 .4-6.1z" stroke-linejoin="round"/><path d="M12 2.4v7.3"/><circle cx="12" cy="11.6" r="1.7"/><rect x="6.6" y="18.5" width="10.8" height="3.6" rx="1.8"/></svg>';
     const emblema = svg => '<span class="emblema">' + svg + '</span>';
-    const MK_PADRAO = { destaque: 'amarelo', risca: 'vermelho', 'cancela-cima': 'vermelho', 'cancela-baixo': 'vermelho', circula: 'azul', caixa: 'laranja', seta: 'vermelho', liga: 'rosa', check: 'verde', texto: 'vermelho' };
+    const MK_PADRAO = { destaque: 'amarelo', risca: 'vermelho', tachado: 'vermelho', 'cancela-cima': 'vermelho', 'cancela-baixo': 'vermelho', circula: 'azul', caixa: 'laranja', seta: 'vermelho', liga: 'rosa', check: 'verde', texto: 'vermelho' };
     // ícones dos tipos (botões do painel e âncoras das marcações no modo edição)
     const MK_ICONES = {
       destaque: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21.5h10" stroke="#f0c000" stroke-width="3.2"/><path d="M14.2 3.6l6.2 6.2-8.3 8.3-6.2-6.2z"/><path d="M5.9 11.9l-1.6 4.4 3.4 3.4 4.4-1.6"/><path d="M8.8 9.3l6 6"/></svg>',
       risca: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="18.5" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="18" fill="currentColor" stroke="none">x</text><text x="13" y="10.5" font-family="Times New Roman, serif" font-weight="bold" font-size="11" fill="currentColor" stroke="none">2</text><path d="M6 21L17 3" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"/></svg>',
+      tachado: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Times New Roman, serif" font-size="13" fill="currentColor" stroke="none">abc</text><path d="M1.5 12.5h21" stroke="#e01010" stroke-width="2.2" stroke-opacity=".55"/></svg>',
       'cancela-cima': '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="1.5" y="21" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="15" fill="currentColor" stroke="none">x</text><path d="M2.5 21.5L15 7.5M15 7.5l-4.6 1.2M15 7.5l-.9 4.7" stroke="#e01010" stroke-width="1.9"/><text x="15.5" y="8.5" font-family="Times New Roman, serif" font-size="9.5" fill="#e01010" stroke="none">0</text></svg>',
       'cancela-baixo': '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="1.5" y="15" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="15" fill="currentColor" stroke="none">x</text><path d="M2.5 3.5L15 17.5M15 17.5l-.9-4.7M15 17.5l-4.6-1.2" stroke="#e01010" stroke-width="1.9"/><text x="15.5" y="23" font-family="Times New Roman, serif" font-size="9.5" fill="#e01010" stroke="none">0</text></svg>',
       circula: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>',
@@ -1698,7 +2002,7 @@
     // tipos com texto (campo da barra): o texto da marca; as setas do risco começam com 0, como o \\cancelto
     const COM_TEXTO = t => t === 'texto' || t === 'cancela-cima' || t === 'cancela-baixo';
     const chaveTexto = t => t === 'texto' ? 'texto' : 'cancela';
-    const RISCOS = ['risca', 'cancela-cima', 'cancela-baixo'];
+    const RISCOS = ['risca', 'tachado', 'cancela-cima', 'cancela-baixo'];
     const SVGNS = 'http://www.w3.org/2000/svg';
     const DS = { rascunho: null, existente: null, range: null, bloco: null, ferr: 'livre', cor: 'vermelho', esp: '2.6', vivo: null, desfeitos: [] };   // desenho em edição
     let CAMADA_SEL = null;   // camada selecionada pela âncora (modo edição)
@@ -1923,6 +2227,7 @@
         moldura(c);
         if (tipo === 'destaque') svgEl('rect', { x: c.x - 2, y: c.y, width: c.w + 4, height: c.h, rx: 3, class: 'pinta' + a, fill: cor }, s);
         else if (tipo === 'risca') traco(s, `M${c.x + 1},${c.y + c.h - 3} L${dir - 1},${c.y + 3}`);
+        else if (tipo === 'tachado') traco(s, `M${c.x},${(cy + c.h * .06).toFixed(1)} L${dir},${(cy + c.h * .06).toFixed(1)}`);   // risco horizontal, como o ~~texto~~ do Markdown
         else if (tipo === 'circula') svgEl('ellipse', { cx: c.x + c.w / 2, cy, rx: c.w / 2 + 8, ry: c.h / 2 + 5, class: 'traco' + a, stroke: cor, pathLength: 1 }, s);
         else if (tipo === 'caixa') svgEl('rect', { x: c.x - 4, y: c.y - 2, width: c.w + 8, height: c.h + 4, rx: 2, class: 'traco' + a, stroke: cor, pathLength: 1 }, s);
         else if (tipo === 'seta') { traco(s, `M${dir + 50},${cy} L${dir + 8},${cy}`); ponta(s, dir + 8, cy, Math.PI); }
@@ -3875,13 +4180,26 @@
     // negrito, itálico, remover formatação
     $('b-negrito').onclick = () => { document.execCommand('bold'); mostrarFormatos(); };
     $('b-italico').onclick = () => { document.execCommand('italic'); mostrarFormatos(); };
+    // código no meio da linha (como o `...` do Markdown): <code>, em fonte de máquina de escrever
+    $('b-cod-linha').onclick = () => {
+      const r = faixaAtual(); if (!r) return avisar('Selecione o texto');
+      const no = noDe(r.commonAncestorContainer), cod = no && no.closest('section.pagina code');
+      if (cod) return depoisDe(() => cod.replaceWith(...cod.childNodes));   // já é código: volta a texto
+      if (r.collapsed) return avisar('Selecione o texto');
+      if (no && no.closest('pre, mjx-container')) return avisar(no.closest('pre') ? 'O pré-formatado já está em fonte de código' : 'Selecione texto, fora das fórmulas');
+      depoisDe(() => {
+        const c = document.createElement('code'); c.append(r.extractContents());
+        c.querySelectorAll('code').forEach(x => x.replaceWith(...x.childNodes));
+        r.insertNode(c);
+      });
+    };
     $('b-limpar').onclick = () => {
       const r = faixaAtual(); if (!r || r.collapsed) return avisar('Selecione o texto');
       document.execCommand('removeFormat');
       const r2 = faixaAtual(); if (!r2) return;
       // cores do texto (span.cor-*, .rotulo) e negrito/itálico que sobraram dentro da seleção
       depoisDe(() => {
-        [...document.querySelectorAll('section.pagina span[class], section.pagina b, section.pagina strong, section.pagina i, section.pagina em')].forEach(e => {
+        [...document.querySelectorAll('section.pagina span[class], section.pagina b, section.pagina strong, section.pagina i, section.pagina em, section.pagina code')].forEach(e => {
           if (!r2.intersectsNode(e) || e.closest('mjx-container, .tinta-html')) return;
           if (e.matches('span') && !([...e.classList].every(k => /^cor-|^rotulo$/.test(k)))) return;
           if (e.matches('span.eq-cor')) return;
@@ -4330,7 +4648,7 @@
     let colarPuro = false;
     document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'v') { colarPuro = true; setTimeout(() => { colarPuro = false; }, 400); } }, true);
     const COLAR_TAGS = { P: 'p', DIV: 'p', H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h4', H5: 'h4', H6: 'h4', UL: 'ul', OL: 'ol', LI: 'li', BR: 'br', B: 'b', STRONG: 'b', I: 'i', EM: 'i', A: 'a',
-      SUP: 'sup', SUB: 'sub', TABLE: 'table', TBODY: 'tbody', THEAD: 'tbody', TR: 'tr', TD: 'td', TH: 'th', BLOCKQUOTE: 'blockquote', PRE: 'pre', IMG: 'img' };
+      SUP: 'sup', SUB: 'sub', TABLE: 'table', TBODY: 'tbody', THEAD: 'tbody', TR: 'tr', TD: 'td', TH: 'th', BLOCKQUOTE: 'blockquote', PRE: 'pre', IMG: 'img', CODE: 'code' };
     function limparColado(html) {
       const t = document.createElement('template'); t.innerHTML = html;
       const tex = [];
@@ -4348,6 +4666,7 @@
           const st = n.getAttribute('style') || '';
           let tag = COLAR_TAGS[n.tagName];
           if (!tag && n.tagName === 'SPAN') { if (/font-weight:\s*(bold|[6-9]00)/.test(st)) tag = 'b'; else if (/font-style:\s*italic/.test(st)) tag = 'i'; }
+          if (tag === 'code' && n.closest('pre')) tag = null;   // o código do bloco pré-formatado é o próprio pre
           if (tag === 'b' && /font-weight:\s*(normal|[1-4]00)/.test(st)) tag = null;   // Google Docs: <b style="font-weight:normal">
           if (!tag) { limpar(n, para); continue; }
           const e = document.createElement(tag);
@@ -4357,7 +4676,7 @@
           if ((tag === 'td' || tag === 'th') && n.getAttribute('colspan')) e.setAttribute('colspan', n.getAttribute('colspan'));
           if ((tag === 'td' || tag === 'th') && n.getAttribute('rowspan')) e.setAttribute('rowspan', n.getAttribute('rowspan'));
           limpar(n, e);
-          if (/^(b|i|a|sup|sub)$/.test(tag) && !e.textContent.trim() && !e.querySelector('img, .colar-tex')) { e.childNodes.length && para.append(...e.childNodes); continue; }
+          if (/^(b|i|a|sup|sub|code)$/.test(tag) && !e.textContent.trim() && !e.querySelector('img, .colar-tex')) { e.childNodes.length && para.append(...e.childNodes); continue; }
           para.append(e);
         }
       };
@@ -4536,6 +4855,7 @@
       let q = (k) => { try { return document.queryCommandState(k); } catch (e) { return false; } };
       $('b-negrito').classList.toggle('ativo-fmt', !!r && q('bold'));
       $('b-italico').classList.toggle('ativo-fmt', !!r && q('italic'));
+      $('b-cod-linha').classList.toggle('ativo-fmt', !!r && !!(noDe(r.startContainer) || { closest: () => null }).closest('section.pagina code'));
       document.querySelectorAll('#barra [data-alinha]').forEach(x => x.classList.toggle('ativo-fmt', tcel ? tcel.classList.contains(x.dataset.alinha) : !!b && (b.classList.contains(x.dataset.alinha) || (x.dataset.alinha === 'alinha-esq' && b.matches('div.eq.passo')))));
       $('b-colunas').classList.toggle('ativo-fmt', !!(b || tcel) && !!(b || tcel).closest('.duas-colunas'));
       const tab = tcel && tcel.closest('table'), pos = tab ? (tab.classList.contains('tab-esq') ? 'esq' : tab.classList.contains('tab-dir') ? 'dir' : 'centro') : '';
@@ -5638,11 +5958,19 @@
       if (e.key === 'Escape') { e.stopPropagation(); fecharMacros(); }
       else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); aplicarMacros(); }
     });
-    const fecharMenu = () => { $('menu-strata').hidden = true; $('b-menu').setAttribute('aria-expanded', 'false'); };
+    const fecharSubs = () => document.querySelectorAll('#menu-strata .mi-sub').forEach(x => { x.classList.remove('aberto'); x.querySelector('.mi-sub-b').setAttribute('aria-expanded', 'false'); });
+    const fecharMenu = () => { $('menu-strata').hidden = true; $('b-menu').setAttribute('aria-expanded', 'false'); fecharSubs(); };
     $('b-menu').onclick = e => { e.stopPropagation(); const abrir = $('menu-strata').hidden; $('menu-strata').hidden = !abrir; $('b-menu').setAttribute('aria-expanded', String(abrir)); };
     document.addEventListener('click', e => { if (!e.target.closest('.menu-strata')) fecharMenu(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenu(); });
-    $('menu-strata').addEventListener('click', fecharMenu);
+    // submenus (Novo documento ▸, Exportar ▸): abrem ao pairar ou com um clique, à esquerda do menu
+    $('menu-strata').addEventListener('click', e => {
+      const sb = e.target.closest('.mi-sub-b');
+      if (!sb) return fecharMenu();
+      e.stopPropagation();
+      const sub = sb.parentElement, abrir = !sub.classList.contains('aberto');
+      fecharSubs(); sub.classList.toggle('aberto', abrir); sb.setAttribute('aria-expanded', String(abrir));
+    });
     ['b-tema', 'b-menu'].forEach(id => $(id).addEventListener('mousedown', e => e.preventDefault()));
 
     // ---------- comentários das camadas ----------
@@ -5698,7 +6026,7 @@
       const r = sec.querySelector(':scope > .rodape'), n = r && r.textContent.trim();
       return n || String([...document.querySelectorAll('.apostila section.pagina')].indexOf(sec) + 1);
     }
-    const NOMES_SOBRE = { destaque: 'destaque', risca: 'risco', 'cancela-cima': 'risco com seta', 'cancela-baixo': 'risco com seta', circula: 'círculo', caixa: 'retângulo', seta: 'seta', liga: 'ligação', check: 'check', texto: 'texto', desenho: 'desenho' };
+    const NOMES_SOBRE = { destaque: 'destaque', risca: 'risco', tachado: 'riscado', 'cancela-cima': 'risco com seta', 'cancela-baixo': 'risco com seta', circula: 'círculo', caixa: 'retângulo', seta: 'seta', liga: 'ligação', check: 'check', texto: 'texto', desenho: 'desenho' };
     function descDe(k, ps) {
       if (!k) return 'documento todo';
       const p = (ps || comPassos())[k - 1]; if (!p) return '';
@@ -6294,6 +6622,13 @@
     if (MODO_AULA) mudarModo('aula', true);
     else if (!LEITOR && (new URLSearchParams(location.search).has('editar') || new URLSearchParams(location.search).has('novo'))) mudarModo('edicao', true);
     else mudarModo('leitura', true);
+    // documento importado de um .md: ainda não foi salvo; avisa o que não tinha equivalente no Strata
+    if (IMPORTADO) {
+      sujo(true);
+      const av = IMPORTADO.avisos;
+      setTimeout(() => avisar(av.length ? 'Markdown importado. Sem equivalente no Strata: ' + av.join('; ') + '.' : 'Markdown importado: uma camada por parágrafo. Salve para guardar o arquivo.', av.length ? 15000 : 5000), 600);
+      if (av.length) console.info('[strata] importar Markdown:\n- ' + av.join('\n- '));
+    }
 
     mathjaxCarregado.then(() => MathJax.startup.promise).then(() => MathJax.typesetPromise()).then(guardarTex).then(montarSumario).then(() => desenharMarcas()).then(() => setTimeout(oferecerRascunho, 300));
   }

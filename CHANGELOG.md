@@ -7,6 +7,23 @@
   fica, na cor e no tamanho dele; Enter ou clicar fora conclui, Esc desfaz. Clicar numa marcação com
   texto (ou, no desenho, num texto da camada com a ferramenta Texto, ou duplo clique com Selecionar)
   reabre a caixa. Texto vazio apaga a marcação de texto e o texto do desenho; a seta fica sem texto.
+- Menu ☰ com submenus. **Novo documento ▸** (o antigo botão Novo documento sai da barra):
+  Documento em branco, **Importar Markdown…** e **Skill para agentes de IA** (link para a seção do
+  site). **Salvar como…** no menu principal (grava num arquivo novo, mesmo sem alterações; depois o
+  Ctrl+S grava nele). **Exportar ▸**: Versão para leitores, Para usar offline (autor e leitores), PDF e a opção
+  Quebra de página automática no PDF.
+- Importar Markdown: um `.md` vira, numa nova aba, um documento com os elementos do editor
+  (títulos, parágrafos, listas, citações, pré-formatado, tabelas, links, imagens por link, notas de
+  rodapé e fórmulas `$...$`/`$$...$$`), uma camada por bloco; `---` sozinho quebra a página;
+  `~~riscado~~` vira a marcação Riscado; HTML em bloco próprio vira bloco de código. O que não tem
+  equivalente entra como texto, com um aviso.
+- Formato **Código** no combo de formatação (ao lado de negrito e itálico): `<code>`, código no meio
+  da linha em fonte de máquina de escrever; clique de novo para tirar. Colar da web mantém o `<code>`, e
+  o `` `...` `` do Markdown vira Código.
+- Marcações: Riscado (texto tachado) no combo do Risco, um risco horizontal no meio do termo.
+- Na edição, a barra lateral da citação fica cinza (laranja, parecia uma âncora de camada).
+- Correção: o documento novo (e o importado) sugeria, ao salvar, o nome do documento de onde saiu.
+
 - Barra de edição em telas pequenas: quando não cabe numa linha, os grupos de botões (entre os
   separadores) se contraem um a um até caber, cada um num só botão com um botão estreito ao lado
   para expandir. Os três primeiros grupos ficam com o botão da esquerda, o de inserir com o da
