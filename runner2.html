@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>bench</title>
+<pre id="res" style="white-space:pre-wrap;font:12px monospace;position:relative;z-index:2;background:#fff;margin:0">rodando</pre>
+<script>
+const nomes=['edolcc-velho','edolcc-novo','ex3-velho','ex3-novo'], res=document.getElementById('res');
+(async()=>{ let txt='';
+ for(const n of nomes){ const f=document.createElement('iframe'); f.style.cssText='position:fixed;left:0;top:0;width:1400px;height:900px;border:0;z-index:1';
+  f.src=n+'.html?editar'; document.body.append(f); const t0=Date.now(); let fim=null;
+  while(Date.now()-t0<170000){ await new Promise(r=>setTimeout(r,1000)); try{ fim=f.contentWindow.__FIM; }catch(e){} if(fim) break; }
+  if(!fim){ try{ const o=f.contentDocument.getElementById('bench-out'); fim='TEMPO ESGOTADO: '+(o?o.textContent:'sem bench-out')+' | classes body: '+f.contentDocument.body.className; }catch(e){ fim='TEMPO ESGOTADO '+e; } }
+  f.remove(); txt+='== '+n+' ==\n'+fim+'\n'; res.textContent=txt+'(seguindo)'; await new Promise(r=>setTimeout(r,1500)); }
+ res.textContent=txt+'TUDO PRONTO'; })();
+</script>
