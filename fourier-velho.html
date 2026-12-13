@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séries de Fourier</title>
+<!--
+  Apostila feita com o Strata.viz (github.com/fabiolimath/Strata.viz), na
+  versão para leitores (data-strata="leitor"): só os modos leitura e
+  apresentação. Para editar, menu ☰ → Abrir no editor (nova aba), ou ?autor
+  no endereço. As convenções do HTML estão no README do Strata. As macros do
+  Preambulo (github.com/fabiolimath/Preambulo, fol-MathJax.sty) vão no bloco
+  text/x-tex-macros abaixo.
+-->
+<link rel="stylesheet" href="https://raw.githack.com/fabiolimath/strata.viz/ce67482e5fba17cfbb1865186f6a5fa4a5f0b918/strata.css">
+<script>// mede o tempo de JavaScript gasto nos callbacks da página (eventos, timers, rAF, observers)
+(function () {
+  const B = window.__B = { ocupado: 0, prof: 0, erros: [], porTipo: {} };
+  const agora = () => performance.now();
+  function embrulhar(f, tipo) {
+    if (typeof f !== 'function') return f;
+    return function () {
+      if (B.prof) return f.apply(this, arguments);
+      B.prof++; const t = agora();
+      try { return f.apply(this, arguments); }
+      finally { const d = agora() - t; B.ocupado += d; B.porTipo[tipo] = (B.porTipo[tipo] || 0) + d; B.prof--; }
+    };
+  }
+  const mapa = new WeakMap();
+  const add = EventTarget.prototype.addEventListener, rem = EventTarget.prototype.removeEventListener;
+  EventTarget.prototype.addEventListener = function (t, f, o) {
+    if (typeof f !== 'function') return add.call(this, t, f, o);
+    let w = mapa.get(f); if (!w) { w = embrulhar(f, 'ev:' + t); mapa.set(f, w); }
+    return add.call(this, t, w, o);
+  };
+  EventTarget.prototype.removeEventListener = function (t, f, o) { return rem.call(this, t, (f && mapa.get(f)) || f, o); };
+  B.st = window.setTimeout.bind(window); B.raf = window.requestAnimationFrame.bind(window);
+  window.setTimeout = (f, ms, ...a) => B.st(embrulhar(f, 'timeout'), ms, ...a);
+  window.setInterval = ((si) => (f, ms, ...a) => si(embrulhar(f, 'interval'), ms, ...a))(window.setInterval.bind(window));
+  window.requestAnimationFrame = f => B.raf(embrulhar(f, 'raf'));
+  if (window.requestIdleCallback) window.requestIdleCallback = ((ric) => (f, o) => ric(embrulhar(f, 'idle'), o))(window.requestIdleCallback.bind(window));
+  for (const nome of ['MutationObserver', 'ResizeObserver', 'IntersectionObserver']) {
+    const C = window[nome]; if (!C) continue;
+    window[nome] = class extends C { constructor(f, o) { super(embrulhar(f, 'obs:' + nome), o); } };
+  }
+  addEventListener('error', e => B.erros.push(String(e.message)));
+  addEventListener('unhandledrejection', e => B.erros.push('promise: ' + String(e.reason && e.reason.message || e.reason)));
+  const ce = console.error; console.error = function () { B.erros.push('console: ' + [...arguments].join(' ')); return ce.apply(this, arguments); };
+})();
+</script>
+<script src="https://raw.githack.com/fabiolimath/strata.viz/ce67482e5fba17cfbb1865186f6a5fa4a5f0b918/strata.js"></script>
+<script type="text/x-tex-macros">
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%     Comandos para modo Matemático     %%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\mt}[1]{{\:\mbox{#1}}\:}	% Texto no modo math
+
+% \pm redefinido: "mais ou menos" em que o + não encosta no - (como no \pm
+% original): o - é a linha do \underline, um pouco abaixo do +, e o \vcenter
+% centraliza o conjunto na altura do + e do - à volta. Esta forma do \vcenter
+% é a do MathJax; o fol-LaTeX.sty a redefine para o LaTeX.
+% \Pm é sinônimo, para textos antigos.
+\renewcommand{\pm}{\mathbin{\vcenter{\mkern1mu\underline{\mkern-1mu+\mkern-1mu}\mkern1mu}}}
+\newcommand{\Pm}{\pm}
+
+%%%%%%% Forçar \displaystyle dentro do \frac
+ % By Mico at https://tex.stackexchange.com/questions/173899/fractions-with-large-elements
+\newcommand{\ddfrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}
+\newcommand{\ffrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}	% Igual ao \ddfrac
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%        Funções    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\md}[1]{\mathop{\overline{\!#1}\,}\nolimits}	% Média
+
+\newcommand{\sen}{\operatorname{sen}}		% Função Seno
+\newcommand{\tg}{\operatorname{tg}}			% Função Tangente
+\newcommand{\s}{\sen}						% Versão curta para seno
+\newcommand{\q}{\cos}						% Versão curta para cosseno
+\newcommand{\senh}{\operatorname{senh}}		% Função seno hiperbólico
+\newcommand{\cotg}{\operatorname{cotg}}		% Função cotangente
+\newcommand{\arctg}{\operatorname{arc\,tg}}	% Função arco tangente
+\newcommand{\arcsen}{\operatorname{arc\,sen}}	% Função arco seno
+
+\newcommand{\ee}{\operatorname{e}}		% Função exponencial
+\newcommand{\ii}{\mathbf{i}}			% Número imaginário, sem o itálico do modo math
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Setas %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\Lo}{\longrightarrow}		% Seta para direita longa (usado em def. funções)
+\newcommand{\sss}{\Leftrightarrow}		% Seta de se e somente se (ou equivalente)
+\newcommand{\SSS}{\Longleftrightarrow}	% Seta Longa de se e somente se (ou equivalente)
+\newcommand{\imp}{\ \Rightarrow\ \ }	% Seta de se ... então (ou implica em)
+\newcommand{\Imp}{\quad\Rightarrow\quad}	% Seta de Implicação com espaços
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% Conjuntos %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\vazio}{\varnothing}		% Conjunto Vazio (mais bacana e mais usual)
+\newcommand{\menosconj}{\smallsetminus}	% Menos para conjuntos (mais bacana)
+% \leq e \geq (e os sinônimos \le e \ge) redefinidos com o traço inclinado.
+% \Leq e \Geq são sinônimos, para textos antigos.
+\renewcommand{\leq}{\leqslant}			% Menor ou Igual (mais bacana)
+\renewcommand{\geq}{\geqslant}			% Maior ou Igual (mais bacana)
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\newcommand{\Leq}{\leq}
+\newcommand{\Geq}{\geq}
+
+\newcommand{\scC}{\mathscr{C}}	% script - C - Conjunto das Funções Contínuas
+\renewcommand{\L}{\mathcal{L}}	% Call   - L - Transformada de Laplace
+\newcommand{\bbC}{\mathbb{C}}	% Duplo  - C - Numeros Complexos
+\newcommand{\bbR}{\mathbb{R}}	% Duplo  - R - Numeros Reais
+\newcommand{\bbZ}{\mathbb{Z}}	% Duplo  - Z - Numeros Inteiros
+\newcommand{\bbN}{\mathbb{N}}	% Duplo  - N - Numeros Naturais
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%   Cores em modo matemático   %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Os nomes do xcolor e do CSS (usado pelo MathJax) nem sempre dão a mesma
+% cor. Estas definições repetem os valores do xcolor, para que o MathJax
+% mostre as mesmas cores do PDF (no LaTeX não mudam nada).
+\definecolor{brown}{rgb}{0.75,0.5,0.25}
+\definecolor{orange}{rgb}{1,0.5,0}
+\definecolor{purple}{rgb}{0.75,0,0.25}
+\definecolor{violet}{rgb}{0.5,0,0.5}
+\definecolor{lightgray}{rgb}{0.75,0.75,0.75}
+
+\newcommand{\red}[1]{{\textcolor{red}{#1}}}           % Vermelho
+\newcommand{\blue}[1]{{\textcolor{blue}{#1}}}         % Azul
+\newcommand{\cyan}[1]{{\textcolor{cyan}{#1}}}         % Azul claro
+\newcommand{\green}[1]{{\textcolor{teal}{#1}}}        % Verde azulado
+\newcommand{\olive}[1]{{\textcolor{olive}{#1}}}       % Verde escuro
+\newcommand{\orange}[1]{{\textcolor{orange}{#1}}}     % Laranja
+\newcommand{\magenta}[1]{{\textcolor{magenta}{#1}}}   % vermelho-rosado
+\newcommand{\brown}[1]{{\textcolor{brown}{#1}}}       % Marron
+\newcommand{\gray}[1]{{\textcolor{gray}{#1}}}         % Cinza
+\newcommand{\lgray}[1]{{\textcolor{lightgray}{#1}}}   % Cinza claro
+\newcommand{\purple}[1]{{\textcolor{purple}{#1}}}     % Roxo (parece vermelho escuro)
+\newcommand{\violet}[1]{{\textcolor{violet}{#1}}}     % Violeta (parece roxo)
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%             Cálculo         %%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\dd}[1]{\frac{d}{d #1}}					% Derivada escalar
+\newcommand{\pp}[1][x]{\frac{\partial}{\partial #1}}	% Derivada parcial (padrão: x)
+\newcommand{\Int}{\int\limits}						% Integral com Domínio escrito abaixo
+\newcommand{\II}{\iint\limits}						% Integral Dupla com Domínio escrito abaixo
+\newcommand{\III}{\iiint\limits}					% Integral Tripla com Domínio escrito abaixo
+
+% Seta vermelha cortando a expressão e apontando para o valor dela, por
+% padrão 0. Ex.: \zer{\cos(2\theta)}   \zer[1]{\frac{x^2}{x^2}}
+% A seta sobe da esquerda para a direita (é o \cancelto do pacote cancel).
+% As versões antigas, em TikZ (seta descendo, cor e tamanho opcionais), são
+% \Zer e \Zerup, no fol-LaTeX.sty.
+\newcommand{\zer}[2][0]{\textcolor{red}{\cancelto{\scriptstyle #1}{\textcolor{black}{#2}}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%     CÁLCULO VETORIAL    %%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Vetores Canônicos
+\newcommand{\ci}{\boldsymbol{\stackrel{\rightarrow}{i}}}
+\newcommand{\cj}{\boldsymbol{\stackrel{\rightarrow}{j}}}
+\newcommand{\ck}{\boldsymbol{\stackrel{\rightarrow}{k}}}
+
+\newcommand{\bbi}{\boldsymbol{\:i}}
+\newcommand{\bbj}{\boldsymbol{\:j}}
+\newcommand{\bbk}{\boldsymbol{\:k}}
+
+
+% Vetor por extenso. Ex.: \lv{1, 2, 3}
+\newcommand{\lv}[1]{\left\langle #1 \right\rangle}
+
+\newcommand{\vt}[1]{\stackrel{\rightarrow}{#1}}						% Vetor
+\newcommand{\Vt}[1]{\stackrel{\longrightarrow}{#1}}					% Vetor com seta maior, para segmentos.
+\newcommand{\rt}[2][r]{\vt{#1}\!\!\!_{(#2)}}				% Função vetorial. Ex.: \rt{t} = r(t), \rt[F]{t} = F(t)
+\newcommand{\esc}[2]{\vt{#1}\cdot\vt{#2}}							% Produto Interno ou Escalar
+\newcommand{\vet}[2]{\,\vt{#1} \!\!\times\! \vt{#2}}				% Produto Vetorial
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}						% Módulo do vetor
+\newcommand{\curl}[1]{\nabla \times \vt{#1}}						% Rotacional
+\newcommand{\dr}{\!\cdot \, d \! \stackrel{\rightarrow}{r}\,}		% Diferencial Vetorial de linha dr
+\newcommand{\dvt}[1]{\, \cdot \, \stackrel{}{d} \stackrel{\rightarrow}{#1}}	% Diferencial Vetorial personalizável
+\newcommand{\dS}{\cdot\stackrel{}{d} \stackrel{\rightarrow}{S}\,}	% Diferencial Vetorial de superfície dS
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%              Ambientes      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Bloco de equações com Chave à esquerda
+% Deve ser chamado dentro do modo matemático
+% Opção padrão: até 9 colunas alinhadas à esquerda
+\newenvironment{ea}[1][lllllllll]{\left\{\begin{array}{#1}}{\end{array}\right.}
+
+\newcommand{\Det}[1]{\left|\begin{array}{cccccccc} #1 \end{array}\right|}
+\newcommand{\Mat}[1]{\left(\begin{array}{cccccccc} #1 \end{array}\right)}
+\newcommand{\Sis}[1]{\left\{\begin{array}{rrrrrrr} #1 \end{array}\right.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+</script>
+</head>
+<body>
+<main class="apostila" data-versao="17byp89xxyk">
+
+<!-- =============================== PÁGINA 1 =============================== -->
+<section class="pagina">
+  <h1>10.1 - Séries de Fourier</h1>
+  <p class="subtitulo">A ferramenta matemática</p>
+  <h2>1. Motivação</h2>
+  <p class="fragment">Até agora, quando resolvemos EDOs lineares não homogêneas, a força externa&nbsp;(a parte não homogênea) era quase sempre um polinômio, uma exponencial, um seno ou um cosseno. Para esses casos, o método dos coeficientes a determinar resolve o problema rapidamente. Mas, em muitas aplicações, a força externa&nbsp;é <span class="rotulo">periódica</span>&nbsp;sem ser uma senoide: uma onda quadrada, uma onda triangular, um dente de serra, um pulso que se repete. Como tratar esses casos?</p>
+  <p class="fragment">A ideia, devida a Joseph Fourier (1807), é escrever uma função periódica qualquer como uma <span class="rotulo">soma de senos e cossenos</span>. Se a EDO é linear, o princípio da linearidade nos permite resolver a equação para cada seno e cada cosseno separadamente e, no final, somar as respostas. Ou seja, trocamos um problema difícil por infinitos problemas fáceis, que já sabemos resolver.</p>
+  <h2 class="fragment">2. A série de Fourier</h2>
+  <aside class="nota fragment">*: O livro usa \(x\) como variável inde- pendente nesse capítulo. Nas aplica- ções a EDOs, voltaremos a usar \(t\).</aside>
+  <p class="fragment">Seja \(f\) uma função periódica de período \(2L\), isto é, \(f(x+2L) = f(x)\) para todo \(x\). Sua <span class="rotulo">série de Fourier</span> é</p>
+  <div class="eq fragment caixa">\[ f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left[ a_n\cos\frac{n\pi x}{L} + b_n\sen\frac{n\pi x}{L} \right]. \]</div>
+  <p class="fragment">Note que cada termo \(\cos(n\pi x/L)\) e \(\sen(n\pi x/L)\) também têm período \(2L\) (na verdade, período \(2L/n\)), de modo que a soma inteira se repete a cada \(2L\), como \(f(x)\). O termo de ordem \(n\) é chamado de <span class="rotulo">\(n\)-ésimo harmônico</span>, e sua frequência é \(n\pi/L\). O primeiro harmônico (\(n = 1\)) é a <span class="rotulo">fundamental</span>.</p>
+  <p class="fragment">Restam duas perguntas: como calcular os coeficientes \(a_n\) e \(b_n\)? E a série realmente converge para \(f(x)\)? Começamos pela primeira, que depende de uma propriedade muito especial dos senos e cossenos.</p>
+  <div class="rodape">1</div>
+</section>
+
+<!-- =============================== PÁGINA 2 =============================== -->
+<section class="pagina">
+  <h2>3. Ortogonalidade</h2>
+  <p class="fragment">Assim como fazemos com vetores, podemos definir um <span class="rotulo">produto interno</span> entre funções. Para duas funções \(f(x)\) e \(g(x)\) definidas em \([-L, L]\), definimos</p>
+  <div class="eq fragment">\[ \langle f, g\rangle = \int_{-L}^{L} f(x)\,g(x)\,dx. \]</div>
+  <p class="fragment sem-recuo">Essa operação tem as mesmas propriedades do produto escalar de vetores: é simétrica, linear em cada argumento e \(\langle f, f\rangle &gt; 0\) se \(f\) não é identicamente nula. Por analogia, dizemos que \(f(x)\) e \(g(x)\) são <span class="rotulo">ortogonais</span> quando \(\langle f, g\rangle = 0\), assim como os vetores \(\vec i\) e \(\vec j\), cujo produto escalar é zero.</p>
+  <p class="fragment">Os senos e cossenos da série de Fourier são ortogonais entre si. Mais precisamente, para \(m, n \ge 1\) inteiros, valem</p>
+  <div class="eq fragment">\[ \int_{-L}^{L} \sen\frac{m\pi x}{L}\,\sen\frac{n\pi x}{L}\,dx = \begin{cases} 0, & m \ne n,\\ L, & m = n, \end{cases} \]
+  \[ \int_{-L}^{L} \cos\frac{m\pi x}{L}\,\cos\frac{n\pi x}{L}\,dx = \begin{cases} 0, & m \ne n,\\ L, & m = n, \end{cases} \]</div>
+  <div class="eq fragment">\[ \int_{-L}^{L} \sen\frac{m\pi x}{L}\,\cos\frac{n\pi x}{L}\,dx = 0 \quad \mt{para quaisquer } m, n. \]</div>
+  <p class="fragment sem-recuo">Ou seja, dois <span class="rotulo">senos diferentes</span>, dois <span class="rotulo">cossenos diferentes</span>, ou um seno e um cosseno quaisquer têm produto interno nulo. Só o produto interno de uma função com ela mesma não se anula, e vale \(L\). A série de Fourier é, então, a decomposição de \(f(x)\) numa base ortogonal de funções, e cada coeficiente será a <span class="rotulo">projeção ortogonal</span> de \(f(x)\) sobre um elemento dessa base, como veremos na próxima seção.</p>
+  <p class="fragment">Vamos demonstrar o primeiro caso. Usando a identidade</p>
+  <div class="eq fragment">\[ \sen A \sen B = \tfrac12\big[\cos(A-B) - \cos(A+B)\big], \]</div>
+  <p class="fragment sem-recuo">para \(m \ne n\), inteiros. Se&nbsp;\(\red{a} = m-n\)&nbsp;e&nbsp;\(\red{b} = m+n\),&nbsp;também inteiros, temos</p>
+  <div class="eq fragment">\[ \int_{-L}^{L} \sen\frac{\red m\pi x}{L}\sen\frac{\red n\pi x}{L}\,dx = \frac12\int_{-L}^{L}\left[\cos\frac{\red{a}\pi x}{L} - \cos\frac{\red{b}\pi x}{L}\right]dx \]</div>
+  <div class="eq fragment">\[ = \frac12\left[\frac{L}{a\pi}\sen\frac{a\pi x}{L} - \frac{L}{b\pi}\sen\frac{b\pi x}{L}\right]_{-L}^{L} = 0, \]</div>
+  <p class="fragment sem-recuo">pois \(\sen(k\pi) = 0\) para todo inteiro \(k\). Se&nbsp;\(m = n\), o primeiro cosseno vira \(\cos 0 = 1\), e a integral vale \(\frac12 \cdot 2L = L\). As outras duas integrais se verificam do mesmo modo.</p>
+  <div class="rodape">2</div>
+</section>
+
+<!-- =============================== PÁGINA 3 =============================== -->
+<section class="pagina">
+  <h2>4. Os coeficientes (fórmulas de Euler–Fourier)</h2>
+  <p class="fragment">A demonstração acima nos dá um método para deduzir os coeficientes \(a_n\)&nbsp;e \(b_n\)&nbsp;da Série de Fourier. Suponha que \(f(x)\) tenha a série de Fourier da seção 2. Para obter o&nbsp;\(b_m\), multiplicamos os dois lados por \(\red{\sen(m\pi x/L)}\) e integramos de \(-L\) a \(L\):</p>
+  <div class="eq fragment">\[ \red{\int_{-L}^{L}} f(x)\red{\sen\tfrac{m\pi x}{L}\,dx} = \red{\int_{-L}^{L}}\frac{a_0}{2} + \sum_{n=1}^{\infty}\left[ a_n\cos\frac{n\pi x}{L} + b_n\sen\frac{n\pi x}{L} \right]\red{\sen\tfrac{m\pi x}{L}\,dx}. \]</div>
+  <div class="eq fragment">Do que vimos na seção anterior, do lado direito, apenas não dá zero as integrais com \(b_n\) onde&nbsp;\(n = m\). Logo,<br></div>
+  <div class="eq fragment">\[ \red{\int_{-L}^{L}} f(x)\red{\sen\tfrac{m\pi x}{L}\,dx} =  b_n\int_{-L}^{L}\sin^2\frac{n\pi x}{L}\,dx = b_n\int_{-L}^{L}\frac12\,dx = b_n\frac{2L}{2} \]<br></div>
+  <div class="eq fragment">Que, aplicada a fórmula de arco dobro, a parte do cosseno&nbsp;também dá zero. Assim,</div>
+  <div class="eq fragment">\[ \int_{-L}^{L} f(x)\sen\frac{m\pi x}{L}\,dx = b_m\,L. \]</div>
+  <p class="fragment">Fazendo o mesmo com \(\cos(m\pi x/L)\) obtemos \(a_m\). Trocando \(m\) por \(n\):</p>
+  <div class="eq fragment caixa">\[ a_n = \frac1L\int_{-L}^{L} f(x)\cos\frac{n\pi x}{L}\,dx, \quad n = 0, 1, 2, \ldots \]
+  \[ b_n = \frac1L\int_{-L}^{L} f(x)\sen\frac{n\pi x}{L}\,dx, \quad n = 1, 2, \ldots \]</div>
+  <aside class="nota fragment">*: Por isso escrevemos \(a_0/2\) na série: assim uma única fórmula serve para todos os \(a_n\).</aside>
+  <p class="fragment">Para \(n = 0\), o seno é zero e&nbsp;\(\cos 0=1\). Assim, a fórmula dá \(a_0 = \frac1L\int_{-L}^{L} f(x)\,dx\), e o termo constante da série, \(a_0/2\), é simplesmente o <span class="rotulo">valor médio</span> de \(f(x)\) num período.</p>
+  <p class="fragment">Como o integrando tem período \(2L\), as integrais podem ser feitas em <span class="rotulo">qualquer</span> intervalo de comprimento \(2L\), por exemplo \([0, 2L]\). Escolha o mais conveniente para a função dada.</p>
+  <div class="rodape">3</div>
+</section>
+
+<!-- =============================== PÁGINA 4 =============================== -->
+<section class="pagina">
+  <h2>5. Convergência</h2>
+  <p class="fragment">Até aqui supusemos que a série converge para \(f(x)\). Isso nem sempre é verdade, mas o teorema a seguir cobre praticamente todas as funções que aparecem em engenharia. Lembremos que uma função é <span class="rotulo">seccionalmente contínua</span> num intervalo quando tem no máximo um número finito de descontinuidades nele, todas de salto (isto é, os limites laterais existem e são finitos).</p>
+  <div class="caixa fragment">
+    <p class="sem-recuo"><span class="rotulo">Teorema de Fourier.</span> Suponha que \(f\) e \(f'\) sejam seccionalmente contínuas em \([-L, L)\) e que \(f(x)\) seja periódica de período \(2L\). Então a série de Fourier de \(f\) converge, em cada ponto \(x\), para</p>
+    <ul>
+      <li>\(f(x)\), se \(f\) é contínua em \(x\);</li>
+      <li>\(\dfrac{f(x^+) + f(x^-)}{2}\), a média dos limites laterais, se \(f(x)\) tem um salto em \(x\).</li>
+    </ul>
+  </div>
+  <p class="fragment">Ou seja, nos pontos de salto, a série "escolhe" o ponto médio do salto, não importa qual valor&nbsp;\(f(x)\)&nbsp;tem ali.</p>
+  <p class="fragment">Há um detalhe importante perto dos saltos. Ao somarmos apenas os \(N\) primeiros termos (a <span class="rotulo">soma parcial</span> \(S_N\)), a curva oscila e <span class="rotulo">ultrapassa</span> o valor da função perto do salto. Aumentando \(N\), a oscilação fica mais estreita, mas a ultrapassagem não diminui: ela tende a cerca de <span class="rotulo">9% do tamanho do salto</span>. Esse é o <span class="rotulo">fenômeno de Gibbs</span>, e você o verá no gráfico do Exemplo 1.</p>
+  <h2 class="fragment">6. Funções pares e ímpares</h2>
+  <p class="fragment">Muitas vezes, metade dos coeficientes é zero, e podemos saber disso antes de fazer qualquer conta. Lembremos que \(f\) é <span class="rotulo">par</span> se \(f(-x) = f(x)\) (gráfico simétrico em relação ao eixo \(y\), como \(\cos x\) e \(x^2\)) e <span class="rotulo">ímpar</span> se \(f(-x) = -f(x)\) (simétrico em relação à origem, como \(\sen x\) e \(x^3\)). Duas propriedades decorrem diretamente disso:</p>
+  <div class="eq fragment">\[ f(x) \mt{ par} \imp \int_{-L}^{L} f(x)\,dx = 2\int_0^L f(x)\,dx, \qquad f(x) \mt{ ímpar} \imp \int_{-L}^{L} f(x)\,dx = 0. \]</div>
+  <p class="fragment">Além disso, o produto de duas funções pares ou de duas ímpares é par, e o produto de uma par por uma ímpar é ímpar, exatamente como nos números naturais.</p>
+  <p class="fragment">Aplicando isso às fórmulas de Euler–Fourier: se \(f\) é par, então \(f(x)\sen(n\pi x/L)\) é ímpar e todos os \(b_n\) se anulam; se \(f\) é ímpar, então \(f(x)\cos(n\pi x/L)\) é ímpar e todos os \(a_n\) se anulam. Assim,</p>
+  <div class="rodape">4</div>
+</section>
+
+<!-- =============================== PÁGINA 5 =============================== -->
+<section class="pagina">
+  <div class="caixa fragment">
+    <p class="sem-recuo"><span class="rotulo">\(f\) par:</span> \(b_n = 0\) e a série só tem cossenos, com \(\displaystyle a_n = \frac2L\int_0^L f(x)\cos\frac{n\pi x}{L}\,dx.\)</p>
+    <p class="sem-recuo"><span class="rotulo">\(f\) ímpar:</span> \(a_n = 0\) e a série só tem senos, com \(\displaystyle b_n = \frac2L\int_0^L f(x)\sen\frac{n\pi x}{L}\,dx.\)</p>
+  </div>
+  <h3 class="fragment"><span class="rotulo">Exemplo 1:</span> a onda quadrada.</h3>
+  <p class="fragment">Encontre a série de Fourier da função de período \(2L\) dada por</p>
+  <div class="eq fragment">\[ f(x) = \begin{cases} -1, & -L &lt; x &lt; 0, \\ \phantom{-}1, & \phantom{-}0 &lt; x &lt; L, \end{cases} \qquad f(x + 2L) = f(x). \]</div>
+  <p class="fragment">Primeiramente, note que \(f\) é ímpar. Logo, \(a_n = 0\) para todo \(n\), e só precisamos calcular os \(b_n\), integrando apenas em \([0, L]\), onde \(f = 1\):</p>
+  <div class="eq fragment">\[ b_n = \frac2L\int_0^L 1\cdot\sen\frac{n\pi x}{L}\,dx = \frac2L\left[-\frac{L}{n\pi}\cos\frac{n\pi x}{L}\right]_0^L = \frac{2}{n\pi}\big(1 - \red{\cos n\pi}\big). \]</div>
+  <aside class="nota fragment">*: Será sempre útil lembrar que<span style="font-size: 0.72em;">&nbsp;&nbsp;</span>\(\cos n\pi = (-1)^n\)<span style="font-size: 0.72em;"> e </span>\(\sen n\pi = 0\)<span style="font-size: 0.72em;">.</span></aside>
+  <p class="fragment">Como \(\red{\cos n\pi = (-1)^n}\), temos \(1 - (-1)^n = 2\) para \(n\) ímpar e \(0\) para \(n\) par. Assim,</p>
+  <div class="eq fragment">\[ b_n = \begin{cases} \dfrac{4}{n\pi}, & n \mt{ ímpar},\\[4pt] 0, & n \mt{ par}, \end{cases} \]</div>
+  <p class="fragment sem-recuo">e a série de Fourier da onda quadrada é</p>
+  <div class="eq fragment caixa">\[ f(x) = \frac4\pi\left[ \sen\frac{\pi x}{L} + \frac13\sen\frac{3\pi x}{L} + \frac15\sen\frac{5\pi x}{L} + \cdots \right] = \frac4\pi\sum_{n \mt{ ímpar}}\frac1n\sen\frac{n\pi x}{L}. \]</div>
+  <p class="fragment">Note que só aparecem harmônicos ímpares. Isso não é coincidência, e será explicado logo após este exemplo. Note também que, em \(x = 0\), todos os senos se anulam e a série dá \(0\), que é exatamente a média do salto de \(-1\) para \(1\), como garante o Teorema de Fourier.</p>
+  <p class="fragment">O gráfico abaixo mostra as somas parciais \(S_N\) para alguns valores de \(N\). Observe como a aproximação melhora com \(N\), mas o "chifre" perto dos saltos (fenômeno de Gibbs) continua com a mesma altura, apenas mais estreito.</p>
+  <div class="rodape">5</div>
+</section>
+
+<!-- =============================== PÁGINA 6 =============================== -->
+<section class="pagina">
+  <div class="linha-objeto fragment"><div class="codigo"><template>
+<svg class="grafico" viewBox="0 0 1000 400"></svg>
+<script>
+  // Somas parciais da série de Fourier da onda quadrada (L = 1). Cada soma é uma camada:
+  // para mudar as curvas, edite termos (valores de N) e cores.
+  const termos = [1, 3, 9, 41], cores = ['#3333cc', '#ff8000', '#2a9d3a', '#dd1111'];
+  const svg = saida.querySelector('svg'), ns = 'http://www.w3.org/2000/svg';
+  const H = 400, x0 = 30, x1 = 970, yc = H / 2, esc = 140;
+  const X = u => x0 + (u + 2) / 4 * (x1 - x0), Y = v => yc - v * esc;   // u em [-2, 2]
+  const el = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  svg.append(el('line', { x1: x0, y1: yc, x2: x1, y2: yc, class: 'eixo' }));
+  svg.append(el('line', { x1: X(0), y1: 10, x2: X(0), y2: H - 10, class: 'eixo' }));
+  let d = '';
+  [[-2, -1, -1], [-1, 0, 1], [0, 1, -1], [1, 2, 1]].forEach(([a, b, s]) => { d += `M${X(a)},${Y(-s)} L${X(b)},${Y(-s)} `; });
+  svg.append(el('path', { d, class: 'alvo' }));
+  termos.forEach((N, k) => {
+    let p = '';
+    for (let i = 0; i <= 1200; i++) {
+      const u = -2 + 4 * i / 1200;
+      let s = 0;
+      for (let n = 1; n <= N; n += 2) s += Math.sin(n * Math.PI * u) / n;
+      p += (i ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(4 / Math.PI * s).toFixed(1);
+    }
+    const g = el('g', { class: 'fragment' });
+    g.append(el('path', { d: p, class: 'soma', stroke: cores[k] }));
+    const t = el('text', { x: x1 - 6, y: 26 + 28 * k, 'text-anchor': 'end', fill: cores[k], 'font-size': 24 });
+    t.textContent = 'N = ' + N;
+    g.append(t); svg.append(g);
+  });
+</script>
+</template></div></div>
+  <p class="fragment">Por fim, observe que os coeficientes decaem como \(1/n\). Isso é típico de funções com saltos: a série precisa de muitos harmônicos altos para "construir" uma descontinuidade. Funções mais suaves têm coeficientes que decaem mais depressa, como veremos no próximo exemplo.</p>
+  <h3 class="fragment"><span class="rotulo">Simetria de meia-onda.</span></h3>
+  <p class="fragment">No Exemplo 1, só apareceram harmônicos ímpares. Isso se deve a uma terceira simetria, menos conhecida e muito útil. Dizemos que \(f(x)\) tem <span class="rotulo">simetria de meia onda</span> se</p>
+  <div class="eq fragment">\[ f(x + L) = -f(x), \]</div>
+  <p class="fragment sem-recuo">isto é, a segunda metade do período é a primeira "de cabeça para baixo". No gráfico abaixo, a curva tracejada é a primeira metade apenas deslocada de \(L\); a segunda metade de \(f(x)\) é essa cópia refletida no eixo \(x\).</p>
+  <div class="linha-objeto fragment"><div class="codigo"><template>
+<svg class="grafico" viewBox="0 0 1000 400"></svg>
+<script>
+  // Simetria de meia onda: primeira metade, cópia deslocada de L e a segunda metade (cada uma é uma camada).
+  const u0 = -0.15, u1 = 2.15, v0 = -1.6, v1 = 1.6;
+  const svg = saida.querySelector('svg'), ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const txt = (x, y, t, cor, anc, g) => { const e = el('text', { x, y, 'font-size': 24, 'text-anchor': anc || 'middle', 'font-style': 'italic', style: 'fill: ' + cor }); e.textContent = t; (g || svg).append(e); };
+  const H = 400, x0 = 40, x1 = 960;
+  const X = u => x0 + (u - u0) / (u1 - u0) * (x1 - x0);
+  const Y = v => 20 + (v1 - v) / (v1 - v0) * (H - 60);
+  const curva = (f, a, b, at) => { let d = ''; for (let i = 0; i <= 600; i++) { const u = a + (b - a) * i / 600; d += (i ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(f(u)).toFixed(1); } return el('path', Object.assign({ d, fill: 'none', 'stroke-width': 3 }, at)); };
+  svg.append(el('line', { x1: x0, y1: Y(0), x2: x1, y2: Y(0), class: 'eixo' }));
+  const marca = (u, t, dx, anc) => { svg.append(el('line', { x1: X(u), y1: Y(0) - 6, x2: X(u), y2: Y(0) + 6, class: 'eixo' })); txt(X(u) + (dx || 0), Y(0) + 32, t, '#888', anc); };
+  const f = u => Math.sin(Math.PI * u) + 0.45 * Math.sin(3 * Math.PI * u + 0.9);
+  marca(0, '0'); marca(1, 'L', -18, 'end'); marca(2, '2L', 10, 'start');
+  svg.append(el('line', { x1: X(1), y1: 15, x2: X(1), y2: H - 15, stroke: '#bbb', 'stroke-dasharray': '6 6' }));
+  const g1 = el('g', { class: 'fragment' }); g1.append(curva(f, 0, 1, { stroke: '#3333cc' })); txt(X(0.5), Y(1.45), 'primeira metade', '#3333cc', 'middle', g1); svg.append(g1);
+  const g2 = el('g', { class: 'fragment' }); g2.append(curva(u => f(u - 1), 1, 2, { stroke: '#999', 'stroke-dasharray': '10 8' })); txt(X(1.5), Y(1.45), 'cópia deslocada de L', '#888', 'middle', g2); svg.append(g2);
+  const g3 = el('g', { class: 'fragment' }); g3.append(curva(f, 1, 2, { stroke: '#ff8000' })); txt(X(1.5), Y(-1.45), 'f(x + L) = −f(x)', '#ff8000', 'middle', g3); svg.append(g3);
+</script>
+</template></div></div>
+  <div class="rodape">6</div>
+</section>
+
+<!-- =============================== PÁGINA 7 =============================== -->
+<section class="pagina">
+  <p class="fragment">Nesse caso, todos os harmônicos <span class="rotulo">pares</span> se anulam (\(a_n = b_n = 0\) para \(n\) par), e a série só tem harmônicos ímpares. A justificativa é que, para \(n\) par, \(\cos(n\pi x/L)\) e \(\sen(n\pi x/L)\) se repetem após um deslocamento de \(L\), enquanto \(f(x)\) troca de sinal; assim, nas integrais de \(a_n\) e \(b_n\), as contribuições das duas metades do período se cancelam.</p>
+  <aside class="nota fragment">*: Essa simetria será decisiva quando estudarmos a ressonância, na seção 9.</aside>
+  <p class="fragment">Atenção: a simetria de meia onda <span class="rotulo">não tem relação com a paridade</span>. Ela compara a função com ela mesma deslocada de meio período, e não refletida em torno da origem. A função do gráfico, por exemplo, não é par nem ímpar; já \(\cos(\pi x/L)\) é par e tem simetria de meia onda. A onda quadrada do Exemplo 1 tem as duas propriedades: é ímpar, por isso só tem senos, e tem simetria de meia onda, por isso só tem harmônicos ímpares.</p>
+  <h3 class="fragment"><span class="rotulo">Exemplo 2:</span> a onda triangular.</h3>
+  <p class="fragment">Encontre a série de Fourier da função de período \(2L\) dada por \(f(x) = |x|\) em \(-L \le x \le L\).</p>
+  <p class="fragment">Agora \(f\) é par. Logo, \(b_n = 0\), e calculamos os \(a_n\) em \([0, L]\), onde \(f(x) = x\). Para \(n = 0\),</p>
+  <div class="eq fragment">\[ a_0 = \frac2L\int_0^L x\,dx = \frac2L\cdot\frac{L^2}{2} = L. \]</div>
+  <aside class="nota fragment">*: Integração por partes, com \(u = x\) e \(dv = \cos\frac{n\pi x}{L}dx\).</aside>
+  <p class="fragment">Para \(n \ge 1\), integrando por partes,</p>
+  <div class="eq fragment">\[ \begin{aligned} a_n &= \frac2L\int_0^L x\cos\frac{n\pi x}{L}\,dx = \frac2L\left[\frac{L x}{n\pi}\sen\frac{n\pi x}{L} + \frac{L^2}{n^2\pi^2}\cos\frac{n\pi x}{L}\right]_0^L \\ &= \frac{2L}{n^2\pi^2}\big(\red{\cos n\pi} - 1\big). \end{aligned} \]</div>
+  <p class="fragment">Novamente, \(\cos n\pi - 1 = (-1)^n - 1\) vale \(-2\) para \(n\) ímpar e \(0\) para \(n\) par. Assim, \(a_n = -\dfrac{4L}{n^2\pi^2}\) para \(n\) ímpar e</p>
+  <div class="eq fragment caixa">\[ |x| = \frac L2 - \frac{4L}{\pi^2}\left[\cos\frac{\pi x}{L} + \frac19\cos\frac{3\pi x}{L} + \frac1{25}\cos\frac{5\pi x}{L} + \cdots\right], \qquad -L \le x \le L. \]</div>
+  <p class="fragment">Compare com o Exemplo 1. Aqui a função é contínua (só a derivada tem "bicos"), e os coeficientes decaem como \(1/n^2\), muito mais rápido. Na prática, poucos termos já dão uma excelente aproximação, e não há fenômeno de Gibbs. O termo \(L/2\) é o valor médio de \(|x|\) no período.</p>
+  <div class="rodape">7</div>
+</section>
+
+<!-- =============================== PÁGINA 8 =============================== -->
+<section class="pagina">
+  <p class="fragment">Note que aqui também só aparecem harmônicos ímpares (fora o termo constante), mas \(|x|\) <span class="rotulo">não</span> tem simetria de meia onda: ela nunca é negativa e, por exemplo, \(f(L) = L\), enquanto \(-f(0) = 0\). Quem tem a simetria é a função sem o valor médio, \(g(x) = |x| - L/2\). De fato, para \(-L &lt; x &lt; 0\),</p>
+  <div class="eq fragment">\[ g(x+L) = (x + L) - \tfrac{L}{2} = x + \tfrac{L}{2} = -\left(-x - \tfrac{L}{2}\right) = -g(x), \]</div>
+  <p class="fragment sem-recuo">e para \(0 &lt; x &lt; L\) a conta é análoga. Como subtrair uma constante só altera \(a_0\), os harmônicos pares se anulam do mesmo jeito. De modo geral, \(f(x)\) tem só harmônicos ímpares (fora o termo constante) quando \(f(x) - a_0/2\) tem simetria de meia onda.</p>
+  <div class="linha-objeto fragment"><div class="codigo"><template>
+<svg class="grafico" viewBox="0 0 1000 400"></svg>
+<script>
+  // Onda triangular: |x|, o valor médio L/2 e g(x) = |x| − L/2 (cada um é uma camada).
+  const u0 = -2, u1 = 2, v0 = -0.75, v1 = 1.25;
+  const svg = saida.querySelector('svg'), ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const txt = (x, y, t, cor, anc, g) => { const e = el('text', { x, y, 'font-size': 24, 'text-anchor': anc || 'middle', 'font-style': 'italic', style: 'fill: ' + cor }); e.textContent = t; (g || svg).append(e); };
+  const H = 400, x0 = 40, x1 = 960;
+  const X = u => x0 + (u - u0) / (u1 - u0) * (x1 - x0);
+  const Y = v => 20 + (v1 - v) / (v1 - v0) * (H - 60);
+  const curva = (f, a, b, at) => { let d = ''; for (let i = 0; i <= 600; i++) { const u = a + (b - a) * i / 600; d += (i ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(f(u)).toFixed(1); } return el('path', Object.assign({ d, fill: 'none', 'stroke-width': 3 }, at)); };
+  svg.append(el('line', { x1: x0, y1: Y(0), x2: x1, y2: Y(0), class: 'eixo' }));
+  const marca = (u, t, dx, anc) => { svg.append(el('line', { x1: X(u), y1: Y(0) - 6, x2: X(u), y2: Y(0) + 6, class: 'eixo' })); txt(X(u) + (dx || 0), Y(0) + 32, t, '#888', anc); };
+  const f = u => { const w = ((u + 1) % 2 + 2) % 2 - 1; return Math.abs(w); };
+  [[-2, '−2L'], [-1, '−L'], [0, '0'], [1, 'L'], [2, '2L']].forEach(([u, t]) => marca(u, t));
+  const g1 = el('g', { class: 'fragment' }); g1.append(curva(f, u0, u1, { style: 'stroke: var(--tinta)' })); txt(X(-1.5), Y(1.1), '|x|', 'var(--tinta)', 'middle', g1); svg.append(g1);
+  const g2 = el('g', { class: 'fragment' }); g2.append(el('line', { x1: x0, y1: Y(0.5), x2: x1, y2: Y(0.5), stroke: '#ff8000', 'stroke-width': 2, 'stroke-dasharray': '10 8' })); txt(x1, Y(0.5) - 10, 'média L/2', '#ff8000', 'end', g2); svg.append(g2);
+  const g3 = el('g', { class: 'fragment' }); g3.append(curva(u => f(u) - 0.5, u0, u1, { stroke: '#3333cc' })); txt(X(0.5), Y(-0.62), 'g(x) = |x| − L/2', '#3333cc', 'middle', g3); svg.append(g3);
+</script>
+</template></div></div>
+  <p class="fragment">Mais uma observação interessante: derivando a série termo a termo,</p>
+  <div class="eq fragment">\[ \frac{d}{dx}|x| = \frac{4L}{\pi^2}\sum_{n \mt{ ímpar}}\frac{1}{n^2}\cdot\frac{n\pi}{L}\sen\frac{n\pi x}{L} = \frac4\pi\sum_{n\mt{ ímpar}}\frac1n\sen\frac{n\pi x}{L}, \]</div>
+  <p class="fragment sem-recuo">que é exatamente a onda quadrada do Exemplo 1! E de fato, a derivada de \(|x|\) é \(-1\) para \(x &lt; 0\) e \(1\) para \(x &gt; 0\). Essa relação entre suavidade e decaimento dos coeficientes é uma das ideias mais úteis da teoria.</p>
+  <h2>7. Aplicação a EDOs: superposição</h2>
+  <p class="fragment">Agora usaremos a série de Fourier para resolver EDOs. Considere uma EDO linear com coeficientes constantes,</p>
+  <div class="eq fragment">\[ \mathcal{L}[y] = f(t), \]</div>
+  <div class="rodape">8</div>
+</section>
+
+<!-- =============================== PÁGINA 9 =============================== -->
+<section class="pagina">
+  <p class="fragment sem-recuo">onde \(\mathcal{L}[y]\) representa o lado esquerdo (por exemplo, \(\mathcal{L}[y] = a y' + y\) ou \(\mathcal{L}[y] = y'' + \omega^2 y\)) e \(f\) é periódica. Lembremos que a solução geral de uma EDO linear é sempre a soma da solução geral da homogênea com uma solução particular. A solução da homogênea não depende de \(f\); o trabalho todo está na solução particular.</p>
+  <p class="fragment">Se \(f(t) = f_1(t) + f_2(t) + \cdots\)&nbsp; e seja&nbsp;\(y_n\)&nbsp;uma solução particular de \(\mathcal{L}[y_n] = f_n\), então, pela linearidade,</p>
+  <div class="eq fragment">\[ \mathcal{L}[y_1 + y_2 + \cdots] = \mathcal{L}[y_1] + \mathcal{L}[y_2] + \cdots = f_1 + f_2 + \cdots = f. \]</div>
+  <p class="fragment sem-recuo">Ou seja, \(y_p = y_1 + y_2 + \cdots\) é uma solução particular da equação original. Esse é o <span class="rotulo">princípio da superposição</span>, e ele nos dá a seguinte estratégia:</p>
+  <div class="caixa fragment">
+    <ol>
+      <li>Escreva \(f\) como série de Fourier.</li>
+      <li>Para cada harmônico, ache a solução particular, que é a resposta a um único seno ou cosseno.</li>
+      <li>Some as respostas.</li>
+    </ol>
+  </div>
+  <p class="fragment">O passo 2 é o mesmo para todos os harmônicos, só muda a frequência. Então basta resolvê-lo <span class="rotulo">uma vez</span>, para uma senoide genérica \(b\sen\red c t\), e depois substituir \(\red c = n\pi/L\). É o que faremos nas próximas seções, para equações de primeira e de segunda ordem.</p>
+  <h2 class="fragment">8. Resposta a uma senoide: primeira ordem</h2>
+  <p class="fragment">Considere</p>
+  <div class="eq fragment">\[ a\,y' + y = b\sen\red c t, \qquad a &gt; 0. \]</div>
+  <p class="fragment sem-recuo">Pelo método dos coeficientes a determinar, procuramos \(y_p = A\sen\red c t + B\cos\red c t\). Então \(y_p' = A\red c\cos\red c t - B\red c\sen\red c t\) e, substituindo na EDO, temos</p>
+  <div class="eq fragment">\[ (A - a\red c B)\sen\red c t + (a\red c A + B)\cos\red c t = b\sen\red c t. \]</div>
+  <p class="fragment sem-recuo">Comparando os coeficientes, \(A - a\red c B = b\) e \(a\red c A + B = 0\). Da segunda, \(B = -a\red c A\); substituindo na primeira,</p>
+  <div class="eq fragment">\[ A\big(1 + (a\red c)^2\big) = b \imp A = \frac{b}{1 + (a\red c)^2}, \qquad B = -\frac{ab\red c}{1 + (a\red c)^2}. \]</div>
+  <div class="rodape">9</div>
+</section>
+
+<!-- =============================== PÁGINA 10 =============================== -->
+<section class="pagina">
+  <aside class="nota fragment">*: Usamos \(A\sen\theta + B\cos\theta = R\sen(\theta - \varphi)\), com \(R = \sqrt{A^2 + B^2}\) e \(\tg\varphi = -B/A\).</aside>
+  <p class="fragment">É mais revelador escrever a resposta como uma única senoide, com amplitude e fase:</p>
+  <div class="eq fragment caixa">\[ y_p = \red{\frac{1}{\sqrt{1 + (ac)^2}}}\; b\sen(\red c t - \varphi), \qquad \tg\varphi = a\red c. \]</div>
+  <p class="fragment">Leia essa fórmula com calma. A resposta é uma senoide com a <span class="rotulo">mesma frequência</span> da entrada, mas com a amplitude multiplicada pelo fator em vermelho, que chamaremos de <span class="rotulo">ganho</span>, e atrasada de \(\varphi\).&nbsp;</p>
+  <p class="fragment">Agora, se a entrada for a onda quadrada do Exemplo 1 (na variável \(t\)), o \(n\)-ésimo harmônico tem amplitude \(4/(n\pi)\) e frequência \(\red{c_n} = n\pi/L\). Pela superposição,</p>
+  <div class="eq fragment">\[ y_p(t) = \frac4\pi\sum_{n\mt{ ímpar}} \frac1n\cdot\red{\frac{1}{\sqrt{1 + (a c_n)^2}}}\,\sen\!\left(\red{c_n}t - \varphi_n\right), \qquad \tg\varphi_n = a\red{c_n}. \]</div>
+  <h2 class="fragment">9. Resposta a uma senoide: segunda ordem</h2>
+  <p class="fragment">Considere agora, sem amortecimento,</p>
+  <div class="eq fragment">\[ y'' + \omega^2 y = b\sen\red c t, \]</div>
+  <p class="fragment sem-recuo">cuja homogênea tem soluções \(\cos\omega t\) e \(\sen\omega t\). Chamamos \(\omega\) de <span class="rotulo">frequência natural</span>. Há dois casos.</p>
+  <p class="fragment"><span class="rotulo">Caso \(\red c \ne \omega\)&nbsp;(caso geral).</span> Como não há termo em \(y'\), basta tentar \(y_p = A\sen\red c t\): \(\;-A\red c^2 + \omega^2 A = b\), logo</p>
+  <div class="eq fragment">\[ y_p = \frac{b}{\omega^2 - \red c^2}\sen\red c t. \]</div>
+  <aside class="nota fragment">*: Já vimos esse caso: quando a força externa é solução da homogênea, multiplicamos a tentativa por \(t\).</aside>
+  <p class="fragment"><span class="rotulo">Caso \(\red c = \omega\) (ressonância).</span> Agora \(\sen\omega t\) é solução da homogênea, e a tentativa é \(y_p = t(A\cos\omega t + B\sen\omega t)\). As contas levam a</p>
+  <div class="eq fragment caixa">\[ y_p = \red{-\frac{b\,t}{2\omega}}\cos\omega t. \]</div>
+  <p class="fragment">Sempre podemos verificar a solução. Derivando duas vezes,</p>
+  <div class="eq fragment">\[ y_p'' = b\sen\omega t + \frac{b\omega}{2}\,t\cos\omega t \imp y_p'' + \omega^2 y_p = b\sen\omega t + \frac{b\omega}{2}t\cos\omega t - \frac{b\omega}{2}t\cos\omega t \]
+  \[ \imp y_p'' + \omega^2 y_p = b\sen\omega t. \]</div>
+  <div class="rodape">10</div>
+</section>
+
+<!-- =============================== PÁGINA 11 =============================== -->
+<section class="pagina">
+  <p class="fragment">A amplitude de&nbsp;\(bt/(2\omega)\) <span class="rotulo">cresce sem limite</span> com o tempo. Esse é o fenômeno da ressonância.&nbsp;Você deve estar atento à possibilidade de haver um harmônico ressonante, e tratar este caso separadamente dos demais harmônicos.</p>
+  <p class="fragment">Se \(f\) é periódica de período \(2L\), sua série contém as frequências \(\red{c_n} = n\pi/L\), \(n = 1, 2, 3, \ldots\) Assim:</p>
+  <div class="caixa fragment">
+    <p class="sem-recuo">Há ressonância se <span class="rotulo">algum</span> harmônico presente na série de \(f\) tiver frequência igual a \(\omega\), isto é, se \(n\pi/L = \omega\) para algum \(n\) com coeficiente não nulo.&nbsp;</p>
+  </div>
+  <p class="fragment">Uma força externa de frequência fundamental bem diferente de \(\omega\) pode, portanto, provocar ressonância por meio de um de seus harmônicos. E, ao contrário, a ausência de certos harmônicos (por exemplo, por simetria de meia onda) pode impedir uma ressonância que parecia inevitável. O exemplo a seguir mostra os dois casos.</p>
+  <h3 class="fragment"><span class="rotulo">Exemplo 3:</span> ressonância num harmônico.</h3>
+  <p class="fragment">Seja \(f\) a onda quadrada do Exemplo 1, com período \(2L = 3\pi\). Encontre uma solução particular de</p>
+  <div class="eq fragment">\[ y'' + 4y = f(t). \]</div>
+  <p class="fragment">Aqui \(\omega = 2\) e \(L = 3\pi/2\), de modo que as frequências da série são \(\red{c_n} = n\pi/L = 2n/3\), para \(n\) ímpar (simetria de meia onda). A fundamental é \(\red{c_1} = 2/3\), bem abaixo de \(\omega = 2\). Mas, para \(n = 3\), \(\red{c_3} = 2 = \omega\): o terceiro harmônico está em ressonância.</p>
+  <p class="fragment">Para \(n \ne 3\), estamos no caso \(\red c \ne \omega\), com \(b_n = 4/(n\pi)\)&nbsp;para a onda quadrada. Logo&nbsp;</p>
+  <div class="eq fragment">\[ y_p = \frac{b}{\omega^2 - \red c^2}\sen\red c t \imp y_n = \frac{4}{n\pi}\cdot\frac{1}{4 - 4n^2/9}\sen\frac{2nt}{3} \]</div>
+  <div class="eq fragment">\[ y_n  = \frac{9}{n\pi(9 - n^2)}\sen\frac{2nt}{3}. \]</div>
+  <p class="fragment">Para \(n = 3\), temos o caso ressonante com \(b = 4/(3\pi)\):</p>
+  <div class="eq fragment">\[ y_3 =  \red{-\frac{b\,t}{2\omega}}\cos\omega t = -\frac{4}{3\pi}\cdot\frac{t}{2\cdot 2}\cos 2t = \red{-\frac{t}{3\pi}\cos 2t}. \]</div>
+  <div class="rodape">11</div>
+</section>
+
+<!-- =============================== PÁGINA 12 =============================== -->
+<section class="pagina">
+  <p class="fragment">Logo,</p>
+  <div class="eq fragment caixa">\[ y_p(t) = -\frac{t}{3\pi}\cos 2t + \sum_{\substack{n\mt{ ímpar}\\ n\ne 3}}\frac{9}{n\pi(9 - n^2)}\sen\frac{2nt}{3}. \]</div>
+  <p class="fragment">E se o período fosse \(2\pi\)? Então \(L = \pi\) e \(\red{c_n} = n\pi/L = n\). Seria natural pensar que o segundo harmônico (\(\red{c_2} = 2\)) entra em ressonância. Mas a onda quadrada <span class="rotulo" style="text-indent: 2em;">não tem harmônicos pares</span>, por causa da simetria de meia onda. Assim, nenhum harmônico tem frequência \(2\), e <span class="rotulo" style="text-indent: 2em;">não há ressonância</span>. Em geral, para a onda quadrada e \(\omega = 2\), há ressonância exatamente quando \(2L = n\pi\) para algum \(n\) ímpar.</p>
+  <h2>10. Um atalho: a exponencial complexa</h2>
+  <p class="fragment">Nas seções 8 e 9, refizemos o método dos coeficientes a determinar para cada equação. Há um caminho mais curto, que será muito usado nas disciplinas seguintes, usando a fórmula de Euler, \(e^{i\red c t} = \cos\red c t + i\sen\red c t\). Se acharmos a resposta à entrada complexa \(e^{i\red c t}\), a resposta a \(\sen\red c t\) será sua parte imaginária.</p>
+  <p class="fragment">Tentando \(y_p = H\,e^{i\red c t}\), cada derivada apenas multiplica por \(i\red c\). Então:</p>
+  <div class="eq fragment">\[ a\,y' + y = e^{i\red c t} \imp (i a\red c + 1)H = 1 \imp H(i\red c) = \frac{1}{1 + i a\red c}, \]</div>
+  <div class="eq fragment">\[ y'' + \omega^2 y = e^{i\red c t} \imp (-\red c^2 + \omega^2)H = 1 \imp H(i\red c) = \frac{1}{\omega^2 - \red c^2}. \]</div>
+  <aside class="nota fragment">*: \(H\) é a mesma função de transferên- cia obtida com a transformada de Laplace, avaliada em \(s = i\red c\).</aside>
+  <p class="fragment">O número complexo \(H(i\red c)\) contém toda a informação: o ganho é \(|H(i\red c)|\) e a defasagem é \(-\arg H(i\red c)\). Por exemplo, \(|1/(1 + ia\red c)| = 1/\sqrt{1 + (a\red c)^2}\), exatamente o ganho da seção 8, sem refazer conta nenhuma. Com isso, a resposta a uma entrada periódica qualquer se resume a: <span class="rotulo">cada harmônico sai multiplicado por \(H\) avaliado na sua frequência</span>.</p>
+  <div class="rodape">12</div>
+</section>
+
+<!-- =============================== PÁGINA 13 =============================== -->
+<section class="pagina">
+  <h2 class="fragment">11. Identidade de Parseval e erro quadrático médio</h2>
+  <p class="fragment">Na prática, não somamos infinitos termos: truncamos a série numa soma parcial. Precisamos então de uma medida do erro cometido e de um modo de decidir quantos termos usar. Começamos por uma definição.</p>
+  <p class="fragment">A <span class="rotulo">média</span> de uma função \(g(x)\) num período \([-L, L]\) é</p>
+  <div class="eq fragment">\[ \overline{g} = \frac{1}{2L}\int_{-L}^{L} g(x)\,dx. \]</div>
+  <p class="fragment sem-recuo">Por exemplo, vimos na seção 4 que \(a_0/2 = \overline{f}\). A média de \([f(x)]^2\), \(\overline{f^2}\), é chamada de <span class="rotulo">média quadrática</span> de \(f\).&nbsp;</p>
+  <p class="fragment">Com a série de Fourier de&nbsp;\(f\), podemos relacionar&nbsp;\(\overline{f^2}\) com os coeficientes de Fourier. Multiplicando a série por \(f(x)\) e integrando de \(-L\) a \(L\),</p>
+  <div class="eq fragment">\[ \begin{aligned} \int_{-L}^{L} [f(x)]^2\,dx &= \frac{a_0}{2}\int_{-L}^{L} f(x)\,dx + \sum_{n=1}^{\infty}\Big[ a_n\int_{-L}^{L} f(x)\cos\frac{n\pi x}{L}\,dx \\ &\hphantom{= \frac{a_0}{2}\int_{-L}^{L} f(x)\,dx + \sum_{n=1}^{\infty}\Big[} + b_n\int_{-L}^{L} f(x)\sen\frac{n\pi x}{L}\,dx \Big] \end{aligned} \]</div>
+  <aside class="nota fragment">*: Cada termo do lado direito vira uma das integrais das fórmulas de Euler–Fourier (Seção 4).</aside>
+  <div class="eq fragment" style="clear: none">\[ = \frac{a_0}{2}\,L a_0 + \sum_{n=1}^{\infty}\big[ a_n\,L a_n + b_n\,L b_n \big]. \]</div>
+  <p class="fragment sem-recuo">Dividindo por \(2L\), obtemos a</p>
+  <div class="eq fragment caixa"><span class="rotulo">Identidade de Parseval:</span>\[ \overline{f^2} = \frac{1}{2L}\int_{-L}^{L} [f(x)]^2\,dx = \frac{a_0^2}{4} + \frac12\sum_{n=1}^{\infty}\big(a_n^2 + b_n^2\big). \]</div>
+  <p class="fragment">Se truncarmos a série, seja \(S_N\) a <span class="rotulo">soma parcial</span> com os harmônicos até a ordem \(N\), e \(R_N\) o <span class="rotulo">resto</span>, o que sobra da série ao truncá-la em \(N\):</p>
+  <div class="eq fragment">\[ S_N(x) = \frac{a_0}{2} + \sum_{n=1}^{N}\left[ a_n\cos\frac{n\pi x}{L} + b_n\sen\frac{n\pi x}{L} \right], \]
+  \[ R_N(x) = f(x) - S_N(x) = \sum_{n=N+1}^{\infty}\left[ a_n\cos\frac{n\pi x}{L} + b_n\sen\frac{n\pi x}{L} \right]. \]</div>
+  <div class="rodape">13</div>
+</section>
+
+<!-- =============================== PÁGINA 14 =============================== -->
+<section class="pagina">
+  <p class="fragment">\(S_N\) e \(R_N\) também são séries de Fourier: a de \(S_N\) tem só os coeficientes até \(N\), e a de \(R_N\), só os demais. Aplicando a identidade de Parseval a cada uma,</p>
+  <div class="eq fragment">\[ \overline{S_N^2} = \frac{a_0^2}{4} + \frac12\sum_{n=1}^{N}\big(a_n^2 + b_n^2\big), \qquad \overline{R_N^2} = \frac12\sum_{n=N+1}^{\infty}\big(a_n^2 + b_n^2\big). \]</div>
+  <aside class="nota fragment">*: É o análogo do teorema de Pitágoras: \(S_N\) e \(R_N\) são ortogonais, e \(f = S_N + R_N\).</aside>
+  <p class="fragment sem-recuo">Somando as duas e comparando com a identidade de Parseval para \(f\),</p>
+  <div class="eq fragment">\[ \overline{f^2} = \overline{S_N^2} + \overline{R_N^2}. \]</div>
+  <p class="fragment">Medimos a qualidade da aproximação pelo <span class="rotulo">erro quadrático médio</span>, a média quadrática do resto:</p>
+  <div class="eq fragment">\[ E_N = \overline{R_N^2} = \frac{1}{2L}\int_{-L}^{L} \big[f(x) - S_N(x)\big]^2\,dx = \frac12\sum_{n=N+1}^{\infty}\big(a_n^2 + b_n^2\big). \]</div>
+  <p class="fragment sem-recuo">Essa é uma soma infinita, mas, pela relação acima, \(E_N = \overline{f^2} - \overline{S_N^2}\), que é uma soma finita:</p>
+  <div class="eq fragment caixa">\[ E_N = \overline{f^2} - \left[\frac{a_0^2}{4} + \frac12\sum_{n=1}^{N}\big(a_n^2 + b_n^2\big)\right]. \]</div>
+  <p class="fragment">Basta calcular uma integral, a de \(f^2\), e os \(N\) primeiros coeficientes. Como \(E_N\) diminui quando \(N\) aumenta, aumentamos \(N\) até que \(E_N\) fique abaixo da tolerância desejada.</p>
+  <div class="rodape">14</div>
+</section>
+
+<!-- =============================== PÁGINA 15 =============================== -->
+<section class="pagina">
+  <h3 class="fragment"><span class="rotulo">Exemplo 3 (continuação):</span> quantos termos usar?</h3>
+  <p class="fragment">No Exemplo 3, a força externa \(f(t)\) é a onda quadrada de período \(2L = 3\pi\). Quantos termos de sua série de Fourier são necessários para que o erro quadrático médio fique menor que \(10^{-2}\)? E na solução particular \(y_p\)?</p>
+  <p class="fragment">Como \([f(t)]^2 = 1\), a média quadrática é imediata:</p>
+  <div class="eq fragment">\[ \overline{f^2} = \frac{1}{2L}\int_{-L}^{L} [f(t)]^2\,dt = \frac{1}{2L}\cdot 2L = 1. \]</div>
+  <p class="fragment sem-recuo">Como \(a_n = 0\) e \(b_n = 4/(n\pi)\) só para \(n\) ímpar, a fórmula do erro fica</p>
+  <div class="eq fragment">\[ E_N = 1 - \frac12\sum_{n \mt{ ímpar}\le N}\frac{16}{n^2\pi^2} = 1 - \frac{8}{\pi^2}\left[1 + \frac19 + \frac1{25} + \cdots + \frac1{N^2}\right]. \]</div>
+  <p class="fragment sem-recuo">Calculando com uma planilha ou um pequeno programa:</p>
+  <div class="linha-objeto fragment"><table class="tabela">
+    <tbody><tr><th>\(N\)</th><td>1</td><td>3</td><td>9</td><td>31</td><td>37</td><td>39</td><td>41</td></tr>
+    <tr><th>\(E_N\)</th><td>0,189</td><td>0,0994</td><td>0,0404</td><td>0,0127</td><td>0,0107</td><td>0,0101</td><td>\(\red{0{,}00965}\)</td></tr>
+  </tbody></table></div>
+  <aside class="nota fragment">*: \(E_N \to 0\) mesmo com o fenômeno de Gibbs: os "chifres" não diminuem, mas ficam cada vez mais estreitos.</aside>
+  <p class="fragment">O erro fica abaixo de \(10^{-2}\) pela primeira vez em \(N = 41\). Como só os harmônicos ímpares são não nulos, são necessários \((41 + 1)/2 = \red{21}\) <span class="rotulo">termos</span>.</p>
+  <aside class="nota fragment">*: Para \(n\) ímpar, \(\dfrac1{n^2} &lt; \dfrac12\displaystyle\int_{n-2}^{n}\frac{dx}{x^2}\), pois \(1/x^2\) é decrescente.</aside>
+  <p class="fragment">Para saber onde procurar sem testar todos os valores, estimamos a soma infinita de \(E_N\) por uma integral:</p>
+  <div class="eq fragment">\[ E_N = \frac{8}{\pi^2}\sum_{n\mt{ ímpar} &gt; N}\frac{1}{n^2} &lt; \frac{8}{\pi^2}\cdot\frac12\int_N^{\infty}\frac{dx}{x^2} = \frac{4}{\pi^2 N}. \]</div>
+  <p class="fragment sem-recuo">Logo, \(E_N &lt; 10^{-2}\) se \(N &gt; 400/\pi^2 \approx 40{,}5\). A estimativa garante \(N = 41\), exatamente o valor encontrado na tabela.</p>
+  <div class="rodape">15</div>
+</section>
+
+<!-- =============================== PÁGINA 16 =============================== -->
+<section class="pagina">
+  <p class="fragment">Na solução particular, o termo ressonante \(-\frac{t}{3\pi}\cos 2t\) não é periódico e entra sempre inteiro. Truncamos apenas a parte periódica, a soma dos \(y_n\), cujos coeficientes são \(B_n = \dfrac{9}{n\pi(9 - n^2)}\), \(n\) ímpar, \(n \ne 3\). Eles decaem como \(1/n^3\), e a soma infinita converge muito depressa:</p>
+  <div class="eq fragment">\[ \begin{aligned} E_1 &= \frac12\big(B_5^2 + B_7^2 + B_9^2 + \cdots\big) \\ &\approx \frac12\big(1{,}282 + 0{,}105 + 0{,}020 + \cdots\big)\cdot 10^{-3} \approx \red{7{,}1\cdot 10^{-4}} &lt; 10^{-2}. \end{aligned} \]</div>
+  <p class="fragment sem-recuo">Ou seja, para a solução bastam o termo ressonante e o harmônico \(n = 1\):</p>
+  <div class="eq fragment caixa">\[ y_p(t) \approx -\frac{t}{3\pi}\cos 2t + \frac{9}{8\pi}\sen\frac{2t}{3}. \]</div>
+  <p class="fragment">A EDO "suaviza" a força externa: o fator \(1/(\omega^2 - c_n^2)\) divide os coeficientes por \(n^2\), e a série da solução precisa de muito menos termos que a de \(f\).</p>
+  <h2 class="fragment">Resumo</h2>
+  <div class="caixa fragment">
+    <ul>
+      <li>Uma função periódica de período \(2L\) se escreve como soma de harmônicos de frequências \(n\pi/L\) (seção 2).</li>
+      <li>Senos e cossenos são ortogonais; por isso, cada coeficiente é uma integral, uma "projeção" (seções 3 e 4).</li>
+      <li>A série converge para \(f\) nos pontos de continuidade e para a média nos saltos; perto dos saltos ocorre o fenômeno de Gibbs (seção 5).</li>
+      <li>Função par: só cossenos. Ímpar: só senos. Meia onda: só harmônicos ímpares (seção 6).</li>
+      <li>Saltos dão coeficientes \(\sim 1/n\); funções contínuas com "bicos", \(\sim 1/n^2\) (Exemplos 1 e 2).</li>
+      <li>Para EDOs lineares, resolva cada harmônico e some (superposição).&nbsp;</li><li>A 2ª ordem ressoa se algum harmônico coincidir com \(\omega\) (seção 9).</li>
+      <li>Identidade de Parseval: o erro quadrático médio de \(S_N\) é uma soma finita, e com ela escolhemos quantos termos usar (seção 11).</li>
+    </ul>
+  </div>
+  <p class="fragment sem-recuo" style="font-size:.85em">Leitura no livro: Boyce &amp; DiPrima, seções 10.2 (séries de Fourier), 10.3 (teorema de convergência) e 10.4 (funções pares e ímpares).</p>
+  <div class="rodape">16</div>
+</section>
+
+</main>
+<script>(async function () {
+  const B = window.__B, espera = ms => new Promise(r => B.st(r, ms)), quadro = () => new Promise(r => B.raf(() => r()));
+  const out = document.createElement('pre'); out.id = 'bench-out';
+  out.style.cssText = 'position:fixed;left:0;bottom:0;z-index:99999;background:#fff;color:#000;font:12px monospace;max-height:50vh;overflow:auto;margin:0;padding:6px;border:2px solid red;white-space:pre-wrap;width:520px';
+  const log = s => { out.textContent += s + '\n'; };
+  document.body.append(out); log('esperando o Strata...');
+  for (let i = 0; i < 120 && !(document.body.classList.contains('editando') && document.querySelector('.apostila mjx-container')); i++) await espera(500);
+  await espera(4000);
+  const nF = document.querySelectorAll('.apostila mjx-container').length, nM = document.querySelectorAll('.apostila .marca').length, nA = document.querySelectorAll('.apostila .ancora-camada').length;
+  log(`versão ${document.title.slice(0, 20)} | fórmulas ${nF}, marcações ${nM}, âncoras ${nA}, nós no main ${document.querySelector('main.apostila').getElementsByTagName('*').length}, KB main ${(document.querySelector('main.apostila').outerHTML.length / 1024).toFixed(0)}`);
+  const res = {};
+  async function cena(nome, f) {
+    await espera(800); const o0 = B.ocupado, t0 = performance.now();
+    const extra = await f();
+    await espera(1500);
+    res[nome] = { ocupado: +(B.ocupado - o0).toFixed(1), ...(extra || {}) };
+    log(`${nome}: JS ${res[nome].ocupado} ms ${extra ? JSON.stringify(extra) : ''}`);
+  }
+  const ancoras = [...document.querySelectorAll('.apostila .ancora-camada')];
+  const pars = [...document.querySelectorAll('.apostila section.pagina p')].filter(p => p.textContent.trim().length > 30 && p.closest('section.pagina').isContentEditable);
+  await cena('pairar 60x', async () => {
+    const ts = [];
+    for (let i = 0; i < 60; i++) {
+      const alvo = i % 2 ? pars[(i * 7) % pars.length] : ancoras[(i * 5) % ancoras.length];
+      const r = alvo.getBoundingClientRect();
+      const t = performance.now(); alvo.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: r.left + 2, clientY: r.top + 2 })); ts.push(performance.now() - t);
+      await quadro();
+    }
+    ts.sort((a, b) => a - b);
+    return { medio: +(ts.reduce((a, b) => a + b, 0) / ts.length).toFixed(2), max: +ts[ts.length - 1].toFixed(1) };
+  });
+  await cena('cursor 60x', async () => {
+    const s = getSelection();
+    for (let i = 0; i < 60; i++) {
+      const p = pars[(i * 3) % pars.length], tx = [...p.childNodes].find(n => n.nodeType === 3 && n.data.length > 3);
+      if (!tx) continue;
+      const r = document.createRange(); r.setStart(tx, i % tx.data.length); r.collapse(true); s.removeAllRanges(); s.addRange(r);
+      await espera(40);
+    }
+  });
+  await cena('selecionar 20x', async () => {
+    const s = getSelection();
+    for (let i = 0; i < 20; i++) {
+      const a = pars[(i * 3) % pars.length], b = pars[Math.min(pars.length - 1, (i * 3) % pars.length + 3)];
+      const r = document.createRange(); r.setStart(a, 0); r.setEnd(b, b.childNodes.length); s.removeAllRanges(); s.addRange(r);
+      await espera(60);
+    }
+  });
+  const p = pars[Math.floor(pars.length / 2)], antes = p.innerHTML;
+  await cena('digitar 40 letras', async () => {
+    p.closest('section.pagina').focus();
+    const tx = [...p.childNodes].find(n => n.nodeType === 3 && n.data.length > 3);
+    const r = document.createRange(); r.setStart(tx, 1); r.collapse(true); getSelection().removeAllRanges(); getSelection().addRange(r);
+    await espera(200);
+    for (let i = 0; i < 40; i++) {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'x', bubbles: true }));
+      document.execCommand('insertText', false, i % 8 === 7 ? ' ' : 'x');
+      await espera(i % 10 === 9 ? 2200 : 120);   // pausas: passos de desfazer separados
+    }
+    await espera(2500);
+  });
+  const mem1 = performance.memory ? (performance.memory.usedJSHeapSize / 1048576).toFixed(0) : '?';
+  await cena('desfazer 8x', async () => {
+    for (let i = 0; i < 8; i++) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); await espera(300); }
+    return { voltou: p.isConnected ? p.textContent.replace(/​/g, '') === (() => { const d = document.createElement('div'); d.innerHTML = antes; return d.textContent.replace(/​/g, ''); })() : 'p trocado' };
+  });
+  await cena('rascunho 2x (pagehide)', async () => {
+    const t = []; for (let i = 0; i < 2; i++) { const t0 = performance.now(); window.dispatchEvent(new Event('pagehide')); t.push(+(performance.now() - t0).toFixed(1)); await espera(300); }
+    return { cada: t };
+  });
+  await cena('parado 5 s', async () => { await espera(5000); });
+  log('memória JS ' + mem1 + ' MB; por tipo: ' + JSON.stringify(Object.fromEntries(Object.entries(B.porTipo).map(([k, v]) => [k, +v.toFixed(0)]))));
+  log('erros: ' + (B.erros.length ? B.erros.slice(0, 8).join(' | ') : 'nenhum'));
+  log('FIM');
+})();
+</script>
+</body></html>
