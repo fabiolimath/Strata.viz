@@ -5,11 +5,14 @@
 - Desempenho do Studio ao editar aulas longas: as marcações e os desenhos só refazem a numeração, os
   pontos das fórmulas, as notas e os grupos de âncoras quando o texto, o modo ou o tamanho da janela
   mudou (passar o mouse, mover o cursor e focar camada só redesenham), e medem todos os alvos de uma
-  vez. O desfazer reaproveita a cópia dos blocos que não mudaram, em vez de copiar e comparar a
-  apostila inteira a cada passo. O rascunho automático só é gravado quando há mudança, e a cópia de
-  20 s espera o navegador ficar ocioso. As camadas são contadas de novo só quando mudam, e a seleção
-  só procura fórmulas e âncoras dentro dela. As fórmulas usam um único cache de letras (fontCache
-  global do MathJax), o que diminui o documento e acelera desenho e desfazer.
+  vez. Passar o mouse numa âncora não conta mais como mudança no documento (a faixa pintada atrás das
+  fórmulas da camada é só estado da tela), e o tamanho dos textos das marcações fica guardado em vez
+  de ser medido a cada desenho. O desfazer guarda só o texto dos blocos que mudaram e, ao voltar,
+  refaz só esses, em vez de copiar e comparar a apostila inteira a cada passo. O rascunho automático
+  só é gravado quando há mudança, e a cópia de 20 s espera o navegador ficar ocioso. As camadas são
+  contadas de novo só quando mudam, e a seleção só procura fórmulas e âncoras dentro dela. As
+  fórmulas usam um único cache de letras (fontCache global do MathJax), o que diminui o documento e
+  acelera desenho e desfazer.
 - Nomes das versões: a versão completa, em que se escreve, é o **Strata Studio**; a versão para
   publicar, só com leitura e apresentação, é o **Strata Player** (Strata.viz segue como nome do
   projeto). No menu do Studio, Exportar ▸ **Para Strata Player…**, **Para usar offline (Studio)** e
