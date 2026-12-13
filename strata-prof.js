@@ -1,6 +1,5 @@
-window.__P={};const __T=(k,f)=>{const t=performance.now();try{return f()}finally{const P=window.__P;P[k]=(P[k]||0)+performance.now()-t;P[k+'#']=(P[k+'#']||0)+1}};
-(()=>{for(const [o,k] of [[Element.prototype,'getBoundingClientRect'],[Element.prototype,'getClientRects'],[Range.prototype,'getBoundingClientRect'],[Range.prototype,'getClientRects']]){const g=o[k];o[k]=function(){const t=performance.now();try{return g.apply(this,arguments)}finally{const P=window.__P;const n=(o===Range.prototype?'R.':'E.')+k;P[n]=(P[n]||0)+performance.now()-t;P[n+'#']=(P[n+'#']||0)+1}}}
-for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,k);Object.defineProperty(HTMLElement.prototype,k,{get(){const t=performance.now();try{return d.get.call(this)}finally{const P=window.__P;P['offset']=(P['offset']||0)+performance.now()-t}}})}})();
+window.__P={};const __T=(k,f)=>{const t=performance.now();try{return f()}finally{const P=window.__P;P[k]=(P[k]||0)+performance.now()-t}};const __M=k=>{const t=performance.now(),P=window.__P;if(__M.k)P[__M.k]=(P[__M.k]||0)+t-__M.l;__M.k=k;__M.l=t};
+(()=>{for(const k of ['offsetWidth','offsetHeight']){const d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,k);Object.defineProperty(HTMLElement.prototype,k,{get(){const t=performance.now();try{return d.get.call(this)}finally{const P=window.__P;P['offset']=(P['offset']||0)+performance.now()-t}}})}})();
 /*!
  * Strata.viz — editor visual de aulas em camadas
  * https://github.com/fabiolimath/Strata.viz · Licença MIT · (c) 2026 Fabio Lima
@@ -642,8 +641,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     MUDA.obsCab = new MutationObserver(rs => { MUDA.cab += rs.length; });
     MUDA.obsCab.observe(document.head, { subtree: true, childList: true, characterData: true, attributes: true });
     MUDA.obsCab.observe(document.documentElement, { attributes: true });
-    function lerMudancas(...__a){return __T("lerMudancas",()=>lerMudancas__.apply(this,__a))}
-    function lerMudancas__() { anotarMudancas(MUDA.obs.takeRecords()); MUDA.cab += MUDA.obsCab.takeRecords().length; }
+    function lerMudancas() { anotarMudancas(MUDA.obs.takeRecords()); MUDA.cab += MUDA.obsCab.takeRecords().length; }
     // mudança que o observador não vê (o conteúdo de um <template> fica fora da árvore)
     function mudouAqui(no) {
       lerMudancas(); MUDA.tudo++; MUDA.prep++; MUDA.cam++;
@@ -692,8 +690,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     const AULA = { passos: [], k: 0 };
     function emAula() { return document.body.classList.contains('aula'); }
     const CAM = { versao: -1, passos: [] };
-    function contarCamadas(...__a){return __T("contarCamadas",()=>contarCamadas__.apply(this,__a))}
-    function contarCamadas__() {
+    function contarCamadas() {
       // sem mudança nas camadas desde a última contagem: a mesma lista (chamada a cada movimento do cursor)
       lerMudancas();
       if (CAM.versao === MUDA.cam) { AULA.passos = CAM.passos; return; }
@@ -2076,7 +2073,8 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     // ela será criada), objetos selecionados, função Selecionar, objetos recortados (Ctrl+X) e o 1º termo da ligação
     const FERR = { tipo: null, camada: null, range: null, sel: [], selecionar: false, recorte: null, pendente: null };
     const MK = { formas: [], pairadas: new Set(), rascunho: null, existente: null, range: null, esc: [], arrasto: null, drag: null, foco: null, arrastoCamada: null };
-    function svgEl(tag, at, pai) { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pai) pai.append(e); if (MK.coletor) MK.coletor.push(e); return e; }
+    function svgEl(...__a){return __T("svgEl",()=>svgEl__.apply(this,__a))}
+    function svgEl__(tag, at, pai) { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); if (pai) pai.append(e); if (MK.coletor) MK.coletor.push(e); return e; }
     // ---------- sobreposições (marcações e desenhos) e a camada a que pertencem ----------
     // Camadas criadas por um bloco de código (.fragment dentro da .codigo-saida) são refeitas a cada abertura:
     // as sobreposições delas ficam guardadas no próprio bloco (div.codigo > span.marca), com o número da camada
@@ -2094,8 +2092,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
       if (doCodigo(f)) { const b = f.closest('div.codigo'); return [...b.querySelectorAll(':scope > .marca')].filter(m => camadaDe(m) === f); }
       return [...f.querySelectorAll('.marca')].filter(m => camadaDe(m) === f);
     }
-    function sobrePasso(...__a){return __T("sobrePasso",()=>sobrePasso__.apply(this,__a))}
-    function sobrePasso__(p) { return p ? p.els.flatMap(sobreposicoesDe) : []; }
+    function sobrePasso(p) { return p ? p.els.flatMap(sobreposicoesDe) : []; }
     // a camada tem algo que aparece (texto, fórmula, imagem...), além da âncora e das sobreposições
     function temConteudo(els) {
       return els.some(f => {
@@ -2130,8 +2127,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
       l.forEach(t => { t.pts = t.pts.map(([x, y]) => [(R0.P.left + x * R0.k - R1.P.left) / R1.k, (R0.P.top + R0.y0 + y * R0.k - R1.P.top - R1.y0) / R1.k]); });
       m.dataset.tracos = escreverTracos(l);
     }
-    function alvosDe(...__a){return __T("alvosDe",()=>alvosDe__.apply(this,__a))}
-    function alvosDe__(nome) {
+    function alvosDe(nome) {
       if (!/^[\w-]+$/.test(nome)) return [];
       if (MEDIDAS) return (MEDIDAS.alvos || (MEDIDAS.alvos = todosOsAlvos())).get(nome) || [];
       return [...document.querySelectorAll('.apostila svg .mk-' + nome + ', .apostila [data-mk="' + nome + '"]')];
@@ -2166,21 +2162,18 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
       if (modelo === 'pendente') return null;
       const t = modelo.cloneNode(true); t.style.color = cor; return t;
     }
-    function camadaHtml(...__a){return __T("camadaHtml",()=>camadaHtml__.apply(this,__a))}
-    function camadaHtml__(pag) {
+    function camadaHtml(pag) {
       let d = pag.querySelector(':scope > .tinta-html');
       if (!d) { d = document.createElement('div'); d.className = 'tinta-html'; d.setAttribute('aria-hidden', 'true'); d.setAttribute('contenteditable', 'false'); pag.append(d); }
       return d;
     }
-    function tinta(...__a){return __T("tinta",()=>tinta__.apply(this,__a))}
-    function tinta__(pag) {
+    function tinta(pag) {
       let s = pag.querySelector(':scope > svg.tinta');
       if (!s) { s = svgEl('svg', { class: 'tinta', 'aria-hidden': 'true', contenteditable: 'false' }); pag.append(s); }
       return s;
     }
     // retângulos de um alvo, em coordenadas da página; texto quebrado em linhas dá um por linha
-    function caixasDe(...__a){return __T("caixasDe",()=>caixasDe__.apply(this,__a))}
-    function caixasDe__(e) {
+    function caixasDe(e) {
       if (MEDIDAS && MEDIDAS.caixas.has(e)) return MEDIDAS.caixas.get(e);
       const r = medirCaixas(e);
       if (MEDIDAS) MEDIDAS.caixas.set(e, r);
@@ -2221,45 +2214,67 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     var MEDIDAS = null;
     function desenharMarcas(...__a){return __T("desenharMarcas",()=>desenharMarcas__.apply(this,__a))}
     function desenharMarcas__(novas) {
+      __M("L2212");
       lerMudancas();
+      __M("L2213");
       const tela = document.body.className + '|' + document.documentElement.className + '|' + NUM_OK + '|' + typeof tipoDaLista + typeof novoIdNota;
       const arrumar = desenharMarcas.forcar || PREP.versao !== MUDA.prep || PREP.tela !== tela;
       desenharMarcas.forcar = false;
       // a âncora da camada em que a ferramenta está inserindo fica destacada
+      __M("L2217");
       const af = FERR.tipo && FERR.camada && FERR.camada.isConnected && passoDe(FERR.camada), aaf = af && af.els[0].querySelector(':scope > .ancora-camada');
+      __M("L2218");
       document.querySelectorAll('.ancora-camada.da-ferr').forEach(a => { if (a !== aaf) a.classList.remove('da-ferr'); });
       if (aaf) aaf.classList.add('da-ferr');
+      __M("L2220");
       document.querySelectorAll('.apostila .codigo-saida .fragment').forEach(g => g.classList.toggle('da-ferr', !!FERR.tipo && g === FERR.camada));
+      __M("L2221");
       if (arrumar && NUM_OK) numerar();
+      __M("L2222");
       document.querySelectorAll('.apostila svg.tinta, .apostila .tinta-html').forEach(s => s.replaceChildren());
+      __M("L2223");
       const lista = [...document.querySelectorAll('.apostila .marca')];
       if (DS.rascunho) lista.push(DS.rascunho);
       // a marcação em edição (ou sob o mouse, no modo edição) fica em destaque; as outras, apagadas
+      __M("L2226");
       MK.formas = []; MK.posTexto = new Map();
+      __M("L2227");
       if (arrumar && document.body.classList.contains('editando') && !document.body.classList.contains('escolhendo')) garantirPontos();
+      __M("L2228");
       const editando = document.body.classList.contains('editando');
+      __M("L2229");
       const pairadas = !FERR.tipo && editando ? MK.pairadas : new Set();
       // camada selecionada (âncora): as sobreposições dela ficam em destaque
+      __M("L2231");
       const dela = !FERR.tipo && editando && CAMADA_SEL && CAMADA_SEL.isConnected ? new Set(sobrePasso(passoDe(CAMADA_SEL))) : new Set();
       // com uma ferramenta ligada: as selecionadas em destaque (tracejadas, se recortadas); as de outras camadas, apagadas
+      __M("L2233");
       const daFerr = FERR.tipo && FERR.camada && FERR.camada.isConnected ? new Set(sobrePasso(passoDe(FERR.camada))) : new Set();
+      __M("L2234");
       const estado = m => FERR.tipo ? (FERR.recorte && FERR.recorte.includes(m) ? 'recorte' : FERR.sel.includes(m) ? 'foco' : daFerr.has(m) ? (FERR.tipo === 'marca' ? 'quadro' : '') : m === DS.rascunho ? '' : 'apagada')
         : (pairadas.has(m) || dela.has(m) ? 'foco' : '');
+      __M("L2236");
       if (arrumar) {
         if (typeof tipoDaLista === 'function') numerarListas();
         if (typeof novoIdNota === 'function') sincronizarNotas();
         ajustarFimDeLinha();
       } else atualizarBalao();
       // camada que acabou de entrar: as sobreposições animam depois do conteúdo (que leva .25s para aparecer)
+      __M("L2242");
       const atrasos = new Map();
+      __M("L2243");
       if (novas) for (const p of AULA.passos) if (p.els.some(e => novas.has(e))) { const t = temConteudo(p.els) ? .3 : 0; p.els.forEach(e => atrasos.set(e, t)); }
+      __M("L2244");
       const ativas = lista.filter(marcaAtiva);
+      __M("L2245");
       MEDIDAS = { caixas: new Map(), refs: new Map(), alvos: null };
       try {
+      __M("L2247");
       for (const m of ativas) {   // primeiro mede tudo...
         if (m.dataset.tipo === 'desenho') refDesenho(m);
         else for (const n of (m.dataset.marca || '').split(/\s+/)) if (n) alvosDe(n).forEach(caixasDe);
       }
+      __M("L2251");
       for (const m of ativas) {   // ...depois desenha
         const f = camadaDe(m), anima = !!(novas && f && novas.has(f));
         if (!anima && PISCA_SOBRE && PISCA_SOBRE.has(m)) { MK.coletor = []; desenharUma(m, false, estado(m)); MK.coletor.forEach(e => e.classList.add('sobre-pisca')); MK.coletor = null; continue; }
@@ -2269,8 +2284,11 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
         if (t) el.forEach(e => { if (!e.classList.contains('anima')) return; e.style.animationDelay = ((parseFloat(e.style.animationDelay) || 0) + t) + 's'; e.style.animationFillMode = 'both'; });
       }
       } finally { MEDIDAS = null; }
+      __M("L2260");
       lerMudancas(); PREP.versao = MUDA.prep; PREP.tela = tela;   // o que a arrumação mudou já está arrumado
+      __M("L2261");
       desenharAlcas(); desenharAlcasDesenho(); posXSobre(); posTexto();
+      __M(null);
     }
     // âncoras no fim de um parágrafo não ocupam lugar na linha: podem passar da margem direita
     // em vez de empurrar o fim da linha para baixo
@@ -2638,8 +2656,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
       if (!FERR.tipo) desenharMarcas();
     }
     // sobreposição cujo desenho está sob o mouse; de preferência, uma da camada selecionada
-    function sobreEm(...__a){return __T("sobreEm",()=>sobreEm__.apply(this,__a))}
-    function sobreEm__(ev, soDaSelecionada) {
+    function sobreEm(ev, soDaSelecionada) {
       const pag = ev.target.closest && ev.target.closest('section.pagina'); if (!pag) return null;
       const P = pag.getBoundingClientRect(), x = ev.clientX - P.left, y = ev.clientY - P.top;
       const sob = f => f.pag === pag && x >= f.x && x <= f.x + f.w && y >= f.y && y <= f.y + f.h;
@@ -2702,8 +2719,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     // clicado com o Texto do desenho), na cor e no tamanho dele. Enter ou clicar fora conclui; Esc desfaz.
     // Texto vazio apaga a marcação de texto e o texto do desenho (a seta do risco fica, sem texto).
     const TXT = { m: null, el: null, antes: '' };
-    function guardarPosTexto(...__a){return __T("guardarPosTexto",()=>guardarPosTexto__.apply(this,__a))}
-    function guardarPosTexto__(m, pag, x, y, modo, k, cor) { if (!MK.posTexto.has(m)) MK.posTexto.set(m, { pag, x, y, modo, k, cor }); }
+    function guardarPosTexto(m, pag, x, y, modo, k, cor) { if (!MK.posTexto.has(m)) MK.posTexto.set(m, { pag, x, y, modo, k, cor }); }
     function editarTexto(m, novo) {
       if (TXT.m === m) { posTexto(); TXT.el.focus(); return; }
       if (TXT.m) fecharTexto();
@@ -2736,8 +2752,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
       sujo(true); mostrarFerr(); desenharMarcas();
     }
     // a caixa fica onde o texto é desenhado (o texto em si some enquanto se escreve)
-    function posTexto(...__a){return __T("posTexto",()=>posTexto__.apply(this,__a))}
-    function posTexto__() {
+    function posTexto() {
       const el = TXT.el; if (!el) return;
       const p = MK.posTexto && MK.posTexto.get(TXT.m);
       if (!p || !TXT.m.isConnected) { el.style.display = 'none'; return; }
@@ -2780,8 +2795,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
       return simplificar(pts.slice(0, im + 1), eps).slice(0, -1).concat(simplificar(pts.slice(im), eps));
     }
     // referência do desenho: página, esquerda da página e alto do bloco da âncora (em px da tela) e escala
-    function refDesenho(...__a){return __T("refDesenho",()=>refDesenho__.apply(this,__a))}
-    function refDesenho__(m) {
+    function refDesenho(m) {
       if (MEDIDAS && MEDIDAS.refs.has(m)) return MEDIDAS.refs.get(m);
       const r = medirRefDesenho(m);
       if (MEDIDAS) MEDIDAS.refs.set(m, r);
@@ -3065,8 +3079,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     // na ferramenta de desenho, escolher uma ferramenta volta a desenhar
     document.querySelectorAll('#painel-desenho [data-ferr]').forEach(b => b.addEventListener('click', () => { if (FERR.selecionar) { FERR.selecionar = false; FERR.sel = []; mostrarFerr(); desenharMarcas(); } }));
     // × no canto inferior direito da moldura dos selecionados
-    function posXSobre(...__a){return __T("posXSobre",()=>posXSobre__.apply(this,__a))}
-    function posXSobre__() {
+    function posXSobre() {
       const b = $('b-x-sobre'); if (!b) return;
       const sel = FERR.tipo && !FERR.recorte ? FERR.sel : [];
       const fs = MK.formas.filter(f => sel.includes(f.m));
@@ -3079,8 +3092,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     // ---------- desenho selecionado: mover, girar e redimensionar ----------
     const GESTO = { g: null };
     function umDesenho() { return FERR.tipo === 'desenho' && !FERR.recorte && FERR.sel.length === 1 && FERR.sel[0].isConnected ? FERR.sel[0] : null; }
-    function desenharAlcasDesenho(...__a){return __T("desenharAlcasDesenho",()=>desenharAlcasDesenho__.apply(this,__a))}
-    function desenharAlcasDesenho__() {
+    function desenharAlcasDesenho() {
       document.querySelectorAll('.alca-ds').forEach(a => a.remove());
       const m = umDesenho(); if (!m) return;
       const R = refDesenho(m), t = lerTracos(m.dataset.tracos)[0]; if (!R || !t || t.ferr === 'texto') return;   // texto: só mover (tamanho pela espessura)
@@ -3357,8 +3369,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     });
 
     // ---------- alças: redimensionar o termo marcado (fórmula ou texto) ----------
-    function desenharAlcas(...__a){return __T("desenharAlcas",()=>desenharAlcas__.apply(this,__a))}
-    function desenharAlcas__() {
+    function desenharAlcas() {
       document.querySelectorAll('.alca-marca').forEach(a => a.remove());
       const um = FERR.tipo === 'marca' && FERR.sel.length === 1 && !FERR.recorte ? FERR.sel[0] : null;
       if (!document.body.classList.contains('escolhendo') || !um || MK.alca) return;
@@ -3496,8 +3507,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     }
     // passos (camadas) do modo apresentação; elementos com o mesmo data-junto formam um passo só
     function passos() { contarCamadas(); return AULA.passos; }
-    function passoDe(...__a){return __T("passoDe",()=>passoDe__.apply(this,__a))}
-    function passoDe__(f) { return passos().find(p => p.els.includes(f)); }
+    function passoDe(f) { return passos().find(p => p.els.includes(f)); }
     function cabeca(f) { const p = passoDe(f); return !!p && p.els[0] === f; }
     // Enter que divide um bloco: o navegador copia a classe fragment para a linha nova, que viraria
     // uma camada nova. A linha nova (e os trechos de camada divididos) entram junto com a camada de onde saíram.
@@ -3668,8 +3678,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
       desenharMarcas();   // as sobreposições da camada selecionada ficam em destaque
     }
     // o fundo da fórmula cobre só o que aparece (um \phantom no começo não ganha fundo)
-    function faixaVisivel(...__a){return __T("faixaVisivel",()=>faixaVisivel__.apply(this,__a))}
-    function faixaVisivel__(c) {
+    function faixaVisivel(c) {
       const v = c.querySelector(':scope > svg'); if (!v) return;
       const R = v.getBoundingClientRect(); let a = Infinity, b = -Infinity;
       v.querySelectorAll('use, path, rect, text').forEach(g => {
@@ -3901,15 +3910,13 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
       document.body.appendChild(b);
       return GRUPOS.balao = b;
     }
-    function fecharBalao(...__a){return __T("fecharBalao",()=>fecharBalao__.apply(this,__a))}
-    function fecharBalao__() {
+    function fecharBalao() {
       clearTimeout(GRUPOS.tAbrir); clearTimeout(GRUPOS.tFechar); GRUPOS.tAbrir = GRUPOS.tFechar = 0;
       GRUPOS.mostrado = null; if (GRUPOS.balao) GRUPOS.balao.hidden = true;
       document.querySelectorAll('.apostila .codigo-saida .pairada').forEach(g => g.classList.remove('pairada'));
     }
     function fecharBalaoLogo() { if (!GRUPOS.tFechar) GRUPOS.tFechar = setTimeout(fecharBalao, 300); }
-    function mostrarBalao(...__a){return __T("mostrarBalao",()=>mostrarBalao__.apply(this,__a))}
-    function mostrarBalao__(g, por, vao) {
+    function mostrarBalao(g, por, vao) {
       if (!g.every(a => a.isConnected)) return fecharBalao();
       const b = balaoAncoras(); GRUPOS.mostrado = { g, por, vao };
       b.replaceChildren();
@@ -3961,8 +3968,7 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
       if (typeof comAtualizar === 'function') comAtualizar();
     }
     // balão da barra roxa de um bloco de código: uma âncora por camada criada pelo código (sem arrastar)
-    function mostrarBalaoCodigo(...__a){return __T("mostrarBalaoCodigo",()=>mostrarBalaoCodigo__.apply(this,__a))}
-    function mostrarBalaoCodigo__(s, por, cursorNoBloco) {
+    function mostrarBalaoCodigo(s, por, cursorNoBloco) {
       const fs = s.isConnected ? [...s.querySelectorAll('.fragment')] : [];
       if (!fs.length) return fecharBalao();
       const ab = ancoraDoBloco(s);   // o bloco também é camada: a âncora dele entra no grupo, antes das do código
@@ -4000,16 +4006,14 @@ for(const k of ['offsetWidth','offsetHeight','offsetTop','offsetLeft']){const d=
     }
     function camadaDoFoco() { const m = MK.foco; return m && m.nodeType === 1 ? (m.classList.contains('marca') ? camadaDe(m) : m) : null; }
     // saída de bloco de código cujo grupo de camadas está em uso: camada do código selecionada ou da ferramenta
-    function codigoEmUso(...__a){return __T("codigoEmUso",()=>codigoEmUso__.apply(this,__a))}
-    function codigoEmUso__() {
+    function codigoEmUso() {
       const f = FERR.tipo ? FERR.camada : CAMADA_SEL;
       if (f && f.isConnected && doCodigo(f)) return f.closest('.codigo-saida');
       if (f && f.isConnected && f.matches('div.linha-objeto')) { const a = f.querySelector(':scope > .ancora-camada.do-bloco'); if (a) return f.querySelector('.codigo-saida[data-camadas]'); }
       return null;
     }
     // o grupo em que está o cursor (encostado numa âncora dele, ou com uma âncora dele selecionada) e o vão do cursor
-    function grupoNoCursor(...__a){return __T("grupoNoCursor",()=>grupoNoCursor__.apply(this,__a))}
-    function grupoNoCursor__() {
+    function grupoNoCursor() {
       const s = getSelection(); if (!s.rangeCount) return null;
       const r = s.getRangeAt(0), n = noDe(r.startContainer);
       if (!n || !n.closest('.apostila section.pagina') || n.closest('#editor-eq')) return null;
