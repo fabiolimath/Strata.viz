@@ -84,7 +84,10 @@
     c.tex.inlineMath = c.tex.inlineMath || [['\\(', '\\)']];
     c.tex.displayMath = c.tex.displayMath || [['\\[', '\\]']];
     c.tex.macros = Object.assign({}, MACROS, c.tex.macros || {});
-    c.svg = Object.assign({ fontCache: 'local' }, c.svg || {});
+    // fontCache global: cada letra das fórmulas é desenhada uma vez (num <svg> escondido) e as fórmulas a
+    // reutilizam com <use>; com 'local', cada fórmula levava a própria cópia de cada letra (HTML 2 a 3 vezes maior,
+    // e mais trabalho para copiar páginas, desfazer e redesenhar)
+    c.svg = Object.assign({ fontCache: 'global' }, c.svg || {});
     c.startup = c.startup || {};
     c.startup.typeset = false;             // o Strata guarda o LaTeX e depois tipografa
     const pageReadyPagina = c.startup.pageReady;
@@ -600,6 +603,49 @@
     // versão do documento: os comentários dos leitores valem para a versão em que foram escritos
     const mainIni = document.querySelector('main.apostila');
     var VERSAO_INICIAL = mainIni.dataset.versao || versaoDe(mainIni);
+    // ---------- o que mudou na apostila desde a última vez que se olhou ----------
+    // Um MutationObserver anota em contadores as mudanças do <main> (menos o desenho das sobreposições,
+    // que é refeito a cada desenho). Assim o desenho, o desfazer, as camadas e o rascunho só refazem o
+    // trabalho caro quando o documento mudou, e o desfazer copia só os blocos de topo que mudaram.
+    //   tudo: qualquer mudança no <main>; prep: menos as classes que só marcam estado da tela;
+    //   cam: o que muda as camadas (nós, classe fragment, data-junto); cab: <head> e atributos do <html>;
+    //   porNo: bloco de topo do <main> → valor de "tudo" na última mudança dele (fora as classes de tela).
+    const MUDA = { tudo: 0, prep: 0, cam: 0, cab: 0, porNo: new WeakMap(), raiz: mainIni, obs: null, obsCab: null };
+    // classes que só marcam estado da tela (seleção, foco, mouse, grupos de âncoras): o desfazer as tira da cópia
+    const CLASSES_DE_TELA = new Set(['eq-sel', 'na-selecao', 'da-ferr', 'camada-foco', 'na-camada', 'pairada', 'editando-agora', 'ligada', 'em-grupo', 'no-grupo', 'no-cursor']);
+    const ehDesenho = n => n.nodeType === 1 && n.matches('svg.tinta, .tinta-html');
+    function blocoDeTopo(n) { while (n && n.parentNode !== MUDA.raiz) n = n.parentNode; return n; }
+    function anotarMudancas(recs) {
+      for (const r of recs) {
+        const t = r.target, el = t.nodeType === 1 ? t : t.parentElement;
+        if (el && el.closest('svg.tinta, .tinta-html')) continue;   // desenho das sobreposições
+        if (r.type === 'childList' && [...r.addedNodes, ...r.removedNodes].every(ehDesenho)) continue;   // svg.tinta criado na página
+        let soTela = false, fragmento = false;
+        if (r.type === 'attributes' && r.attributeName === 'class') {
+          const antes = new Set((r.oldValue || '').split(/\s+/).filter(Boolean)), agora = new Set((t.getAttribute('class') || '').split(/\s+/).filter(Boolean));
+          const dif = [...antes].filter(x => !agora.has(x)).concat([...agora].filter(x => !antes.has(x)));
+          if (!dif.length) continue;
+          soTela = dif.every(x => CLASSES_DE_TELA.has(x)); fragmento = dif.includes('fragment');
+        }
+        MUDA.tudo++;
+        if (r.type === 'childList' || fragmento || r.attributeName === 'data-junto') MUDA.cam++;
+        if (soTela) continue;
+        MUDA.prep++;
+        const b = blocoDeTopo(t); if (b) MUDA.porNo.set(b, MUDA.tudo);
+      }
+    }
+    MUDA.obs = new MutationObserver(anotarMudancas);
+    MUDA.obs.observe(mainIni, { subtree: true, childList: true, characterData: true, attributes: true, attributeOldValue: true });
+    MUDA.obsCab = new MutationObserver(rs => { MUDA.cab += rs.length; });
+    MUDA.obsCab.observe(document.head, { subtree: true, childList: true, characterData: true, attributes: true });
+    MUDA.obsCab.observe(document.documentElement, { attributes: true });
+    function lerMudancas() { anotarMudancas(MUDA.obs.takeRecords()); MUDA.cab += MUDA.obsCab.takeRecords().length; }
+    // mudança que o observador não vê (o conteúdo de um <template> fica fora da árvore)
+    function mudouAqui(no) {
+      lerMudancas(); MUDA.tudo++; MUDA.prep++; MUDA.cam++;
+      const b = blocoDeTopo(no); if (b) MUDA.porNo.set(b, MUDA.tudo);
+    }
+    const versaoDoBloco = n => MUDA.porNo.get(n) || 0;
     mainIni.querySelectorAll('div.codigo').forEach(b => { const e = rodarCodigo(b); if (e) console.warn('[strata] erro num bloco de código:', e); });
     mathjaxCarregado = carregarMathJax();
     mathjaxCarregado.catch(() => console.warn('[strata] MathJax não carregou (sem internet?)'));
@@ -641,7 +687,11 @@
     // como ela está agora (inclusive com edições ainda não salvas).
     const AULA = { passos: [], k: 0 };
     function emAula() { return document.body.classList.contains('aula'); }
+    const CAM = { versao: -1, passos: [] };
     function contarCamadas() {
+      // sem mudança nas camadas desde a última contagem: a mesma lista (chamada a cada movimento do cursor)
+      lerMudancas();
+      if (CAM.versao === MUDA.cam) { AULA.passos = CAM.passos; return; }
       const passos = [];
       // agrupa elementos com o mesmo data-junto em uma única camada
       document.querySelectorAll('.apostila .fragment').forEach(el => {
@@ -650,7 +700,7 @@
         if (j && ult && ult.junto === j) ult.els.push(el);
         else passos.push({ junto: j, els: [el] });
       });
-      AULA.passos = passos;
+      AULA.passos = CAM.passos = passos; CAM.versao = MUDA.cam;
     }
     function atualizarContador() { document.getElementById('contador').textContent = AULA.k + ' / ' + AULA.passos.length; comAtualizar(); }
     // mostra as k primeiras camadas (k = número da camada atual)
@@ -1573,10 +1623,21 @@
       abrirEditor(c, null, c.dataset.tex || '', c.dataset.display === '1');
     });
     // fórmulas dentro da seleção ficam destacadas
+    // (só olha dentro da seleção e nos que já estavam marcados: o cursor anda sem percorrer todas as fórmulas)
     document.addEventListener('selectionchange', () => {
       const sel = getSelection(), r = sel.rangeCount && !sel.isCollapsed && document.body.classList.contains('editando') ? sel.getRangeAt(0) : null;
-      document.querySelectorAll('.apostila mjx-container').forEach(c => c.classList.toggle('eq-sel', !!r && r.intersectsNode(c)));
-      document.querySelectorAll('.apostila .marca, .apostila .ancora-camada').forEach(c => c.classList.toggle('na-selecao', !!r && r.intersectsNode(c)));
+      const ca = r && r.commonAncestorContainer, raiz = ca && (ca.nodeType === 1 ? ca : ca.parentElement);
+      const marcar = (seletor, classe) => {
+        const dentro = new Set();
+        if (raiz) {
+          raiz.querySelectorAll(seletor).forEach(c => { if (r.intersectsNode(c)) dentro.add(c); });
+          for (let e = raiz; e; e = e.parentElement) if (e.matches(seletor) && r.intersectsNode(e)) dentro.add(e);
+        }
+        document.querySelectorAll(seletor.split(', ').map(x => x + '.' + classe).join(', ')).forEach(c => { if (!dentro.has(c)) c.classList.remove(classe); });
+        dentro.forEach(c => { if (!c.classList.contains(classe)) c.classList.add(classe); });
+      };
+      marcar('.apostila mjx-container', 'eq-sel');
+      marcar('.apostila .marca, .apostila .ancora-camada', 'na-selecao');
     });
     // clicar numa área vazia da página fecha os diálogos (equação, marcação) sem salvar
     const VAZIO = 'section.pagina, main.apostila, body, html';
@@ -2065,7 +2126,17 @@
     }
     function alvosDe(nome) {
       if (!/^[\w-]+$/.test(nome)) return [];
+      if (MEDIDAS) return (MEDIDAS.alvos || (MEDIDAS.alvos = todosOsAlvos())).get(nome) || [];
       return [...document.querySelectorAll('.apostila svg .mk-' + nome + ', .apostila [data-mk="' + nome + '"]')];
+    }
+    // os alvos de todos os nomes de uma vez (em vez de uma busca no documento inteiro por marcação), na ordem do documento
+    function todosOsAlvos() {
+      const mapa = new Map(), por = (n, e) => { const l = mapa.get(n); if (l) { if (l[l.length - 1] !== e) l.push(e); } else mapa.set(n, [e]); };
+      document.querySelectorAll('.apostila svg [class*="mk-"], .apostila [data-mk]').forEach(e => {
+        if (e.parentElement && e.parentElement.closest('svg')) for (const c of (e.getAttribute('class') || '').split(/\s+/)) if (c.startsWith('mk-')) por(c.slice(3), e);
+        if (e.hasAttribute('data-mk')) por(e.getAttribute('data-mk'), e);
+      });
+      return mapa;
     }
     // texto do marcador: trechos entre $...$ viram fórmulas (desenhadas uma vez e guardadas)
     const TEXTOS = new Map();
@@ -2099,6 +2170,12 @@
     }
     // retângulos de um alvo, em coordenadas da página; texto quebrado em linhas dá um por linha
     function caixasDe(e) {
+      if (MEDIDAS && MEDIDAS.caixas.has(e)) return MEDIDAS.caixas.get(e);
+      const r = medirCaixas(e);
+      if (MEDIDAS) MEDIDAS.caixas.set(e, r);
+      return r;
+    }
+    function medirCaixas(e) {
       const pag = e.closest('section.pagina'); if (!pag) return [];
       if (getComputedStyle(e).visibility === 'hidden') return [];
       const P = pag.getBoundingClientRect();
@@ -2124,19 +2201,30 @@
     }
     var NUM_OK = false;   // a numeração (mais abaixo) já pode rodar
     var PISCA_SOBRE = null;   // sobreposições a piscar no próximo desenho (camada escolhida no modo leitura)
+    // Arrumação do texto antes do desenho (numeração, pontos ao lado das fórmulas, notas, grupos de âncoras):
+    // percorre o documento inteiro, então só roda quando o documento, o modo ou o tamanho mudou. Passar o
+    // mouse, focar uma camada ou trocar a seleção só redesenha as sobreposições.
+    const PREP = { versao: -1, tela: '' };
+    // medidas lidas uma vez por desenho, todas antes de desenhar: ler a posição de um alvo logo depois de
+    // pôr um traço na página obrigava o navegador a refazer o layout a cada sobreposição
+    var MEDIDAS = null;
     function desenharMarcas(novas) {
+      lerMudancas();
+      const tela = document.body.className + '|' + document.documentElement.className + '|' + NUM_OK + '|' + typeof tipoDaLista + typeof novoIdNota;
+      const arrumar = desenharMarcas.forcar || PREP.versao !== MUDA.prep || PREP.tela !== tela;
+      desenharMarcas.forcar = false;
       // a âncora da camada em que a ferramenta está inserindo fica destacada
       const af = FERR.tipo && FERR.camada && FERR.camada.isConnected && passoDe(FERR.camada), aaf = af && af.els[0].querySelector(':scope > .ancora-camada');
       document.querySelectorAll('.ancora-camada.da-ferr').forEach(a => { if (a !== aaf) a.classList.remove('da-ferr'); });
       if (aaf) aaf.classList.add('da-ferr');
       document.querySelectorAll('.apostila .codigo-saida .fragment').forEach(g => g.classList.toggle('da-ferr', !!FERR.tipo && g === FERR.camada));
-      if (NUM_OK) numerar();
+      if (arrumar && NUM_OK) numerar();
       document.querySelectorAll('.apostila svg.tinta, .apostila .tinta-html').forEach(s => s.replaceChildren());
       const lista = [...document.querySelectorAll('.apostila .marca')];
       if (DS.rascunho) lista.push(DS.rascunho);
       // a marcação em edição (ou sob o mouse, no modo edição) fica em destaque; as outras, apagadas
       MK.formas = []; MK.posTexto = new Map();
-      if (document.body.classList.contains('editando') && !document.body.classList.contains('escolhendo')) garantirPontos();
+      if (arrumar && document.body.classList.contains('editando') && !document.body.classList.contains('escolhendo')) garantirPontos();
       const editando = document.body.classList.contains('editando');
       const pairadas = !FERR.tipo && editando ? MK.pairadas : new Set();
       // camada selecionada (âncora): as sobreposições dela ficam em destaque
@@ -2145,14 +2233,22 @@
       const daFerr = FERR.tipo && FERR.camada && FERR.camada.isConnected ? new Set(sobrePasso(passoDe(FERR.camada))) : new Set();
       const estado = m => FERR.tipo ? (FERR.recorte && FERR.recorte.includes(m) ? 'recorte' : FERR.sel.includes(m) ? 'foco' : daFerr.has(m) ? (FERR.tipo === 'marca' ? 'quadro' : '') : m === DS.rascunho ? '' : 'apagada')
         : (pairadas.has(m) || dela.has(m) ? 'foco' : '');
-      if (typeof tipoDaLista === 'function') numerarListas();
-      if (typeof novoIdNota === 'function') sincronizarNotas();
-      ajustarFimDeLinha();
+      if (arrumar) {
+        if (typeof tipoDaLista === 'function') numerarListas();
+        if (typeof novoIdNota === 'function') sincronizarNotas();
+        ajustarFimDeLinha();
+      } else atualizarBalao();
       // camada que acabou de entrar: as sobreposições animam depois do conteúdo (que leva .25s para aparecer)
       const atrasos = new Map();
       if (novas) for (const p of AULA.passos) if (p.els.some(e => novas.has(e))) { const t = temConteudo(p.els) ? .3 : 0; p.els.forEach(e => atrasos.set(e, t)); }
-      for (const m of lista) {
-        if (!marcaAtiva(m)) continue;
+      const ativas = lista.filter(marcaAtiva);
+      MEDIDAS = { caixas: new Map(), refs: new Map(), alvos: null };
+      try {
+      for (const m of ativas) {   // primeiro mede tudo...
+        if (m.dataset.tipo === 'desenho') refDesenho(m);
+        else for (const n of (m.dataset.marca || '').split(/\s+/)) if (n) alvosDe(n).forEach(caixasDe);
+      }
+      for (const m of ativas) {   // ...depois desenha
         const f = camadaDe(m), anima = !!(novas && f && novas.has(f));
         if (!anima && PISCA_SOBRE && PISCA_SOBRE.has(m)) { MK.coletor = []; desenharUma(m, false, estado(m)); MK.coletor.forEach(e => e.classList.add('sobre-pisca')); MK.coletor = null; continue; }
         if (!anima) { desenharUma(m, false, estado(m)); continue; }
@@ -2160,6 +2256,8 @@
         const t = atrasos.get(f) || 0, el = MK.coletor; MK.coletor = null;
         if (t) el.forEach(e => { if (!e.classList.contains('anima')) return; e.style.animationDelay = ((parseFloat(e.style.animationDelay) || 0) + t) + 's'; e.style.animationFillMode = 'both'; });
       }
+      } finally { MEDIDAS = null; }
+      lerMudancas(); PREP.versao = MUDA.prep; PREP.tela = tela;   // o que a arrumação mudou já está arrumado
       desenharAlcas(); desenharAlcasDesenho(); posXSobre(); posTexto();
     }
     // âncoras no fim de um parágrafo não ocupam lugar na linha: podem passar da margem direita
@@ -2256,7 +2354,7 @@
         }
       }
     }
-    new ResizeObserver(() => { clearTimeout(desenharMarcas.t); desenharMarcas.t = setTimeout(() => desenharMarcas(), 60); })
+    new ResizeObserver(() => { desenharMarcas.forcar = true; clearTimeout(desenharMarcas.t); desenharMarcas.t = setTimeout(() => desenharMarcas(), 60); })
       .observe(document.querySelector('.apostila'));
 
     // ---------- modo edição: criar e alterar marcações ----------
@@ -2666,6 +2764,12 @@
     }
     // referência do desenho: página, esquerda da página e alto do bloco da âncora (em px da tela) e escala
     function refDesenho(m) {
+      if (MEDIDAS && MEDIDAS.refs.has(m)) return MEDIDAS.refs.get(m);
+      const r = medirRefDesenho(m);
+      if (MEDIDAS) MEDIDAS.refs.set(m, r);
+      return r;
+    }
+    function medirRefDesenho(m) {
       const ancora = m.isConnected ? m : null;
       const bloco = ancora ? (ancora.closest(BLOCOS_L) || ancora.closest('section.pagina')) : DS.bloco;
       const pag = bloco && bloco.closest('section.pagina'); if (!pag) return null;
@@ -3941,7 +4045,7 @@
     // então a apostila guarda o próprio histórico: uma cópia das páginas a cada alteração.
     // Digitação seguida vira um passo só; o que uma mesma ação muda (mesmo clique/tecla) também.
     const HIST = { pilha: [], refazer: [], atual: null, t: 0, texto: false, gesto: 0, ultimo: null, selAntes: null, restaurando: false };
-    const TRANSITORIAS = ['eq-sel', 'na-selecao', 'da-ferr', 'camada-foco', 'na-camada', 'pairada', 'editando-agora', 'ligada', 'em-grupo', 'no-grupo', 'no-cursor'];
+    const TRANSITORIAS = [...CLASSES_DE_TELA];   // classes de estado da tela: não entram na cópia
     function histTexto() { HIST.texto = true; }
     function caminhoDe(no, off) {
       const raiz = document.querySelector('main.apostila'), c = [];
@@ -3964,10 +4068,20 @@
       const a = noDoCaminho(x.a), b = noDoCaminho(x.b); if (!a || !b) return;
       try { const r = document.createRange(); r.setStart(a, x.a.off); r.setEnd(b, x.b.off); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
     }
+    // cópia de cada bloco de topo do <main>, com a versão dele (MUDA.porNo) em que foi tirada: um bloco que
+    // não mudou desde a última foto entra com a mesma cópia (as fotos da pilha a compartilham) em vez de ser
+    // copiado e escrito de novo. Antes, cada foto copiava a apostila inteira, com o desenho das fórmulas.
+    const FOTOS = new WeakMap();   // nó vivo → { v, no, html }
     function foto() {
+      lerMudancas();
       // fórmulas rotuladas para a escolha de termos: na cópia entra a fórmula original
       const esc = new Map((MK.esc || []).map(it => [it.el, it.original]));
+      const partes = [];
       const nos = [...document.querySelector('main.apostila').childNodes].map(n => {
+        // (bloco com <template>: o conteúdo dele muda sem o observador ver; com termos rotulados, a cópia é outra)
+        const reusar = !esc.size && !(n.nodeType === 1 && n.querySelector('template'));
+        const f = reusar && FOTOS.get(n);
+        if (f && f.v === versaoDoBloco(n)) { partes.push(f.html); return f.no; }
         const c = n.cloneNode(true);
         if (c.nodeType === 1 && esc.size) {
           const vivos = n.querySelectorAll('mjx-container.rotulado'), copias = c.querySelectorAll('mjx-container.rotulado');
@@ -3978,10 +4092,15 @@
           tirarFimDeLinha(c);
           TRANSITORIAS.forEach(k => c.querySelectorAll('.' + k).forEach(e => { e.classList.remove(k); if (!e.classList.length) e.removeAttribute('class'); }));
         }
+        const html = c.nodeType === 1 ? c.outerHTML : c.textContent;
+        if (reusar) FOTOS.set(n, { v: versaoDoBloco(n), no: c, html });
+        partes.push(html);
         return c;
       });
-      return { nos, html: nos.map(n => n.nodeType === 1 ? n.outerHTML : n.textContent).join('') };
+      return { nos, partes };
     }
+    // mesma foto: os mesmos textos, bloco a bloco (os blocos reaproveitados são o mesmo texto, sem comparar letra a letra)
+    function mesmaFoto(a, b) { return a.partes.length === b.partes.length && a.partes.every((h, i) => h === b.partes[i]); }
     function editandoTexto() { return document.body.classList.contains('editando'); }
     function histAgendar() {
       if (HIST.restaurando || !editandoTexto()) { HIST.texto = false; return; }
@@ -3993,7 +4112,7 @@
       const texto = HIST.texto; HIST.texto = false;
       if (!HIST.atual || !editandoTexto()) return;
       const novo = foto();
-      if (novo.html === HIST.atual.html) return;
+      if (mesmaFoto(novo, HIST.atual)) return;
       novo.selDepois = selAtual();
       const u = HIST.ultimo;
       // junta com o passo anterior: digitação seguida, ou efeitos da mesma ação
@@ -4016,7 +4135,10 @@
       const marcas = () => [...document.querySelectorAll('.apostila .marca')], mAntes = marcas(), selI = FERR.sel.map(m => mAntes.indexOf(m)).filter(i => i >= 0), selecionar = FERR.selecionar;
       if (ferr) fecharFerr(true);
       $('editor-eq').hidden = true;
-      document.querySelector('main.apostila').replaceChildren(...e.nos.map(n => n.cloneNode(true)));
+      const vivos = e.nos.map(n => n.cloneNode(true));
+      document.querySelector('main.apostila').replaceChildren(...vivos);
+      // os blocos novos são iguais às cópias da foto: a próxima foto reaproveita as que não mudarem
+      lerMudancas(); vivos.forEach((n, i) => { if (!(n.nodeType === 1 && n.querySelector('template'))) FOTOS.set(n, { v: versaoDoBloco(n), no: e.nos[i], html: e.partes[i] }); });
       CAMADA_SEL = null; MK.pairadas = new Set(); MK.formas = []; MK.arrastoCamada = null; ED.alvo = null;
       document.querySelectorAll('.apostila .marca').forEach(prepararIcone);
       iconesCamada(); focarCamada(null);
@@ -5676,7 +5798,7 @@
         if (!inserirBloco(b, r)) return;
         const nx = b.nextElementSibling; if (nx) { b.closest('section.pagina').focus({ preventScroll: true }); cursorEm(nx); }
       } else fecharCodigo(false);
-      b.querySelector(':scope > template').innerHTML = '\n' + cod + '\n';
+      b.querySelector(':scope > template').innerHTML = '\n' + cod + '\n'; mudouAqui(b);
       const erro = rodarCodigo(b); if (erro) avisar('Erro no script do bloco: ' + erro);
       tipografarSaida(b);
       embrulharObjetos(); lerCursor(); contarCamadas(); iconesCamada(); sujo(true); desenharMarcas(); posImagem();
@@ -5853,17 +5975,21 @@
     // ---------- rascunho automático ----------
     // Com alterações não salvas, uma cópia do documento vai para o navegador (localStorage) a cada 20 s
     // e ao fechar a aba. Ao abrir de novo o mesmo arquivo, o Strata oferece recuperar. Salvar apaga a cópia.
-    const RASC = { chave: 'strata-rascunho:' + location.pathname, ultimo: '', avisado: false };
+    // A cópia só é gerada de novo se o documento mudou desde a última (gerar o HTML percorre tudo), e a de
+    // 20 s espera o navegador ficar ocioso, para não travar a digitação.
+    const RASC = { chave: 'strata-rascunho:' + location.pathname, ultimo: '', avisado: false, versao: '' };
     const lerRascunho = () => { try { return JSON.parse(localStorage.getItem(RASC.chave) || 'null'); } catch (e) { return null; } };
-    function apagarRascunho() { RASC.ultimo = ''; try { localStorage.removeItem(RASC.chave); } catch (e) {} }
+    function apagarRascunho() { RASC.ultimo = ''; RASC.versao = ''; try { localStorage.removeItem(RASC.chave); } catch (e) {} }
     function guardarRascunho() {
       if (!ED.sujo || DS.rascunho || document.body.classList.contains('escolhendo')) return;
+      lerMudancas(); const versao = MUDA.tudo + ':' + MUDA.cab;
+      if (versao === RASC.versao) return;   // nada mudou desde a última cópia
       let html; try { html = gerarHTML(); } catch (e) { return; }
-      if (html === RASC.ultimo) return;
-      try { localStorage.setItem(RASC.chave, JSON.stringify({ t: Date.now(), html })); RASC.ultimo = html; }
+      if (html === RASC.ultimo) { RASC.versao = versao; return; }
+      try { localStorage.setItem(RASC.chave, JSON.stringify({ t: Date.now(), html })); RASC.ultimo = html; RASC.versao = versao; }
       catch (e) { if (!RASC.avisado) { RASC.avisado = true; avisar('Rascunho automático: sem espaço no navegador'); } }
     }
-    setInterval(guardarRascunho, 20000);
+    setInterval(() => { if (window.requestIdleCallback) requestIdleCallback(guardarRascunho, { timeout: 5000 }); else guardarRascunho(); }, 20000);
     addEventListener('pagehide', guardarRascunho);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardarRascunho(); });
     const conteudoDe = html => { const d = new DOMParser().parseFromString(html, 'text/html'); const m = d.querySelector('main.apostila'); return { d, m, txt: m ? m.innerHTML.replace(/\s+/g, ' ') : '' }; };
@@ -6503,6 +6629,8 @@
       const raiz = host.shadowRoot || host.attachShadow({ mode: 'open' });
       raiz.innerHTML = '';
       document.querySelectorAll('head link[rel="stylesheet"], head style').forEach(e => raiz.append(e.cloneNode(true)));
+      // as letras das fórmulas (fontCache global) ficam num <svg> do documento, que o shadow DOM não enxerga
+      { const fc = document.getElementById('MJX-SVG-global-cache'); if (fc) raiz.append(fc.cloneNode(true)); }
       const st = document.createElement('style');
       st.textContent = ':host{display:block;overflow:hidden;pointer-events:none}' +
         '.mini{transform-origin:0 0;transform:scale(' + s + ');width:' + W + 'px}' +
