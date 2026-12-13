@@ -627,6 +627,8 @@
           if (!dif.length) continue;
           soTela = dif.every(x => CLASSES_DE_TELA.has(x)); fragmento = dif.includes('fragment');
         }
+        // faixa pintada atrás da fórmula da camada sob o mouse (faixaVisivel): também só estado da tela
+        else if (r.type === 'attributes' && r.attributeName === 'style' && t.nodeName === 'svg' && t.parentNode && t.parentNode.nodeName === 'MJX-CONTAINER') soTela = true;
         MUDA.tudo++;
         if (r.type === 'childList' || fragmento || r.attributeName === 'data-junto') MUDA.cam++;
         if (soTela) continue;
@@ -2208,11 +2210,20 @@
     // medidas lidas uma vez por desenho, todas antes de desenhar: ler a posição de um alvo logo depois de
     // pôr um traço na página obrigava o navegador a refazer o layout a cada sobreposição
     var MEDIDAS = null;
+    // tamanho dos textos das marcações (o mesmo texto, no mesmo tamanho, mede o mesmo): medir cada texto
+    // logo depois de pô-lo na página também obrigava o navegador a refazer o layout a cada sobreposição
+    const TAM_TEXTO = new Map();
+    function tamTexto(t, chave) {
+      let r = TAM_TEXTO.get(chave);
+      if (!r) { r = [t.offsetWidth, t.offsetHeight]; if (r[0]) TAM_TEXTO.set(chave, r); }
+      return r;
+    }
     function desenharMarcas(novas) {
       lerMudancas();
       const tela = document.body.className + '|' + document.documentElement.className + '|' + NUM_OK + '|' + typeof tipoDaLista + typeof novoIdNota;
       const arrumar = desenharMarcas.forcar || PREP.versao !== MUDA.prep || PREP.tela !== tela;
       desenharMarcas.forcar = false;
+      if (arrumar) TAM_TEXTO.clear();
       // a âncora da camada em que a ferramenta está inserindo fica destacada
       const af = FERR.tipo && FERR.camada && FERR.camada.isConnected && passoDe(FERR.camada), aaf = af && af.els[0].querySelector(':scope > .ancora-camada');
       document.querySelectorAll('.ancora-camada.da-ferr').forEach(a => { if (a !== aaf) a.classList.remove('da-ferr'); });
@@ -2333,7 +2344,7 @@
           const t = m === TXT.m ? null : textoMarca(m.dataset.texto || '', cor); if (!t) continue;
           Object.assign(t.style, { left: (dir + 8) + 'px', top: cy + 'px' });
           t.className = 'mk-texto' + a; camadaHtml(c.pag).append(t); if (MK.coletor) MK.coletor.push(t);
-          MK.formas[MK.formas.length - 1].w = dir + 14 + t.offsetWidth - c.x;
+          MK.formas[MK.formas.length - 1].w = dir + 14 + tamTexto(t, '1|' + (m.dataset.texto || ''))[0] - c.x;
         }
         else if (tipo === 'check') traco(s, `M${dir + 5},${cy} L${dir + 11},${cy + 7} L${dir + 24},${cy - 10}`);
         else if (tipo === 'cancela-cima' || tipo === 'cancela-baixo') {
@@ -2348,7 +2359,7 @@
           const t = m === TXT.m ? null : textoMarca(m.dataset.texto ?? '0', cor); if (!t) continue;
           t.className = 'mk-texto' + a; t.style.fontSize = '70%';   // como o \\scriptsize do LaTeX
           camadaHtml(c.pag).append(t); if (MK.coletor) MK.coletor.push(t);
-          const tw = t.offsetWidth, th = t.offsetHeight, tx = ex + 2, ty = cima ? ey - th / 2 + 2 : ey + th / 2 - 4;
+          const [tw, th] = tamTexto(t, '.7|' + (m.dataset.texto ?? '0')), tx = ex + 2, ty = cima ? ey - th / 2 + 2 : ey + th / 2 - 4;
           Object.assign(t.style, { left: tx + 'px', top: ty + 'px' });
           caixa(tx, ty - th / 2, tw + 4, th);
         }
