@@ -234,4 +234,19 @@ document.addEventListener('keydown',e=>{
   setTimeout(()=>{const b=document.getElementById('dbg'); b.textContent=pos+'\n'+b.textContent;},80);
 },true);
 </script>
+<script>
+// F7/F6: cursor posto DEPOIS dos invisíveis (antes da fórmula seguinte), como o Chrome pode pôr num clique; mouseup na linha de cima (F7) ou na de baixo (F6)
+document.addEventListener('keydown',e=>{
+  if(e.key!=='F7'&&e.key!=='F6')return; e.preventDefault();
+  const s=getSelection(); const r0=s.getRangeAt(0); const q=r0.getClientRects(); const g=q.length?q[0]:r0.getBoundingClientRect();
+  const blk=(r0.startContainer.nodeType===1?r0.startContainer:r0.startContainer.parentElement).closest('p,div');
+  const w=document.createTreeWalker(blk,NodeFilter.SHOW_ELEMENT); let m=null,n;
+  while(n=w.nextNode()){ if(n.tagName==='MJX-CONTAINER'&&(r0.comparePoint(n,0)>0)){m=n;break;} }
+  const r=document.createRange(); r.setStartBefore(m); r.collapse(true); s.removeAllRanges(); s.addRange(r);
+  const x=g.left+60, y=e.key==='F7'?(g.top+g.bottom)/2:m.getBoundingClientRect().top+10;
+  document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,clientX:x,clientY:y,button:0}));
+  const pos=e.key+': cursor posto antes da fórmula, mouseup em y='+Math.round(y);
+  setTimeout(()=>{const b=document.getElementById('dbg'); b.textContent=pos+'\n'+b.textContent;},80);
+},true);
+</script>
 </body></html>
