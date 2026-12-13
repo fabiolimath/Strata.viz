@@ -1,11 +1,11 @@
 <!doctype html><meta charset="utf-8"><title>bench</title>
-<pre id="res" style="white-space:pre-wrap;font:12px monospace">rodando</pre>
-<iframe id="f" aria-hidden="true" tabindex="-1" style="position:fixed;left:0;top:0;width:1400px;height:900px;border:0;z-index:-1"></iframe>
+<pre id="res" style="white-space:pre-wrap;font:12px monospace;position:relative;z-index:2;background:#fff;margin:0">rodando</pre>
 <script>
-const nomes=['fourier-velho', 'fourier-novo', 'edolcc-velho', 'edolcc-novo', 'ex3-velho', 'ex3-novo'], res=document.getElementById('res'), f=document.getElementById('f');
+const nomes=['fourier-velho', 'fourier-novo', 'edolcc-velho', 'edolcc-novo', 'ex3-velho', 'ex3-novo'], res=document.getElementById('res');
 (async()=>{ let txt='';
- for(const n of nomes){ f.src=n+'.html?editar'; const t0=Date.now(); let fim=null;
+ for(const n of nomes){ const f=document.createElement('iframe'); f.style.cssText='position:fixed;left:0;top:0;width:1400px;height:900px;border:0;z-index:1';
+  f.src=n+'.html?editar'; document.body.append(f); const t0=Date.now(); let fim=null;
   while(Date.now()-t0<180000){ await new Promise(r=>setTimeout(r,1000)); try{ fim=f.contentWindow.__FIM; }catch(e){} if(fim) break; }
-  txt+='== '+n+' ==\n'+(fim||'SEM FIM')+'\n'; res.textContent=txt+'(seguindo)'; }
- res.textContent=txt+'TUDO PRONTO'; f.remove(); })();
+  f.remove(); txt+='== '+n+' ==\n'+(fim||'SEM FIM')+'\n'; res.textContent=txt+'(seguindo)'; await new Promise(r=>setTimeout(r,1500)); }
+ res.textContent=txt+'TUDO PRONTO'; })();
 </script>
