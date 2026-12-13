@@ -1038,6 +1038,24 @@
       for (let k = 0; k < it.length; k++) { const r = inicioDoItem(it[k]); if (r.comparePoint(no, off) <= 0) return k; }
       return it.length;
     }
+    // Quebra de linha no meio dos espaços invisíveis: quando a linha quebra entre dois itens visíveis
+    // separados só por invisíveis (âncoras, espaços invisíveis), há dois lugares para o cursor ali, o fim
+    // da linha de cima (antes dos invisíveis) e o começo da de baixo (depois deles). As setas e o clique
+    // param nos dois, como num texto comum.
+    function caixaDoItem(t) {
+      if (t.el) return (t.el.matches('mjx-container') && t.el.querySelector('svg') || t.el).getBoundingClientRect();
+      const r = document.createRange(); r.setStart(t.no, t.i); r.setEnd(t.no, t.i + 1);
+      const rs = r.getClientRects(); return rs[rs.length - 1] || r.getBoundingClientRect();
+    }
+    function visivelAntes(it, j) { while (j > 0 && it[j - 1].zw) j--; return j; }   // índice logo depois do último visível antes de j
+    function visivelDepois(it, j) { while (j < it.length && it[j].zw) j++; return j; }   // índice do primeiro visível a partir de j
+    function quebraNosInvisiveis(it, j) {
+      const s = visivelAntes(it, j), e = visivelDepois(it, j);
+      if (s === e || s === 0 || e >= it.length) return null;
+      const A = caixaDoItem(it[s - 1]), D = caixaDoItem(it[e]);
+      if (!A.height || !D.height || D.top < A.bottom - 2) return null;
+      return { s, e, topo: D.top };
+    }
     function porCursor(it, k) {
       const r = document.createRange(), a = it[k - 1], d = it[k];
       if (a && !a.el) r.setStart(a.no, a.i + 1);
@@ -1126,14 +1144,20 @@
         if (k >= it.length) { if (pulou) porCursor(it, it.length); return; }
         else if (it[k].el && it[k].el.matches('.ancora-camada')) { ev.preventDefault(); selecionarAncora(it[k].el); return; }
         else if (pulou && it[k].el && linhaPropria(it[k].el) && it.slice(0, k).some(t => !t.zw)) { /* vindo do texto de cima: para antes da equação destacada */ }
-        else if (it[k].el) { k++; pulou = true; if (!linhaPropria(it[k - 1].el)) while (k < it.length && it[k].zw) k++; else if (k < it.length && it[k].zw) k++; }   // equação destacada: para logo depois dela, na linha dela
+        else if (pulou && quebraNosInvisiveis(it, k)) { /* do fim da linha: para no começo da linha de baixo, antes do que vem nela */ }
+        else if (it[k].el) {   // equação destacada: para logo depois dela, na linha dela
+          k++; pulou = true;
+          if (!linhaPropria(it[k - 1].el)) { if (!quebraNosInvisiveis(it, k)) while (k < it.length && it[k].zw) k++; }   // fórmula no fim da linha: para logo depois dela
+          else if (k < it.length && it[k].zw) k++;
+        }
         else if (pulou) k++;
         else return;
       } else {
         while (k > 0 && it[k - 1].zw) { k--; pulou = true; }
         if (k <= 0) { if (pulou) porCursor(it, 0); return; }   // só invisíveis antes: o navegador vai para a linha anterior
         else if (it[k - 1].el && it[k - 1].el.matches('.ancora-camada')) { ev.preventDefault(); selecionarAncora(it[k - 1].el); return; }
-        else if (it[k - 1].el) { k--; pulou = true; if (!linhaPropria(it[k].el)) while (k > 0 && it[k - 1].zw) k--; }
+        else if (pulou && quebraNosInvisiveis(it, k)) { /* do começo da linha: para no fim da linha de cima, depois do que vem nela */ }
+        else if (it[k - 1].el) { k--; pulou = true; if (!linhaPropria(it[k].el) && !quebraNosInvisiveis(it, k)) while (k > 0 && it[k - 1].zw) k--; }   // fórmula no começo da linha: para logo antes dela
         else if (pulou) k--;
         else return;
       }
@@ -1348,7 +1372,12 @@
         if (!n || !n.closest('section.pagina') || n.closest(NAO_EDIT + ', span.figura > .legenda')) return;
         const b = n.closest('td, th, caption, ' + BLOCOS_L) || n.closest('section.pagina');
         const it = itensDoBloco(b);
+        it.forEach(t => { if (t.el && t.el.matches('.fragment:not(span) > .ancora-camada')) t.zw = true; });   // como nas setas
         let k = posicaoNoBloco(it, r.startContainer, r.startOffset);
+        // clique no fim de uma linha que quebra nos invisíveis: o navegador pode pôr o cursor depois deles, que
+        // aparece no começo da linha de baixo; fica na linha clicada
+        const qb = quebraNosInvisiveis(it, k);
+        if (qb) { const j = ev.clientY < qb.topo ? qb.s : qb.e; if (j !== k) porCursor(it, j); if (j === qb.s) return; k = j; }
         while (k < it.length && it[k].zw) k++;
         // pula a fórmula (e âncoras coladas nela) que estiverem à esquerda do ponto clicado, na mesma linha
         let mudou = false;

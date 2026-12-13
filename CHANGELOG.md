@@ -13,6 +13,11 @@
   contadas de novo só quando mudam, e a seleção só procura fórmulas e âncoras dentro dela. As
   fórmulas usam um único cache de letras (fontCache global do MathJax), o que diminui o documento e
   acelera desenho e desfazer.
+- Correção no Studio: quando uma linha quebra num trecho só de caracteres invisíveis (por exemplo,
+  depois de juntar "Assim," com o parágrafo da fórmula de v′), as setas e o clique agora param nos
+  dois lugares que a tela mostra: no fim da linha de cima e no começo da linha de baixo, antes da
+  fórmula. Antes, a seta para a direita pulava direto para depois da fórmula e o clique à direita do
+  fim da linha podia levar o cursor para a linha de baixo.
 - Nomes das versões: a versão completa, em que se escreve, é o **Strata Studio**; a versão para
   publicar, só com leitura e apresentação, é o **Strata Player** (Strata.viz segue como nome do
   projeto). No menu do Studio, Exportar ▸ **Para Strata Player…**, **Para usar offline (Studio)** e
