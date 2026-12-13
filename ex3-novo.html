@@ -279,7 +279,7 @@
       await espera(60);
     }
   });
-  const p = pars[Math.floor(pars.length / 2)], antes = p.innerHTML;
+  const p = pars[Math.floor(pars.length / 2)], mainEl = document.querySelector('main.apostila'), txt = () => mainEl.textContent.replace(/\u200b/g, ''), antes = txt();
   await cena('digitar 40 letras', async () => {
     p.closest('section.pagina').focus();
     const tx = [...p.childNodes].find(n => n.nodeType === 3 && n.data.length > 3);
@@ -291,11 +291,12 @@
       await espera(i % 10 === 9 ? 2200 : 120);   // pausas: passos de desfazer separados
     }
     await espera(2500);
+    return { digitou: txt() !== antes };
   });
   const mem1 = performance.memory ? (performance.memory.usedJSHeapSize / 1048576).toFixed(0) : '?';
   await cena('desfazer 8x', async () => {
     for (let i = 0; i < 8; i++) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); await espera(300); }
-    return { voltou: p.isConnected ? p.textContent.replace(/​/g, '') === (() => { const d = document.createElement('div'); d.innerHTML = antes; return d.textContent.replace(/​/g, ''); })() : 'p trocado' };
+    return { voltou: txt() === antes, xs: (txt().match(/xxx/g) || []).length };
   });
   await cena('rascunho 2x (pagehide)', async () => {
     const t = []; for (let i = 0; i < 2; i++) { const t0 = performance.now(); window.dispatchEvent(new Event('pagehide')); t.push(+(performance.now() - t0).toFixed(1)); await espera(300); }
@@ -304,7 +305,7 @@
   await cena('parado 5 s', async () => { await espera(5000); });
   log('memória JS ' + mem1 + ' MB; por tipo: ' + JSON.stringify(Object.fromEntries(Object.entries(B.porTipo).map(([k, v]) => [k, +v.toFixed(0)]))));
   log('erros: ' + (B.erros.length ? B.erros.slice(0, 8).join(' | ') : 'nenhum'));
-  log('FIM');
+  log('FIM'); window.__FIM = out.textContent;
 })();
 </script>
 </body></html>
