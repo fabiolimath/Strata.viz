@@ -231,7 +231,7 @@
   });
 </script>
 </template></div></div><p class="fragment">Os coeficientes decaem como \(1/n\): perto dos saltos, a série precisa de muitos harmônicos, e as somas parciais sempre passam um pouco do valor da função (o fenômeno de Gibbs).</p><div class="rodape">2</div></section></main>
-<script>(async function () {
+<script>(async function () { try {
   const B = window.__B, espera = ms => new Promise(r => B.st(r, ms)), quadro = () => new Promise(r => B.raf(() => r()));
   const out = document.createElement('pre'); out.id = 'bench-out';
   out.style.cssText = 'position:fixed;left:0;bottom:0;z-index:99999;background:#fff;color:#000;font:12px monospace;max-height:50vh;overflow:auto;margin:0;padding:6px;border:2px solid red;white-space:pre-wrap;width:520px';
@@ -243,11 +243,12 @@
   log(`versão ${document.title.slice(0, 20)} | fórmulas ${nF}, marcações ${nM}, âncoras ${nA}, nós no main ${document.querySelector('main.apostila').getElementsByTagName('*').length}, KB main ${(document.querySelector('main.apostila').outerHTML.length / 1024).toFixed(0)}`);
   const res = {};
   async function cena(nome, f) {
-    await espera(800); const o0 = B.ocupado, t0 = performance.now();
-    const extra = await f();
+    await espera(800); const o0 = B.ocupado, t0 = performance.now(), p0 = { ...B.porTipo };
+    let extra; try { extra = await f(); } catch (e) { extra = { ERRO: String(e && e.message || e) }; }
     await espera(1500);
+    const tipos = Object.fromEntries(Object.entries(B.porTipo).map(([k, v]) => [k, +(v - (p0[k] || 0)).toFixed(0)]).filter(([k, v]) => v >= 5));
     res[nome] = { ocupado: +(B.ocupado - o0).toFixed(1), ...(extra || {}) };
-    log(`${nome}: JS ${res[nome].ocupado} ms ${extra ? JSON.stringify(extra) : ''}`);
+    log(`${nome}: JS ${res[nome].ocupado} ms ${extra ? JSON.stringify(extra) : ''} ${JSON.stringify(tipos)}`);
   }
   const ancoras = [...document.querySelectorAll('.apostila .ancora-camada')];
   const pars = [...document.querySelectorAll('.apostila section.pagina p')].filter(p => p.textContent.trim().length > 30 && p.closest('section.pagina').isContentEditable);
@@ -288,15 +289,21 @@
     for (let i = 0; i < 40; i++) {
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'x', bubbles: true }));
       document.execCommand('insertText', false, i % 8 === 7 ? ' ' : 'x');
-      await espera(i % 10 === 9 ? 2200 : 120);   // pausas: passos de desfazer separados
+      await espera(i % 8 === 7 ? 2600 : 120);   // pausas: passos de desfazer separados
     }
     await espera(2500);
     return { digitou: txt() !== antes };
   });
   const mem1 = performance.memory ? (performance.memory.usedJSHeapSize / 1048576).toFixed(0) : '?';
-  await cena('desfazer 8x', async () => {
-    for (let i = 0; i < 8; i++) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); await espera(300); }
-    return { voltou: txt() === antes, xs: (txt().match(/xxx/g) || []).length };
+  const tecla = (key, o) => { const t = performance.now(); document.dispatchEvent(new KeyboardEvent('keydown', Object.assign({ key, ctrlKey: true, bubbles: true, cancelable: true }, o || {}))); return +(performance.now() - t).toFixed(1); };
+  const depois = txt();
+  await cena('desfazer 5x', async () => {
+    const t = []; for (let i = 0; i < 5; i++) { t.push(tecla('z')); await espera(400); }
+    return { sinc: t, voltou: txt() === antes };
+  });
+  await cena('refazer 5x', async () => {
+    const t = []; for (let i = 0; i < 5; i++) { t.push(tecla('y')); await espera(400); }
+    return { sinc: t, refez: txt() === depois };
   });
   await cena('rascunho 2x (pagehide)', async () => {
     const t = []; for (let i = 0; i < 2; i++) { const t0 = performance.now(); window.dispatchEvent(new Event('pagehide')); t.push(+(performance.now() - t0).toFixed(1)); await espera(300); }
@@ -305,7 +312,8 @@
   await cena('parado 5 s', async () => { await espera(5000); });
   log('memória JS ' + mem1 + ' MB; por tipo: ' + JSON.stringify(Object.fromEntries(Object.entries(B.porTipo).map(([k, v]) => [k, +v.toFixed(0)]))));
   log('erros: ' + (B.erros.length ? B.erros.slice(0, 8).join(' | ') : 'nenhum'));
-  log('FIM'); window.__FIM = out.textContent;
+  } catch (e) { (document.getElementById('bench-out') || document.body).append('ERRO GERAL ' + (e && e.stack || e)); }
+  const o = document.getElementById('bench-out'); if (o) o.append('FIM'); window.__FIM = o ? o.textContent : 'sem saída';
 })();
 </script>
 </body></html>
