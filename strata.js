@@ -4068,20 +4068,19 @@
       const a = noDoCaminho(x.a), b = noDoCaminho(x.b); if (!a || !b) return;
       try { const r = document.createRange(); r.setStart(a, x.a.off); r.setEnd(b, x.b.off); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
     }
-    // cópia de cada bloco de topo do <main>, com a versão dele (MUDA.porNo) em que foi tirada: um bloco que
-    // não mudou desde a última foto entra com a mesma cópia (as fotos da pilha a compartilham) em vez de ser
-    // copiado e escrito de novo. Antes, cada foto copiava a apostila inteira, com o desenho das fórmulas.
-    const FOTOS = new WeakMap();   // nó vivo → { v, no, html }
+    // texto de cada bloco de topo do <main>, com a versão dele (MUDA.porNo) em que foi tirado: um bloco que não
+    // mudou desde a última foto entra com o mesmo objeto (as fotos da pilha o compartilham) em vez de ser
+    // copiado e escrito de novo. Antes, cada foto copiava e escrevia a apostila inteira, com o desenho das fórmulas.
+    const FOTOS = new WeakMap();   // nó vivo → { v, b }; b = { html, texto } é o bloco guardado nas fotos
     function foto() {
       lerMudancas();
       // fórmulas rotuladas para a escolha de termos: na cópia entra a fórmula original
       const esc = new Map((MK.esc || []).map(it => [it.el, it.original]));
-      const partes = [];
-      const nos = [...document.querySelector('main.apostila').childNodes].map(n => {
+      const blocos = [...document.querySelector('main.apostila').childNodes].map(n => {
         // (bloco com <template>: o conteúdo dele muda sem o observador ver; com termos rotulados, a cópia é outra)
         const reusar = !esc.size && !(n.nodeType === 1 && n.querySelector('template'));
         const f = reusar && FOTOS.get(n);
-        if (f && f.v === versaoDoBloco(n)) { partes.push(f.html); return f.no; }
+        if (f && f.v === versaoDoBloco(n)) return f.b;
         const c = n.cloneNode(true);
         if (c.nodeType === 1 && esc.size) {
           const vivos = n.querySelectorAll('mjx-container.rotulado'), copias = c.querySelectorAll('mjx-container.rotulado');
@@ -4092,15 +4091,22 @@
           tirarFimDeLinha(c);
           TRANSITORIAS.forEach(k => c.querySelectorAll('.' + k).forEach(e => { e.classList.remove(k); if (!e.classList.length) e.removeAttribute('class'); }));
         }
-        const html = c.nodeType === 1 ? c.outerHTML : c.textContent;
-        if (reusar) FOTOS.set(n, { v: versaoDoBloco(n), no: c, html });
-        partes.push(html);
-        return c;
+        const b = c.nodeType === 1 ? { html: c.outerHTML } : c.nodeType === 8 ? { html: '<!--' + c.data + '-->' } : { html: c.textContent, texto: true };
+        if (reusar) FOTOS.set(n, { v: versaoDoBloco(n), b });
+        return b;
       });
-      return { nos, partes };
+      return { blocos };
     }
-    // mesma foto: os mesmos textos, bloco a bloco (os blocos reaproveitados são o mesmo texto, sem comparar letra a letra)
-    function mesmaFoto(a, b) { return a.partes.length === b.partes.length && a.partes.every((h, i) => h === b.partes[i]); }
+    // mesma foto: os mesmos textos, bloco a bloco (os blocos reaproveitados são o mesmo objeto, sem comparar letra a letra)
+    function mesmaFoto(a, b) {
+      return a.blocos.length === b.blocos.length && a.blocos.every((x, i) => { const y = b.blocos[i]; return x === y || (x.html === y.html && !x.texto === !y.texto); });
+    }
+    // nós de um bloco guardado (em geral um só; um html que o navegador divide ao ler volta em pedaços, como antes)
+    function nosDoBloco(b) {
+      if (b.texto) return [document.createTextNode(b.html)];
+      const t = document.createElement('template'); t.innerHTML = b.html;
+      return [...t.content.childNodes];
+    }
     function editandoTexto() { return document.body.classList.contains('editando'); }
     function histAgendar() {
       if (HIST.restaurando || !editandoTexto()) { HIST.texto = false; return; }
@@ -4135,10 +4141,17 @@
       const marcas = () => [...document.querySelectorAll('.apostila .marca')], mAntes = marcas(), selI = FERR.sel.map(m => mAntes.indexOf(m)).filter(i => i >= 0), selecionar = FERR.selecionar;
       if (ferr) fecharFerr(true);
       $('editor-eq').hidden = true;
-      const vivos = e.nos.map(n => n.cloneNode(true));
-      document.querySelector('main.apostila').replaceChildren(...vivos);
-      // os blocos novos são iguais às cópias da foto: a próxima foto reaproveita as que não mudarem
-      lerMudancas(); vivos.forEach((n, i) => { if (!(n.nodeType === 1 && n.querySelector('template'))) FOTOS.set(n, { v: versaoDoBloco(n), no: e.nos[i], html: e.partes[i] }); });
+      // só os blocos que diferem da foto são refeitos (a partir do texto guardado); os outros ficam como estão
+      const main = document.querySelector('main.apostila');
+      lerMudancas();
+      const iguais = new Map();   // bloco guardado → nó vivo que ainda é igual a ele
+      main.childNodes.forEach(n => { const f = FOTOS.get(n); if (f && f.v === versaoDoBloco(n) && !iguais.has(f.b)) iguais.set(f.b, n); });
+      const novos = [];
+      const vivos = e.blocos.flatMap(b => { const n = iguais.get(b); if (n) { iguais.delete(b); return [n]; } const xs = nosDoBloco(b); if (xs.length === 1) novos.push([xs[0], b]); return xs; });
+      vivos.forEach((n, i) => { const atual = main.childNodes[i]; if (atual !== n) main.insertBefore(n, atual || null); });
+      while (main.childNodes.length > vivos.length) main.lastChild.remove();
+      // os blocos refeitos são iguais aos da foto: a próxima foto os reaproveita se não mudarem
+      lerMudancas(); novos.forEach(([n, b]) => { if (!(n.nodeType === 1 && n.querySelector('template'))) FOTOS.set(n, { v: versaoDoBloco(n), b }); });
       CAMADA_SEL = null; MK.pairadas = new Set(); MK.formas = []; MK.arrastoCamada = null; ED.alvo = null;
       document.querySelectorAll('.apostila .marca').forEach(prepararIcone);
       iconesCamada(); focarCamada(null);
