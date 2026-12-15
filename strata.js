@@ -36,6 +36,10 @@
   const script = document.currentScript;
   Strata.base = (script && script.src || '').replace(/[^\/?#]*([?#].*)?$/, '');
   Strata.mathjax = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';
+  // tutorial guiado (?tutorial, o botão "Iniciar Tutorial" do site): o strata-tutorial.js, ao lado do
+  // strata.js, só é carregado quando pedido. O pedido é lido aqui porque a troca de modo, logo ao abrir,
+  // reescreve o endereço (e um recarregar não repete o tutorial).
+  Strata.tutorialPedido = new URLSearchParams(location.search).has('tutorial');
 
   // ---------- tema (claro/escuro): preferência de quem lê, guardada no navegador ----------
   Strata.temaEscuro = () => document.documentElement.classList.contains('strata-escuro');
@@ -6812,6 +6816,12 @@
     }
 
     mathjaxCarregado.then(() => MathJax.startup.promise).then(() => MathJax.typesetPromise()).then(guardarTex).then(montarSumario).then(() => desenharMarcas()).then(() => setTimeout(oferecerRascunho, 300));
+
+    // tutorial guiado: já embutido (arquivo offline) ou carregado de junto do strata.js
+    if (Strata.tutorialPedido) {
+      if (Strata.tutorial) Strata.tutorial();
+      else if (Strata.base) { const s = document.createElement('script'); s.src = Strata.base + 'strata-tutorial.js'; s.setAttribute('data-strata-temp', ''); document.head.appendChild(s); }
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

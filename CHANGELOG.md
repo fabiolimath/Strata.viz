@@ -2,6 +2,15 @@
 
 ## Próxima versão
 
+- Site: o botão **Iniciar Tutorial** (antes "Ver o exemplo em apresentação") abre o exemplo no modo
+  apresentação com um tutorial guiado de 10 passos: passar as camadas, modo leitura, escolher uma
+  camada, comentar e enviar o comentário, modo edição, olho das âncoras e inserir camada; termina no
+  modo edição. O tutorial fica no `strata-tutorial.js`, ao lado do `strata.js`, que só o carrega
+  quando o endereço tem `?tutorial`; ele só usa os botões da interface e não muda o documento (o
+  comentário de exemplo é apagado ao sair do modo leitura, se não foi mudado).
+- Site: o botão **Importar texto em Markdown** (antes "Abrir o exemplo para leitura") abre um diálogo
+  para escolher ou arrastar um `.md`, que abre no Strata já importado, no modo edição, pela mesma
+  importação do menu ☰ → Novo documento ▸ Importar Markdown….
 - Desempenho do Studio ao editar aulas longas: as marcações e os desenhos só refazem a numeração, os
   pontos das fórmulas, as notas e os grupos de âncoras quando o texto, o modo ou o tamanho da janela
   mudou (passar o mouse, mover o cursor e focar camada só redesenham), e medem todos os alvos de uma
