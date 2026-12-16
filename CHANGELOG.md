@@ -2,6 +2,8 @@
 
 ## Próxima versão
 
+- Studio: ao pairar sobre uma âncora de camada, a dica mostra só "Camada N" (antes, um texto longo
+  sobre clicar e arrastar, que está no manual).
 - Site: o botão **Iniciar Tutorial** (antes "Ver o exemplo em apresentação") abre o exemplo no modo
   apresentação com um tutorial guiado de 10 passos: passar as camadas, modo leitura, escolher uma
   camada, comentar e enviar o comentário, modo edição, olho das âncoras e inserir camada; termina no

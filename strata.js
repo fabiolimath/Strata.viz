@@ -3653,13 +3653,13 @@
         if (v && v.nodeType === 3 && !v.previousSibling && !v.data.replace(/\u200B/g, '') && a.parentElement.classList.contains('fragment') && !(cur && (cur.startContainer === v || cur.endContainer === v))) v.remove();
         a.remove();
       });
-      passos().forEach(p => {
+      passos().forEach((p, i) => {
         const f = p.els[0];
         if (!(f instanceof HTMLElement) || f.classList.contains('marca') || f.closest('.codigo-saida')) return;
         const a = document.createElement('span');
         a.className = 'ancora-camada'; a.setAttribute('contenteditable', 'false');
         if (f.tagName === 'SPAN') a.setAttribute('draggable', 'true');
-        a.title = 'Camada: clique para selecionar (o botão Camada a junta à camada anterior); arraste para mudar onde ela começa';
+        a.title = 'Camada ' + (i + 1);   // ao pairar, só o número (o que a âncora faz está no manual)
         a.innerHTML = ICONE_CAMADA;
         f.prepend(a);
       });

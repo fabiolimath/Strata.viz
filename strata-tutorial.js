@@ -237,7 +237,7 @@ html.strata-escuro #strata-tut-anel { border-color: #ff9a3c; }
   // 6. botão de enviar comentários (aparece quando há comentários não enviados)
   PASSOS.push(() => passo({
     n: 6, titulo: 'Envie os comentários', alvo: () => $('b-enviar-com'),
-    texto: '<p>Quando há comentários seus ainda não enviados, aparece este <b>botão laranja</b>, com o número deles. É por ele que os comentários chegam ao professor ou ao autor do documento.</p>' +
+    texto: '<p>Quando há comentários seus ainda não enviados, aparece este <b>botão laranja</b>, com a quantidade. É por ele que os comentários chegam ao professor ou ao autor do documento.</p>' +
       '<p>Clique no botão de enviar.</p>',
   }, { botoes: ['b-enviar-com'], acaoProximo: () => { if ($('painel-enviar').hidden) clicar('b-enviar-com'); } }));
 
@@ -271,7 +271,7 @@ html.strata-escuro #strata-tut-anel { border-color: #ff9a3c; }
     if (modo() !== 'edicao') clicar('m-edicao');
     passo({
       n: 9, titulo: 'Onde começa cada camada', alvo: () => $('b-olho'),
-      texto: '<p>Na edição, o começo de cada camada é marcado no texto por uma <b>âncora</b>: uma linha fina, que mostra o número da camada quando o cursor passa por ela.</p>' +
+      texto: '<p>Na edição, o começo de cada camada é marcado no texto por uma <b>âncora</b>: uma linha fina; pare o mouse sobre ela para ver o número da camada.</p>' +
         '<p>O <b>olho</b> mostra ou esconde as âncoras, para ver o texto limpo. Clique nele (e de novo, se quiser).</p>',
       dica: 'Atalho: <kbd>Ctrl</kbd>+<kbd>Q</kbd>.',
     }, { botoes: ['b-olho'] });
