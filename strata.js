@@ -36,6 +36,10 @@
   const script = document.currentScript;
   Strata.base = (script && script.src || '').replace(/[^\/?#]*([?#].*)?$/, '');
   Strata.mathjax = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';
+  // tutorial guiado (?tutorial, o botão "Iniciar Tutorial" do site): o strata-tutorial.js, ao lado do
+  // strata.js, só é carregado quando pedido. O pedido é lido aqui porque a troca de modo, logo ao abrir,
+  // reescreve o endereço (e um recarregar não repete o tutorial).
+  Strata.tutorialPedido = new URLSearchParams(location.search).has('tutorial');
 
   // ---------- tema (claro/escuro): preferência de quem lê, guardada no navegador ----------
   Strata.temaEscuro = () => document.documentElement.classList.contains('strata-escuro');
@@ -3649,13 +3653,13 @@
         if (v && v.nodeType === 3 && !v.previousSibling && !v.data.replace(/\u200B/g, '') && a.parentElement.classList.contains('fragment') && !(cur && (cur.startContainer === v || cur.endContainer === v))) v.remove();
         a.remove();
       });
-      passos().forEach(p => {
+      passos().forEach((p, i) => {
         const f = p.els[0];
         if (!(f instanceof HTMLElement) || f.classList.contains('marca') || f.closest('.codigo-saida')) return;
         const a = document.createElement('span');
         a.className = 'ancora-camada'; a.setAttribute('contenteditable', 'false');
         if (f.tagName === 'SPAN') a.setAttribute('draggable', 'true');
-        a.title = 'Camada: clique para selecionar (o botão Camada a junta à camada anterior); arraste para mudar onde ela começa';
+        a.title = 'Camada ' + (i + 1);   // ao pairar, só o número (o que a âncora faz está no manual)
         a.innerHTML = ICONE_CAMADA;
         f.prepend(a);
       });
@@ -6812,6 +6816,12 @@
     }
 
     mathjaxCarregado.then(() => MathJax.startup.promise).then(() => MathJax.typesetPromise()).then(guardarTex).then(montarSumario).then(() => desenharMarcas()).then(() => setTimeout(oferecerRascunho, 300));
+
+    // tutorial guiado: já embutido (arquivo offline) ou carregado de junto do strata.js
+    if (Strata.tutorialPedido) {
+      if (Strata.tutorial) Strata.tutorial();
+      else if (Strata.base) { const s = document.createElement('script'); s.src = Strata.base + 'strata-tutorial.js'; s.setAttribute('data-strata-temp', ''); document.head.appendChild(s); }
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
